@@ -4,6 +4,27 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Design+ AI | Salman Farsi</title>
+
+  <!-- Brand Logo / Link Preview Meta Tags (PNG or JPG) -->
+  <meta name="description" content="Design+ AI Portfolio — লোগো, ব্র্যান্ড আইডেন্টিটি, সোশ্যাল মিডিয়া পোস্ট ও ব্যানার ডিজাইনের নির্বাচিত সংগ্রহ।" />
+  <link rel="icon" type="image/png" href="images/brand-logo.png" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Design+ AI" />
+  <meta property="og:title" content="Design+ AI | Salman Farsi" />
+  <meta property="og:description" content="লোগো, ব্র্যান্ড আইডেন্টিটি, সোশ্যাল মিডিয়া পোস্ট ও ব্যানার ডিজাইনের নির্বাচিত সংগ্রহ।" />
+  <meta property="og:url" content="https://salmanfarsipro.github.io/designplusai/" />
+  <meta property="og:image" content="https://salmanfarsipro.github.io/designplusai/images/brand-logo.png" />
+  <meta property="og:image:secure_url" content="https://salmanfarsipro.github.io/designplusai/images/brand-logo.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Design+ AI | Salman Farsi" />
+  <meta name="twitter:description" content="লোগো, ব্র্যান্ড আইডেন্টিটি, সোশ্যাল মিডিয়া পোস্ট ও ব্যানার ডিজাইনের নির্বাচিত সংগ্রহ।" />
+  <meta name="twitter:image" content="https://salmanfarsipro.github.io/designplusai/images/brand-logo.png" />
+
   <style>
     :root {
       --bg: #ffffff;
@@ -55,7 +76,6 @@
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
-      /* Stop Android Chrome overscroll glow / bounce wave */
       overscroll-behavior: none;
       overscroll-behavior-y: none;
     }
@@ -324,7 +344,7 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 20px;
-      padding-bottom: 24px;
+      padding-bottom: 64px;
       align-content: start;
     }
 
@@ -405,16 +425,6 @@
       text-transform: uppercase;
       letter-spacing: 0.04em;
       flex-shrink: 0;
-    }
-
-    /* Calm End-of-List Marker */
-    .end-marker {
-      text-align: center;
-      padding: 20px 0 40px;
-      color: var(--muted);
-      font-size: 0.82rem;
-      letter-spacing: 0.02em;
-      opacity: 0.8;
     }
 
     /* Stable Footer pinned to bottom */
@@ -559,8 +569,6 @@
     </nav>
 
     <section class="grid" id="grid"></section>
-
-    <div class="end-marker">• সব কাজ দেখানো শেষ •</div>
   </main>
 
   <footer>
@@ -584,7 +592,7 @@
   </div>
 
   <script>
-    // প্রোফাইল ছবি দিলে এখানে 'images/profile.png' বা '.jpg' দিন
+    // প্রোফাইল ছবি দিলে এখানে 'images/profile.png' বা '.jpg' দিন (এটি মূল ব্র্যান্ড লোগো নয়)
     const PROFILE_PHOTO = "images/profile.png";
 
     // শুধু এখানে আপনার .jpg বা .png ছবির নাম ও তথ্য যোগ করবেন
@@ -697,4 +705,25 @@
     });
 
     document.getElementById("closeBtn").addEventListener("click", () => modal.classList.remove("open"));
-    modal
+    modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("open"); });
+
+    ["contextmenu", "selectstart", "dragstart", "copy", "cut"].forEach(evt => {
+      document.addEventListener(evt, e => e.preventDefault());
+    });
+
+    document.addEventListener("keydown", e => {
+      const key = e.key.toLowerCase();
+      if ((e.ctrlKey || e.metaKey) && ["a", "c", "x", "s", "u", "p"].includes(key)) {
+        e.preventDefault();
+      }
+      if (e.key === "F12" || (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key))) {
+        e.preventDefault();
+      }
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+    initProfilePhoto();
+    render();
+  </script>
+</body>
+</html>
