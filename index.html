@@ -5,25 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Design+ AI | Salman Farsi</title>
 
-  <!-- Brand Logo / Link Preview Meta Tags (PNG or JPG) -->
+  <!-- Brand Logo / Link Preview Meta Tags (Root path: brand-logo.png) -->
   <meta name="description" content="Design+ AI Portfolio — লোগো, ব্র্যান্ড আইডেন্টিটি, সোশ্যাল মিডিয়া পোস্ট ও ব্যানার ডিজাইনের নির্বাচিত সংগ্রহ।" />
-  <link rel="icon" type="image/png" href="images/brand-logo.png" />
+  <link rel="icon" type="image/png" href="brand-logo.png" />
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Design+ AI" />
   <meta property="og:title" content="Design+ AI | Salman Farsi" />
   <meta property="og:description" content="লোগো, ব্র্যান্ড আইডেন্টিটি, সোশ্যাল মিডিয়া পোস্ট ও ব্যানার ডিজাইনের নির্বাচিত সংগ্রহ।" />
   <meta property="og:url" content="https://salmanfarsipro.github.io/designplusai/" />
-  <meta property="og:image" content="https://salmanfarsipro.github.io/designplusai/images/brand-logo.png" />
-  <meta property="og:image:secure_url" content="https://salmanfarsipro.github.io/designplusai/images/brand-logo.png" />
+  <meta property="og:image" content="https://salmanfarsipro.github.io/designplusai/brand-logo.png" />
+  <meta property="og:image:secure_url" content="https://salmanfarsipro.github.io/designplusai/brand-logo.png" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Design+ AI Brand Logo" />
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Design+ AI | Salman Farsi" />
   <meta name="twitter:description" content="লোগো, ব্র্যান্ড আইডেন্টিটি, সোশ্যাল মিডিয়া পোস্ট ও ব্যানার ডিজাইনের নির্বাচিত সংগ্রহ।" />
-  <meta name="twitter:image" content="https://salmanfarsipro.github.io/designplusai/images/brand-logo.png" />
+  <meta name="twitter:image" content="https://salmanfarsipro.github.io/designplusai/brand-logo.png" />
 
   <style>
     :root {
@@ -67,7 +68,6 @@
     ::selection { background: transparent; color: inherit; }
     ::-moz-selection { background: transparent; color: inherit; }
 
-    /* Fixed Smooth Scrolling */
     html {
       width: 100%;
       height: auto;
@@ -103,7 +103,6 @@
       padding: 0 24px;
     }
 
-    /* Stable Fixed Header */
     header {
       position: fixed;
       top: 0;
@@ -143,7 +142,6 @@
       flex-shrink: 0;
     }
 
-    /* Three-Line Menu Button */
     .menu-btn {
       width: 40px;
       height: 40px;
@@ -165,7 +163,6 @@
       stroke-linecap: round;
     }
 
-    /* Dropdown Menu */
     .menu-panel {
       position: absolute;
       top: calc(var(--nav-h) - 6px);
@@ -206,7 +203,6 @@
     .menu-item:hover { background: var(--surface); }
     .menu-item.contact-link { color: var(--accent); }
 
-    /* Diagonal (115deg) Lightweight GPU Shimmer / Flash Effect */
     .shimmer-box {
       position: relative;
       overflow: hidden;
@@ -240,7 +236,6 @@
       100% { transform: translate3d(60%, 0, 0); }
     }
 
-    /* Centered Large Profile Hero (Facebook Style, No Cover Photo) */
     .hero {
       padding: 40px 0 32px;
       border-bottom: 1px solid var(--border);
@@ -309,7 +304,6 @@
       margin: 0 auto;
     }
 
-    /* Minimal Filter Tabs */
     .filters {
       display: flex;
       align-items: center;
@@ -343,7 +337,6 @@
       border-color: var(--border);
     }
 
-    /* Balanced Minimal Grid */
     .grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -431,7 +424,6 @@
       flex-shrink: 0;
     }
 
-    /* Stable Footer pinned to bottom */
     footer {
       flex-shrink: 0;
       width: 100%;
@@ -450,7 +442,6 @@
       gap: 12px;
     }
 
-    /* Clean Lightbox */
     .modal {
       position: fixed;
       inset: 0;
@@ -595,10 +586,8 @@
   </div>
 
   <script>
-    // প্রোফাইল ছবি দিলে এখানে 'images/profile.png' বা '.jpg' দিন (এটি মূল ব্র্যান্ড লোগো নয়)
     const PROFILE_PHOTO = "images/profile.png";
 
-    // শুধু এখানে আপনার .jpg বা .png ছবির নাম ও তথ্য যোগ করবেন
     const WORKS = [
       { title: "Brand Identity Logo", cat: "logo", src: "images/logo-01.png" },
       { title: "Product Campaign Post", cat: "social", src: "images/social-01.jpg" },
