@@ -409,8 +409,11 @@
       color: #ffffff;
       font-size: 0.72rem;
       font-weight: 600;
+      display: none;
       pointer-events: none;
     }
+
+    .carousel-badge.show { display: inline-block; }
 
     .carousel-dots {
       position: absolute;
@@ -418,13 +421,15 @@
       left: 50%;
       transform: translateX(-50%);
       z-index: 3;
-      display: flex;
+      display: none;
       gap: 6px;
       padding: 4px 8px;
       border-radius: 999px;
       background: rgba(15, 17, 21, 0.35);
       pointer-events: none;
     }
+
+    .carousel-dots.show { display: flex; }
 
     .carousel-dot {
       width: 6px;
@@ -685,8 +690,9 @@
   <script>
     const PROFILE_PHOTO = "images/profile.png";
     const AUTO_SWIPE_MS = 2800;
+    const MAX_CAROUSEL_IMAGES = 25;
 
-    // একই নামে/কার্ডে একাধিক লোগো বা ডিজাইন রাখতে `images: [...]` ব্যবহার করুন
+    // Logo, Social, Banner, Thumbnail — সব ক্যাটাগরিতেই `images: [...]` (সর্বোচ্চ ২৫টা) কাজ করে
     const WORKS = [
       {
         title: "Brand Identity Logo",
@@ -697,9 +703,9 @@
           "images/logo-01-alt2.png"
         ]
       },
-      { title: "Product Campaign Post", cat: "social", src: "images/social-01.jpg" },
-      { title: "Promotional Banner", cat: "banner", src: "images/banner-01.jpg" },
-      { title: "YouTube Thumbnail", cat: "thumbnail", src: "images/thumb-01.jpg" }
+      { title: "Product Campaign Post", cat: "social", images: ["images/social-01.jpg"] },
+      { title: "Promotional Banner", cat: "banner", images: ["images/banner-01.jpg"] },
+      { title: "YouTube Thumbnail", cat: "thumbnail", images: ["images/thumb-01.jpg"] }
     ];
 
     const avatarWrap = document.getElementById("avatarWrap");
@@ -720,11 +726,18 @@
     const cardTimers = [];
 
     let activeModalItem = null;
+    let activeModalSlides = [];
     let activeModalIndex = 0;
 
     function getItemImages(item) {
-      if (Array.isArray(item.images) && item.images.length) return item.images.filter(Boolean);
-      return item.src ? [item.src] : [];
+      const raw = Array.isArray(item.images)
+        ? item.images
+        : (item.src ? [item.src] : []);
+      return raw.filter(Boolean).slice(0, MAX_CAROUSEL_IMAGES);
+    }
+
+    function getLoadedImages(imgs) {
+      return imgs.filter(src => imageCache.get(src) === "loaded");
     }
 
     menuBtn.addEventListener("click", (e) => {
@@ -763,53 +776,28 @@
       }
     }
 
-    function preloadAllImages() {
-      WORKS.forEach(item => {
-        getItemImages(item).forEach(src => {
-          if (imageCache.has(src)) return;
-          const probe = new Image();
-          probe.decoding = "async";
-          probe.onload = () => {
-            imageCache.set(src, "loaded");
-            document.querySelectorAll(`.frame[data-src="${src}"]`).forEach(frame => {
-              const img = frame.querySelector("img");
-              if (img && !img.getAttribute("src")) img.src = src;
-              frame.classList.add("loaded");
-            });
-          };
-          probe.onerror = () => {
-            imageCache.set(src, "error");
-          };
-          probe.src = src;
-        });
-      });
-    }
-
     function clearCardTimers() {
       while (cardTimers.length) clearInterval(cardTimers.pop());
     }
 
-    function setFrameSlide(frame, imgs, index) {
-      const cleanIndex = ((index % imgs.length) + imgs.length) % imgs.length;
-      const src = imgs[cleanIndex];
-      const img = frame.querySelector("img");
-      frame.dataset.slideIndex = String(cleanIndex);
-      frame.dataset.src = src;
-      frame.classList.remove("loaded");
-
-      img.onload = () => frame.classList.add("loaded");
-      img.onerror = () => {
-        frame.classList.remove("loaded");
-        img.removeAttribute("src");
-      };
-      img.src = src;
-      if (imageCache.get(src) === "loaded" || (img.complete && img.naturalWidth > 0)) {
-        frame.classList.add("loaded");
+    function syncCarouselUI(frame, slides, index, badge, dotsWrap) {
+      const count = slides.length;
+      if (count <= 1) {
+        badge.classList.remove("show");
+        dotsWrap.classList.remove("show");
+        return;
       }
 
-      frame.querySelectorAll(".carousel-dot").forEach((dot, i) => {
-        dot.classList.toggle("active", i === cleanIndex);
-      });
+      badge.textContent = `${index + 1}/${count}`;
+      badge.classList.add("show");
+
+      dotsWrap.innerHTML = "";
+      for (let i = 0; i < count; i++) {
+        const d = document.createElement("span");
+        d.className = i === index ? "carousel-dot active" : "carousel-dot";
+        dotsWrap.appendChild(d);
+      }
+      dotsWrap.classList.add("show");
     }
 
     function render(filter = "all") {
@@ -818,7 +806,7 @@
       const list = filter === "all" ? WORKS : WORKS.filter(w => w.cat === filter);
 
       list.forEach((item, index) => {
-        const imgs = getItemImages(item);
+        const rawImages = getItemImages(item);
         const card = document.createElement("article");
         card.className = "card";
 
@@ -833,47 +821,91 @@
         const shield = document.createElement("div");
         shield.className = "shield";
 
-        frame.append(img, shield);
+        const badge = document.createElement("span");
+        badge.className = "carousel-badge";
+
+        const dotsWrap = document.createElement("div");
+        dotsWrap.className = "carousel-dots";
+
+        frame.append(img, shield, badge, dotsWrap);
 
         let paused = false;
+        let currentIndex = 0;
+        let activeSlides = getLoadedImages(rawImages);
         let timerId = null;
 
-        const startAutoSwipe = () => {
-          if (imgs.length <= 1 || timerId) return;
+        const stopAutoSwipe = () => {
+          if (timerId) {
+            clearInterval(timerId);
+            timerId = null;
+          }
+        };
+
+        const showSlide = (idx) => {
+          activeSlides = getLoadedImages(rawImages);
+          if (!activeSlides.length) {
+            frame.classList.remove("loaded");
+            img.removeAttribute("src");
+            badge.classList.remove("show");
+            dotsWrap.classList.remove("show");
+            stopAutoSwipe();
+            return;
+          }
+
+          currentIndex = ((idx % activeSlides.length) + activeSlides.length) % activeSlides.length;
+          const src = activeSlides[currentIndex];
+          frame.dataset.slideIndex = String(currentIndex);
+          img.src = src;
+          frame.classList.add("loaded");
+          syncCarouselUI(frame, activeSlides, currentIndex, badge, dotsWrap);
+
+          if (activeSlides.length <= 1) {
+            stopAutoSwipe();
+          }
+        };
+
+        const ensureAutoSwipe = () => {
+          activeSlides = getLoadedImages(rawImages);
+          if (activeSlides.length <= 1 || timerId) return;
           timerId = setInterval(() => {
             if (paused || modal.classList.contains("open")) return;
-            const current = Number(frame.dataset.slideIndex || 0);
-            setFrameSlide(frame, imgs, current + 1);
+            const latest = getLoadedImages(rawImages);
+            if (latest.length <= 1) {
+              stopAutoSwipe();
+              return;
+            }
+            showSlide(currentIndex + 1);
           }, AUTO_SWIPE_MS);
           cardTimers.push(timerId);
         };
 
-        if (imgs.length > 1) {
-          const badge = document.createElement("span");
-          badge.className = "carousel-badge";
-          badge.textContent = `1/${imgs.length}`;
-
-          const dots = document.createElement("div");
-          dots.className = "carousel-dots";
-          imgs.forEach((_, i) => {
-            const d = document.createElement("span");
-            d.className = i === 0 ? "carousel-dot active" : "carousel-dot";
-            dots.appendChild(d);
-          });
-
-          frame.append(badge, dots);
-
-          const origLoad = () => {
-            const cur = Number(frame.dataset.slideIndex || 0);
-            badge.textContent = `${cur + 1}/${imgs.length}`;
+        // Probe every configured image (up to 25) so broken/missing ones are excluded
+        rawImages.forEach((src) => {
+          if (imageCache.get(src) === "loaded") {
+            showSlide(currentIndex);
+            ensureAutoSwipe();
+            return;
+          }
+          const probe = new Image();
+          probe.decoding = "async";
+          probe.onload = () => {
+            imageCache.set(src, "loaded");
+            if (!img.getAttribute("src")) {
+              showSlide(0);
+            } else {
+              activeSlides = getLoadedImages(rawImages);
+              syncCarouselUI(frame, activeSlides, currentIndex, badge, dotsWrap);
+            }
+            ensureAutoSwipe();
           };
-          img.addEventListener("load", origLoad);
-          startAutoSwipe();
-        }
-
-        if (imgs.length) {
-          setFrameSlide(frame, imgs, 0);
-        }
+          probe.onerror = () => {
+            imageCache.set(src, "error");
+            activeSlides = getLoadedImages(rawImages);
+            if (activeSlides.length <= 1) stopAutoSwipe();
+            syncCarouselUI(frame, activeSlides, currentIndex, badge, dotsWrap);
+          };
+          probe.src = src;
+        });
 
         let startX = 0;
         let moved = false;
@@ -893,9 +925,9 @@
           if (!paused) return;
           const dx = e.clientX - startX;
           paused = false;
-          if (imgs.length > 1 && Math.abs(dx) > 36) {
-            const cur = Number(frame.dataset.slideIndex || 0);
-            setFrameSlide(frame, imgs, dx < 0 ? cur + 1 : cur - 1);
+          activeSlides = getLoadedImages(rawImages);
+          if (activeSlides.length > 1 && Math.abs(dx) > 36) {
+            showSlide(currentIndex + (dx < 0 ? 1 : -1));
           }
         });
 
@@ -908,8 +940,7 @@
         card.append(frame, info);
         card.addEventListener("click", () => {
           if (moved) { moved = false; return; }
-          const cur = Number(frame.dataset.slideIndex || 0);
-          openModal(item, cur);
+          openModal(item, rawImages, currentIndex);
         });
 
         grid.appendChild(card);
@@ -918,33 +949,32 @@
 
     function updateModalSlide() {
       if (!activeModalItem) return;
-      const imgs = getItemImages(activeModalItem);
-      activeModalIndex = ((activeModalIndex % imgs.length) + imgs.length) % imgs.length;
-      const src = imgs[activeModalIndex];
-
+      const slides = activeModalSlides.length ? activeModalSlides : getLoadedImages(getItemImages(activeModalItem));
       modalTitle.textContent = activeModalItem.title;
-      modalCounter.textContent = imgs.length > 1 ? `${activeModalIndex + 1} / ${imgs.length}` : "";
-      modalPrev.classList.toggle("show", imgs.length > 1);
-      modalNext.classList.toggle("show", imgs.length > 1);
 
-      modalMedia.classList.remove("loaded");
-      modalImg.removeAttribute("src");
-      if (!src) return;
-
-      modalImg.decoding = "async";
-      modalImg.onload = () => modalMedia.classList.add("loaded");
-      modalImg.onerror = () => {
+      if (!slides.length) {
+        modalCounter.textContent = "";
+        modalPrev.classList.remove("show");
+        modalNext.classList.remove("show");
         modalMedia.classList.remove("loaded");
         modalImg.removeAttribute("src");
-      };
-      modalImg.src = src;
-      if (imageCache.get(src) === "loaded" || (modalImg.complete && modalImg.naturalWidth > 0)) {
-        modalMedia.classList.add("loaded");
+        return;
       }
+
+      activeModalIndex = ((activeModalIndex % slides.length) + slides.length) % slides.length;
+      const src = slides[activeModalIndex];
+
+      modalCounter.textContent = slides.length > 1 ? `${activeModalIndex + 1} / ${slides.length}` : "";
+      modalPrev.classList.toggle("show", slides.length > 1);
+      modalNext.classList.toggle("show", slides.length > 1);
+
+      modalMedia.classList.add("loaded");
+      modalImg.src = src;
     }
 
-    function openModal(item, startIndex = 0) {
+    function openModal(item, rawImages, startIndex = 0) {
       activeModalItem = item;
+      activeModalSlides = getLoadedImages(rawImages);
       activeModalIndex = startIndex;
       modal.classList.add("open");
       updateModalSlide();
@@ -965,9 +995,7 @@
     let modalStartX = 0;
     modalMedia.addEventListener("pointerdown", (e) => { modalStartX = e.clientX; });
     modalMedia.addEventListener("pointerup", (e) => {
-      if (!activeModalItem) return;
-      const imgs = getItemImages(activeModalItem);
-      if (imgs.length <= 1) return;
+      if (!activeModalItem || activeModalSlides.length <= 1) return;
       const dx = e.clientX - modalStartX;
       if (Math.abs(dx) > 36) {
         activeModalIndex += dx < 0 ? 1 : -1;
@@ -1007,7 +1035,6 @@
 
     document.getElementById("year").textContent = new Date().getFullYear();
     initProfilePhoto();
-    preloadAllImages();
     render();
   </script>
 </body>
