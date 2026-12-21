@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Design+ AI | Salman Farsi</title>
 
+  <!-- Instant Preload for Profile Picture -->
+  <link rel="preload" as="image" href="images/profile.png" fetchpriority="high" />
+
   <!-- Brand Logo / Link Preview Meta Tags (Root path: brand-logo.png) -->
   <meta name="description" content="Design+ AI Portfolio — লোগো, ব্র্যান্ড আইডেন্টিটি, সোশ্যাল মিডিয়া পোস্ট ও ব্যানার ডিজাইনের নির্বাচিত সংগ্রহ।" />
   <link rel="icon" type="image/png" href="brand-logo.png" />
@@ -382,19 +385,28 @@
       object-fit: cover;
       display: none;
       opacity: 0;
-      transition: opacity 0.2s ease;
+      transition: opacity 0.15s ease;
       pointer-events: none;
       -webkit-user-drag: none;
     }
 
-    /* Keep logo & artwork completely uncropped inside the existing frame */
+    /* Uncropped logo framed larger inside the existing template */
     .frame.contain-fit {
       background: var(--surface);
     }
 
     .frame.contain-fit img {
       object-fit: contain;
-      padding: 12px;
+      padding: 0;
+    }
+
+    .frame.logo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 0;
+      transform: scale(1.22);
+      transform-origin: center;
     }
 
     .frame.loaded img {
@@ -491,6 +503,16 @@
       object-fit: contain;
       pointer-events: none;
       -webkit-user-drag: none;
+    }
+
+    .modal-media.logo-modal img {
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      transform: scale(1.22);
+      transform-origin: center;
     }
 
     .modal-media.loaded img { display: block; }
@@ -637,6 +659,23 @@
       menuPanel.classList.remove("open");
     });
 
+    function initProfilePhoto() {
+      if (!PROFILE_PHOTO) return;
+      avatarImg.decoding = "sync";
+      avatarImg.loading = "eager";
+      avatarImg.fetchPriority = "high";
+      const showAvatar = () => avatarWrap.classList.add("has-photo", "loaded");
+      avatarImg.onload = showAvatar;
+      avatarImg.onerror = () => {
+        avatarWrap.classList.remove("has-photo", "loaded");
+        avatarImg.removeAttribute("src");
+      };
+      avatarImg.src = PROFILE_PHOTO;
+      if (avatarImg.complete && avatarImg.naturalWidth > 0) {
+        showAvatar();
+      }
+    }
+
     function preloadAllImages() {
       WORKS.forEach(item => {
         if (!item.src || imageCache.has(item.src)) return;
@@ -657,21 +696,6 @@
       });
     }
 
-    function initProfilePhoto() {
-      if (!PROFILE_PHOTO) return;
-      avatarImg.decoding = "async";
-      avatarImg.fetchPriority = "high";
-      avatarImg.onload = () => avatarWrap.classList.add("has-photo", "loaded");
-      avatarImg.onerror = () => {
-        avatarWrap.classList.remove("has-photo", "loaded");
-        avatarImg.removeAttribute("src");
-      };
-      avatarImg.src = PROFILE_PHOTO;
-      if (avatarImg.complete && avatarImg.naturalWidth > 0) {
-        avatarWrap.classList.add("has-photo", "loaded");
-      }
-    }
-
     function render(filter = "all") {
       grid.innerHTML = "";
       const list = filter === "all" ? WORKS : WORKS.filter(w => w.cat === filter);
@@ -681,8 +705,12 @@
         card.className = "card";
 
         const frame = document.createElement("div");
-        const isContain = item.fit === "contain" || item.cat === "logo";
-        frame.className = isContain ? "frame contain-fit shimmer-box" : "frame shimmer-box";
+        const isLogo = item.cat === "logo";
+        const isContain = item.fit === "contain" || isLogo;
+        const classes = ["frame", "shimmer-box"];
+        if (isContain) classes.push("contain-fit");
+        if (isLogo) classes.push("logo-frame");
+        frame.className = classes.join(" ");
         if (item.src) frame.dataset.src = item.src;
 
         const img = document.createElement("img");
@@ -720,7 +748,8 @@
 
     function openModal(item) {
       modalTitle.textContent = item.title;
-      modalMedia.classList.remove("loaded");
+      modalMedia.classList.remove("loaded", "logo-modal");
+      if (item.cat === "logo") modalMedia.classList.add("logo-modal");
       modalImg.removeAttribute("src");
       modal.classList.add("open");
 
