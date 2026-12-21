@@ -305,6 +305,10 @@
       font-size: 0.92rem;
       max-width: 480px;
       margin: 0 auto;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
     .filters {
@@ -630,7 +634,7 @@
     <div class="wrap nav">
       <div class="brand">
         <span class="dot"></span>
-        <span>Design+ AI</span>
+        <span id="brandText">Design+ AI</span>
       </div>
 
       <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu">
@@ -650,6 +654,10 @@
           <span>Contact</span>
           <span>Email</span>
         </a>
+        <a class="menu-item" href="admin.html">
+          <span>Admin</span>
+          <span>Panel</span>
+        </a>
       </div>
     </div>
   </header>
@@ -664,8 +672,8 @@
         <div class="avatar-shield"></div>
       </div>
       <div class="hero-text">
-        <h1>Salman Farsi</h1>
-        <p class="sub">Design+ AI Portfolio — লোগো, ব্র্যান্ড আইডেন্টিটি, সোশ্যাল মিডিয়া পোস্ট ও ব্যানার ডিজাইনের নির্বাচিত সংগ্রহ।</p>
+        <h1 id="heroName">Salman Farsi</h1>
+        <p class="sub" id="heroBio">Design+ AI Portfolio — লোগো, ব্র্যান্ড আইডেন্টিটি, সোশ্যাল মিডিয়া পোস্ট ও ব্যানার ডিজাইনের নির্বাচিত সংগ্রহ।</p>
       </div>
     </section>
 
@@ -682,7 +690,7 @@
 
   <footer>
     <div class="wrap foot-inner">
-      <span>© <span id="year"></span> Design+ AI — All Rights Reserved</span>
+      <span>© <span id="year"></span> <span id="footerBrand">Design+ AI</span> — All Rights Reserved</span>
       <span>salmanfarsi172007@gmail.com</span>
     </div>
   </footer>
@@ -709,28 +717,49 @@
     const PROFILE_PHOTO = "images/profile.png";
     const AUTO_SWIPE_MS = 2800;
     const MAX_CAROUSEL_IMAGES = 25;
+    const STORAGE_KEY = "designplus_portfolio_v1";
+    const DATA_JSON_PATH = "data/portfolio.json";
 
-    // Logo, Social, Banner, Thumbnail — সব ক্যাটাগরিতেই `images: [...]` (সর্বোচ্চ ২৫টা) কাজ করে
-    const WORKS = [
-      {
-        title: "Brand Identity Logo",
-        cat: "logo",
-        images: [
-          "images/logo-01.png",
-          "images/logo-01-alt1.png",
-          "images/logo-01-alt2.png",
-          "images/logo-01-alt3.png",
-          "images/logo-01-alt4.png",
-          "images/logo-01-alt5.png"
-        ]
-      },
-      { title: "Product Campaign Post", cat: "social", images: ["images/social-01.jpg"] },
-      { title: "Promotional Banner", cat: "banner", images: ["images/banner-01.jpg"] },
-      { title: "YouTube Thumbnail", cat: "thumbnail", images: ["images/thumb-01.jpg"] }
-    ];
+    const LIMITS = {
+      brand: 40,
+      name: 36,
+      bio: 140,
+      title: 48
+    };
+
+    const DEFAULT_DATA = {
+      brand: "Design+ AI",
+      name: "Salman Farsi",
+      bio: "Design+ AI Portfolio — লোগো, ব্র্যান্ড আইডেন্টিটি, সোশ্যাল মিডিয়া পোস্ট ও ব্যানার ডিজাইনের নির্বাচিত সংগ্রহ।",
+      works: [
+        {
+          id: "logo-1",
+          title: "Brand Identity Logo",
+          cat: "logo",
+          images: [
+            "images/logo-01.png",
+            "images/logo-01-alt1.png",
+            "images/logo-01-alt2.png",
+            "images/logo-01-alt3.png",
+            "images/logo-01-alt4.png",
+            "images/logo-01-alt5.png"
+          ]
+        },
+        { id: "social-1", title: "Product Campaign Post", cat: "social", images: ["images/social-01.jpg"] },
+        { id: "banner-1", title: "Promotional Banner", cat: "banner", images: ["images/banner-01.jpg"] },
+        { id: "thumb-1", title: "YouTube Thumbnail", cat: "thumbnail", images: ["images/thumb-01.jpg"] }
+      ]
+    };
+
+    let PORTFOLIO = structuredClone(DEFAULT_DATA);
+    let currentFilter = "all";
 
     const avatarWrap = document.getElementById("avatarWrap");
     const avatarImg = document.getElementById("avatarImg");
+    const brandText = document.getElementById("brandText");
+    const footerBrand = document.getElementById("footerBrand");
+    const heroName = document.getElementById("heroName");
+    const heroBio = document.getElementById("heroBio");
     const grid = document.getElementById("grid");
     const modal = document.getElementById("modal");
     const modalMedia = document.getElementById("modalMedia");
@@ -751,11 +780,39 @@
     let activeModalIndex = 0;
     let activeModalManual = false;
 
+    function clampText(val, max) {
+      return String(val || "").trim().slice(0, max);
+    }
+
+    function normalizeData(raw) {
+      const src = raw && typeof raw === "object" ? raw : DEFAULT_DATA;
+      const works = Array.isArray(src.works) ? src.works : DEFAULT_DATA.works;
+      return {
+        brand: clampText(src.brand || DEFAULT_DATA.brand, LIMITS.brand),
+        name: clampText(src.name || DEFAULT_DATA.name, LIMITS.name),
+        bio: clampText(src.bio || DEFAULT_DATA.bio, LIMITS.bio),
+        works: works.map((w, i) => ({
+          id: String(w.id || `work-${i + 1}`),
+          title: clampText(w.title || "Untitled", LIMITS.title),
+          cat: ["logo", "social", "banner", "thumbnail"].includes(w.cat) ? w.cat : "social",
+          images: (Array.isArray(w.images) ? w.images : (w.src ? [w.src] : []))
+            .map(p => String(p || "").trim())
+            .filter(Boolean)
+            .slice(0, MAX_CAROUSEL_IMAGES)
+        }))
+      };
+    }
+
+    function applyMetaText() {
+      brandText.textContent = PORTFOLIO.brand;
+      footerBrand.textContent = PORTFOLIO.brand;
+      heroName.textContent = PORTFOLIO.name;
+      heroBio.textContent = PORTFOLIO.bio;
+      document.title = `${PORTFOLIO.brand} | ${PORTFOLIO.name}`;
+    }
+
     function getItemImages(item) {
-      const raw = Array.isArray(item.images)
-        ? item.images
-        : (item.src ? [item.src] : []);
-      return raw.filter(Boolean).slice(0, MAX_CAROUSEL_IMAGES);
+      return (Array.isArray(item.images) ? item.images : []).filter(Boolean).slice(0, MAX_CAROUSEL_IMAGES);
     }
 
     function getLoadedImages(imgs) {
@@ -793,9 +850,7 @@
         avatarImg.removeAttribute("src");
       };
       avatarImg.src = PROFILE_PHOTO;
-      if (avatarImg.complete && avatarImg.naturalWidth > 0) {
-        showAvatar();
-      }
+      if (avatarImg.complete && avatarImg.naturalWidth > 0) showAvatar();
     }
 
     function clearCardTimers() {
@@ -809,10 +864,8 @@
         dotsWrap.classList.remove("show");
         return;
       }
-
       badge.textContent = `${index + 1}/${count}`;
       badge.classList.toggle("show", Boolean(showCounter));
-
       dotsWrap.innerHTML = "";
       for (let i = 0; i < count; i++) {
         const d = document.createElement("span");
@@ -822,10 +875,12 @@
       dotsWrap.classList.add("show");
     }
 
-    function render(filter = "all") {
+    function render(filter = currentFilter) {
+      currentFilter = filter;
       clearCardTimers();
       grid.innerHTML = "";
-      const list = filter === "all" ? WORKS : WORKS.filter(w => w.cat === filter);
+      const works = PORTFOLIO.works;
+      const list = filter === "all" ? works : works.filter(w => w.cat === filter);
 
       list.forEach((item, index) => {
         const rawImages = getItemImages(item);
@@ -858,10 +913,7 @@
         let timerId = null;
 
         const stopAutoSwipe = () => {
-          if (timerId) {
-            clearInterval(timerId);
-            timerId = null;
-          }
+          if (timerId) { clearInterval(timerId); timerId = null; }
         };
 
         const showSlide = (idx, direction = 0, isManual = false) => {
@@ -874,9 +926,7 @@
             stopAutoSwipe();
             return;
           }
-
           if (isManual) manualCounter = true;
-
           currentIndex = ((idx % activeSlides.length) + activeSlides.length) % activeSlides.length;
           const src = activeSlides[currentIndex];
           frame.dataset.slideIndex = String(currentIndex);
@@ -894,10 +944,7 @@
 
           frame.classList.add("loaded");
           syncCarouselUI(activeSlides, currentIndex, badge, dotsWrap, manualCounter);
-
-          if (activeSlides.length <= 1) {
-            stopAutoSwipe();
-          }
+          if (activeSlides.length <= 1) stopAutoSwipe();
         };
 
         const ensureAutoSwipe = () => {
@@ -906,10 +953,7 @@
           timerId = setInterval(() => {
             if (paused || modal.classList.contains("open")) return;
             const latest = getLoadedImages(rawImages);
-            if (latest.length <= 1) {
-              stopAutoSwipe();
-              return;
-            }
+            if (latest.length <= 1) { stopAutoSwipe(); return; }
             showSlide(currentIndex + 1, -1, false);
           }, AUTO_SWIPE_MS);
           cardTimers.push(timerId);
@@ -925,9 +969,8 @@
           probe.decoding = "async";
           probe.onload = () => {
             imageCache.set(src, "loaded");
-            if (!img.getAttribute("src")) {
-              showSlide(0, 0, false);
-            } else {
+            if (!img.getAttribute("src")) showSlide(0, 0, false);
+            else {
               activeSlides = getLoadedImages(rawImages);
               syncCarouselUI(activeSlides, currentIndex, badge, dotsWrap, manualCounter);
             }
@@ -945,17 +988,8 @@
         let startX = 0;
         let moved = false;
 
-        frame.addEventListener("pointerdown", (e) => {
-          paused = true;
-          startX = e.clientX;
-          moved = false;
-        });
-
-        frame.addEventListener("pointermove", (e) => {
-          if (!paused) return;
-          if (Math.abs(e.clientX - startX) > 12) moved = true;
-        });
-
+        frame.addEventListener("pointerdown", (e) => { paused = true; startX = e.clientX; moved = false; });
+        frame.addEventListener("pointermove", (e) => { if (paused && Math.abs(e.clientX - startX) > 12) moved = true; });
         frame.addEventListener("pointerup", (e) => {
           if (!paused) return;
           const dx = e.clientX - startX;
@@ -965,7 +999,6 @@
             showSlide(currentIndex + (dx < 0 ? 1 : -1), dx < 0 ? -1 : 1, true);
           }
         });
-
         frame.addEventListener("pointerleave", () => { paused = false; });
 
         const info = document.createElement("div");
@@ -986,7 +1019,6 @@
       if (!activeModalItem) return;
       const slides = activeModalSlides.length ? activeModalSlides : getLoadedImages(getItemImages(activeModalItem));
       modalTitle.textContent = activeModalItem.title;
-
       if (!slides.length) {
         modalCounter.textContent = "";
         modalCounter.classList.remove("show");
@@ -996,15 +1028,12 @@
         modalImg.removeAttribute("src");
         return;
       }
-
       activeModalIndex = ((activeModalIndex % slides.length) + slides.length) % slides.length;
       const src = slides[activeModalIndex];
-
       modalCounter.textContent = `${activeModalIndex + 1} / ${slides.length}`;
       modalCounter.classList.toggle("show", slides.length > 1 && activeModalManual);
       modalPrev.classList.toggle("show", slides.length > 1);
       modalNext.classList.toggle("show", slides.length > 1);
-
       modalMedia.classList.add("loaded");
       if (direction !== 0 && modalImg.getAttribute("src")) {
         modalImg.style.transform = `translate3d(${direction < 0 ? "-24px" : "24px"}, 0, 0)`;
@@ -1028,19 +1057,8 @@
       updateModalSlide(0);
     }
 
-    modalPrev.addEventListener("click", (e) => {
-      e.stopPropagation();
-      activeModalManual = true;
-      activeModalIndex -= 1;
-      updateModalSlide(1);
-    });
-
-    modalNext.addEventListener("click", (e) => {
-      e.stopPropagation();
-      activeModalManual = true;
-      activeModalIndex += 1;
-      updateModalSlide(-1);
-    });
+    modalPrev.addEventListener("click", (e) => { e.stopPropagation(); activeModalManual = true; activeModalIndex -= 1; updateModalSlide(1); });
+    modalNext.addEventListener("click", (e) => { e.stopPropagation(); activeModalManual = true; activeModalIndex += 1; updateModalSlide(-1); });
 
     let modalStartX = 0;
     modalMedia.addEventListener("pointerdown", (e) => { modalStartX = e.clientX; });
@@ -1071,12 +1089,8 @@
 
     document.addEventListener("keydown", e => {
       const key = e.key.toLowerCase();
-      if ((e.ctrlKey || e.metaKey) && ["a", "c", "x", "s", "u", "p"].includes(key)) {
-        e.preventDefault();
-      }
-      if (e.key === "F12" || (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key))) {
-        e.preventDefault();
-      }
+      if ((e.ctrlKey || e.metaKey) && ["a", "c", "x", "s", "u", "p"].includes(key)) e.preventDefault();
+      if (e.key === "F12" || (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key))) e.preventDefault();
       if (modal.classList.contains("open")) {
         if (e.key === "ArrowLeft") { activeModalManual = true; activeModalIndex -= 1; updateModalSlide(1); }
         if (e.key === "ArrowRight") { activeModalManual = true; activeModalIndex += 1; updateModalSlide(-1); }
@@ -1084,9 +1098,34 @@
       }
     });
 
+    async function loadPortfolioData() {
+      // 1) Local preview if admin saved in this browser
+      try {
+        const localRaw = localStorage.getItem(STORAGE_KEY);
+        if (localRaw) {
+          PORTFOLIO = normalizeData(JSON.parse(localRaw));
+          applyMetaText();
+          render();
+        }
+      } catch (_) {}
+
+      // 2) Live GitHub JSON (cache-busted so updates propagate fast)
+      try {
+        const res = await fetch(`${DATA_JSON_PATH}?t=${Date.now()}`, { cache: "no-store" });
+        if (res.ok) {
+          const remote = normalizeData(await res.json());
+          PORTFOLIO = remote;
+          applyMetaText();
+          render();
+        }
+      } catch (_) {}
+    }
+
     document.getElementById("year").textContent = new Date().getFullYear();
+    applyMetaText();
     initProfilePhoto();
     render();
+    loadPortfolioData();
   </script>
 </body>
 </html>
