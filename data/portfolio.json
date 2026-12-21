@@ -1,1 +1,41 @@
-
+{
+  "brand": "Design+ AI",
+  "name": "Salman Farsi",
+  "bio": "Design+ AI Portfolio — লোগো, ব্র্যান্ড আইডেন্টিটি, সোশ্যাল মিডিয়া পোস্ট ও ব্যানার ডিজাইনের নির্বাচিত সংগ্রহ।",
+  "works": [
+    {
+      "id": "logo-1",
+      "title": "Brand Identity Logo",
+      "cat": "logo",
+      "images": [
+        "images/logo-01.png",
+        "images/logo-01-alt1.png",
+        "images/logo-01-alt2.png"
+      ]
+    },
+    {
+      "id": "social-1",
+      "title": "For me",
+      "cat": "social",
+      "images": [
+        "images/social-01.jpg"
+      ]
+    },
+    {
+      "id": "banner-1",
+      "title": "Promotional Banner",
+      "cat": "banner",
+      "images": [
+        "images/banner-01.jpg"
+      ]
+    },
+    {
+      "id": "thumb-1",
+      "title": "YouTube Thumbnail",
+      "cat": "thumbnail",
+      "images": [
+        "images/thumb-01.jpg"
+      ]
+    }
+  ]
+}
