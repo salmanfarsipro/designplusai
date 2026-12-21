@@ -1,136 +1,106 @@
 <!DOCTYPE html>
-<html lang="bn" data-theme="light">
+<html lang="bn">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Admin Panel | Design+ AI</title>
   <style>
-    :root {
-      --bg: #f7f8fa;
-      --card: #ffffff;
-      --text: #111827;
-      --muted: #6b7280;
-      --border: #e5e7eb;
-      --accent: #0083FF;
-      --ok: #16a34a;
-      --warn: #d97706;
-    }
+    :root { --bg:#f7f8fa; --card:#fff; --text:#111827; --muted:#6b7280; --border:#e5e7eb; --accent:#0083FF; --ok:#16a34a; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Bengali", sans-serif;
-      padding: 24px 16px 64px;
-    }
+    body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Bengali", sans-serif; padding: 24px 16px 64px; }
     .wrap { max-width: 900px; margin: 0 auto; }
-    .top {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      margin-bottom: 20px; flex-wrap: wrap;
-    }
-    .top h1 { font-size: 1.25rem; font-weight: 700; }
-    .link-btn, .btn {
-      height: 38px; padding: 0 14px; border-radius: 8px; border: 1px solid var(--border);
-      background: var(--card); color: var(--text); font-size: 0.88rem; font-weight: 600;
-      text-decoration: none; display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
-    }
-    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .btn.ok { background: var(--ok); border-color: var(--ok); color: #fff; }
-    .panel {
-      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-      padding: 18px; margin-bottom: 18px;
-    }
-    .panel h2 { font-size: 1rem; margin-bottom: 12px; }
+    .top, .row-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .top { margin-bottom: 18px; }
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 16px; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     @media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
-    label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 4px; }
-    input, textarea, select {
-      width: 100%; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px;
-      font-size: 0.92rem; color: var(--text); background: var(--bg); font-family: inherit;
-    }
-    textarea { min-height: 76px; resize: vertical; }
-    .counter { font-size: 0.76rem; color: var(--muted); text-align: right; margin-top: 4px; }
-    .work-card {
-      border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 12px;
-      background: var(--bg);
-    }
-    .work-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
-    .badge { font-size: 0.75rem; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: #e0f2fe; color: #0369a1; }
+    label { display: block; font-size: .82rem; color: var(--muted); margin-bottom: 4px; }
+    input, textarea, select { width: 100%; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font-size: .92rem; background: var(--bg); color: var(--text); font-family: inherit; }
+    textarea { min-height: 74px; resize: vertical; }
+    .counter { font-size: .75rem; color: var(--muted); text-align: right; margin-top: 4px; }
+    .work-card { border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-top: 12px; background: var(--bg); }
+    .badge { font-size: .75rem; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: #e0f2fe; color: #0369a1; }
     .thumbs { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
-    .thumb-box {
-      width: 76px; border: 1px solid var(--border); border-radius: 8px; background: var(--card);
-      padding: 4px; text-align: center;
-    }
-    .thumb-box img { width: 100%; height: 54px; object-fit: contain; display: block; }
-    .thumb-box span { display: block; font-size: 0.65rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
-    .status { font-size: 0.86rem; color: var(--ok); margin-top: 8px; min-height: 20px; }
-    .lock-box { max-width: 400px; margin: 60px auto; }
-    .note { font-size: 0.82rem; color: var(--muted); line-height: 1.5; margin-top: 8px; }
-    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    .thumb { width: 74px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); padding: 4px; text-align: center; }
+    .thumb img { width: 100%; height: 52px; object-fit: contain; display: block; }
+    .thumb span { display: block; font-size: .65rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+    .btn, .link { height: 38px; padding: 0 14px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; cursor: pointer; }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn.ok { background: var(--ok); border-color: var(--ok); color: #fff; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+    .note { font-size: .82rem; color: var(--muted); margin-top: 8px; line-height: 1.5; }
+    .status { font-size: .86rem; color: var(--ok); margin-top: 10px; min-height: 20px; }
+    .lock { max-width: 400px; margin: 60px auto; }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <div id="lockScreen" class="panel lock-box">
-      <h2>Admin Lock</h2>
-      <p class="note">ছবি নড়চড়া বা ডিলিট করা যাবে না; শুধু টাইটেল, বায়ো ও ক্যারোসেল তালিকা দেখা ও সেভ করা যাবে।</p>
+    <div id="lockScreen" class="panel lock">
+      <h2 style="margin-bottom:8px;">Admin Lock</h2>
+      <p class="note">ছবি নড়চড়া বা মোছা যাবে না; শুধু টাইটেল, বায়ো ও ক্যারোসেল তালিকা দেখা ও সেভ করা যাবে।</p>
       <div style="margin-top:12px;">
-        <label for="pinInput">Admin PIN</label>
-        <input id="pinInput" type="password" placeholder="PIN লিখুন" />
+        <label for="pinInput">PIN (Default: 123456)</label>
+        <input id="pinInput" type="password" placeholder="123456" />
       </div>
       <div class="actions">
         <button class="btn primary" id="unlockBtn" type="button">Unlock</button>
-        <a class="link-btn" href="index.html">Back to Site</a>
+        <a class="link" href="index.html">Back</a>
       </div>
       <div class="status" id="lockMsg" style="color:#dc2626;"></div>
     </div>
 
-    <div id="adminApp" style="display:none;">
+    <div id="app" style="display:none;">
       <div class="top">
-        <h1>Design+ AI — Admin Panel</h1>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <a class="link-btn" href="index.html">View Portfolio</a>
+        <h1>Admin Panel</h1>
+        <div style="display:flex;gap:8px;">
+          <a class="link" href="index.html">View Site</a>
           <button class="btn" id="lockBtn" type="button">Lock</button>
         </div>
       </div>
 
       <div class="panel">
-        <h2>Profile & Bio Limits (UI সুরক্ষিত)</h2>
+        <h2 style="margin-bottom:10px;">Bio & Name Limits</h2>
         <div class="grid-2">
           <div>
-            <label for="brandInput">Brand Name (Max 40)</label>
+            <label>Brand (Max 40)</label>
             <input id="brandInput" maxlength="40" />
             <div class="counter" id="brandCount">0 / 40</div>
           </div>
           <div>
-            <label for="nameInput">Display Name (Max 36)</label>
+            <label>Name (Max 36)</label>
             <input id="nameInput" maxlength="36" />
             <div class="counter" id="nameCount">0 / 36</div>
           </div>
         </div>
         <div style="margin-top:10px;">
-          <label for="bioInput">Bio / Subtext — বাংলা বা ইংরেজি (Max 140)</label>
+          <label>Bio (Max 140)</label>
           <textarea id="bioInput" maxlength="140"></textarea>
           <div class="counter" id="bioCount">0 / 140</div>
         </div>
       </div>
 
       <div class="panel">
-        <div class="work-head">
-          <h2 style="margin:0;">Works, Posters & Carousels (Read-Only Image Assets)</h2>
-          <button class="btn primary" id="addWorkBtn" type="button">+ New Card</button>
+        <div class="row-head">
+          <h2>Works & Carousels (Read-Only Images)</h2>
+          <button class="btn primary" id="addCardBtn" type="button">+ New Card</button>
         </div>
-        <p class="note">প্রতিটি কার্ডের টাইটেল সর্বোচ্চ 48 অক্ষর, এবং প্রতি কার্ডে সর্বোচ্চ 25টি ছবি (<code>images/...</code>) যুক্ত করা যাবে। ছবিগুলো এখানে শুধু প্রিভিউ/গণনা দেখাবে—মোছার বা নড়ানোর সুযোগ নেই।</p>
-        <div id="worksList" style="margin-top:12px;"></div>
+        <div id="worksList"></div>
       </div>
 
       <div class="panel">
-        <h2>Publish & Sync to GitHub Pages</h2>
-        <p class="note">১) <strong>Save Local Preview</strong> চাপলে আপনার ফোনে সাথে সাথে প্রিভিউ হবে।<br/>২) <strong>Download data/portfolio.json</strong> চেপে ফাইলটি GitHub-এর <code>data/portfolio.json</code>-এ আপলোড করলে সব ভিজিটর লাইভ আপডেট পাবে।</p>
+        <h2 style="margin-bottom:8px;">Save</h2>
         <div class="actions">
-          <button class="btn ok" id="saveLocalBtn" type="button">Save Local Preview</button>
-          <button class="btn primary" id="downloadJsonBtn" type="button">Download portfolio.json</button>
-          <button class="btn" id="resetDefaultBtn" type="button">Reset Default</button>
+          <button class="btn ok" id="saveBtn" type="button">Save (Instant Preview)</button>
+          <button class="btn" id="resetBtn" type="button">Reset Default</button>
         </div>
+        <div style="margin-top:12px;">
+          <label>Optional: GitHub Fine-Grained Token (সবাইকে লাইভ দেখাতে চাইলে)</label>
+          <input id="ghToken" type="password" placeholder="github_pat_..." />
+          <div class="actions">
+            <button class="btn primary" id="syncGhBtn" type="button">Save & Sync to GitHub</button>
+          </div>
+        </div>
+        <p class="note">টোকেন ছাড়া <strong>Save</strong> চাপলে শুধু আপনার ফোনের ব্রাউজারে সেভ হবে। টোকেন দিলে <strong>data/portfolio.json</strong> ফাইল ছাড়াই সরাসরি GitHub-এ আপডেট হবে।</p>
         <div class="status" id="statusMsg"></div>
       </div>
     </div>
@@ -138,27 +108,17 @@
 
   <script>
     const STORAGE_KEY = "designplus_portfolio_v1";
-    const DATA_JSON_PATH = "data/portfolio.json";
+    const TOKEN_KEY = "dp_gh_token_v1";
     const MAX_IMAGES = 25;
-    // SHA-256 of default PIN "172007" — চাইলে নিজের PIN-এর SHA-256 দিয়ে বদলে নেবেন
-    const PIN_SHA256 = "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92"; // default: "123456"
-
+    const PIN_SHA256 = "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92"; // 123456
     const LIMITS = { brand: 40, name: 36, bio: 140, title: 48 };
+
     const DEFAULT_DATA = {
       brand: "Design+ AI",
       name: "Salman Farsi",
       bio: "Design+ AI Portfolio — লোগো, ব্র্যান্ড আইডেন্টিটি, সোশ্যাল মিডিয়া পোস্ট ও ব্যানার ডিজাইনের নির্বাচিত সংগ্রহ।",
       works: [
-        {
-          id: "logo-1",
-          title: "Brand Identity Logo",
-          cat: "logo",
-          images: [
-            "images/logo-01.png",
-            "images/logo-01-alt1.png",
-            "images/logo-01-alt2.png"
-          ]
-        },
+        { id: "logo-1", title: "Brand Identity Logo", cat: "logo", images: ["images/logo-01.png", "images/logo-01-alt1.png", "images/logo-01-alt2.png"] },
         { id: "social-1", title: "Product Campaign Post", cat: "social", images: ["images/social-01.jpg"] },
         { id: "banner-1", title: "Promotional Banner", cat: "banner", images: ["images/banner-01.jpg"] },
         { id: "thumb-1", title: "YouTube Thumbnail", cat: "thumbnail", images: ["images/thumb-01.jpg"] }
@@ -166,162 +126,123 @@
     };
 
     let state = structuredClone(DEFAULT_DATA);
+    try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) state = JSON.parse(raw); } catch (_) {}
 
-    async function sha256(text) {
-      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
-      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+    async function sha256(t) {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,"0")).join("");
     }
 
     document.getElementById("unlockBtn").addEventListener("click", async () => {
-      const pin = document.getElementById("pinInput").value.trim();
-      const hash = await sha256(pin);
-      if (hash === PIN_SHA256) {
+      const h = await sha256(document.getElementById("pinInput").value.trim());
+      if (h === PIN_SHA256) {
         sessionStorage.setItem("dp_admin_auth", "1");
         document.getElementById("lockScreen").style.display = "none";
-        document.getElementById("adminApp").style.display = "block";
-        await initAdmin();
-      } else {
-        document.getElementById("lockMsg").textContent = "ভুল PIN! (ডিফল্ট: 123456)";
-      }
+        document.getElementById("app").style.display = "block";
+        boot();
+      } else document.getElementById("lockMsg").textContent = "ভুল PIN (123456)";
     });
-
-    document.getElementById("lockBtn").addEventListener("click", () => {
-      sessionStorage.removeItem("dp_admin_auth");
-      location.reload();
-    });
+    document.getElementById("lockBtn").addEventListener("click", () => { sessionStorage.removeItem("dp_admin_auth"); location.reload(); });
 
     function updateCounters() {
-      const b = document.getElementById("brandInput");
-      const n = document.getElementById("nameInput");
-      const bio = document.getElementById("bioInput");
+      const b = document.getElementById("brandInput"), n = document.getElementById("nameInput"), bio = document.getElementById("bioInput");
       document.getElementById("brandCount").textContent = `${b.value.length} / ${LIMITS.brand}`;
       document.getElementById("nameCount").textContent = `${n.value.length} / ${LIMITS.name}`;
       document.getElementById("bioCount").textContent = `${bio.value.length} / ${LIMITS.bio}`;
     }
+
+    function esc(s) { return String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m])); }
 
     function renderWorks() {
       const wrap = document.getElementById("worksList");
       wrap.innerHTML = "";
       state.works.forEach((w, idx) => {
         const imgs = (w.images || []).slice(0, MAX_IMAGES);
-        const card = document.createElement("div");
-        card.className = "work-card";
+        const card = document.createElement("div"); card.className = "work-card";
         card.innerHTML = `
-          <div class="work-head">
-            <strong>Card #${idx + 1}</strong>
-            <span class="badge">${imgs.length} / ${MAX_IMAGES} images</span>
+          <div class="row-head"><strong>Card #${idx+1}</strong><span class="badge">${imgs.length} / ${MAX_IMAGES}</span></div>
+          <div class="grid-2" style="margin-top:8px;">
+            <div><label>Title (Max 48)</label><input data-i="${idx}" data-f="title" maxlength="48" value="${esc(w.title)}" /></div>
+            <div><label>Category</label><select data-i="${idx}" data-f="cat">
+              <option value="logo" ${w.cat==="logo"?"selected":""}>Logo</option>
+              <option value="social" ${w.cat==="social"?"selected":""}>Social</option>
+              <option value="banner" ${w.cat==="banner"?"selected":""}>Banner</option>
+              <option value="thumbnail" ${w.cat==="thumbnail"?"selected":""}>Thumbnail</option>
+            </select></div>
           </div>
-          <div class="grid-2">
-            <div>
-              <label>Title — বাংলা বা ইংরেজি (Max ${LIMITS.title})</label>
-              <input data-idx="${idx}" data-field="title" maxlength="${LIMITS.title}" value="${escapeAttr(w.title)}" />
-            </div>
-            <div>
-              <label>Category</label>
-              <select data-idx="${idx}" data-field="cat">
-                <option value="logo" ${w.cat === "logo" ? "selected" : ""}>Logo</option>
-                <option value="social" ${w.cat === "social" ? "selected" : ""}>Social</option>
-                <option value="banner" ${w.cat === "banner" ? "selected" : ""}>Banner</option>
-                <option value="thumbnail" ${w.cat === "thumbnail" ? "selected" : ""}>Thumbnail</option>
-              </select>
-            </div>
-          </div>
-          <div style="margin-top:10px;">
-            <label>Image paths in images/ (কমা দিয়ে আলাদা করুন, সর্বোচ্চ 25)</label>
-            <input data-idx="${idx}" data-field="images" value="${escapeAttr(imgs.join(", "))}" />
-          </div>
-          <div class="thumbs">
-            ${imgs.map(p => `<div class="thumb-box"><img src="${escapeAttr(p)}" alt="" onerror="this.style.opacity='0.2'" /><span>${escapeHtml(p.split("/").pop())}</span></div>`).join("")}
-          </div>
+          <div style="margin-top:8px;"><label>Images (comma separated, max 25)</label><input data-i="${idx}" data-f="images" value="${esc(imgs.join(", "))}" /></div>
+          <div class="thumbs">${imgs.map(p => `<div class="thumb"><img src="${esc(p)}" onerror="this.style.opacity='.2'" /><span>${esc(p.split("/").pop())}</span></div>`).join("")}</div>
         `;
         wrap.appendChild(card);
       });
-
-      wrap.querySelectorAll("input, select").forEach(el => {
-        el.addEventListener("input", () => {
-          const idx = Number(el.dataset.idx);
-          const field = el.dataset.field;
-          if (field === "title") state.works[idx].title = el.value.slice(0, LIMITS.title);
-          if (field === "cat") state.works[idx].cat = el.value;
-          if (field === "images") {
-            state.works[idx].images = el.value.split(",").map(s => s.trim()).filter(Boolean).slice(0, MAX_IMAGES);
-          }
-        });
-      });
+      wrap.querySelectorAll("input, select").forEach(el => el.addEventListener("input", () => {
+        const i = Number(el.dataset.i), f = el.dataset.f;
+        if (f === "title") state.works[i].title = el.value.slice(0, LIMITS.title);
+        if (f === "cat") state.works[i].cat = el.value;
+        if (f === "images") state.works[i].images = el.value.split(",").map(s => s.trim()).filter(Boolean).slice(0, MAX_IMAGES);
+      }));
     }
 
-    function escapeAttr(s) { return String(s || "").replace(/"/g, "&quot;"); }
-    function escapeHtml(s) { return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m])); }
-
-    function collectPayload() {
+    function collect() {
       return {
         brand: document.getElementById("brandInput").value.trim().slice(0, LIMITS.brand),
         name: document.getElementById("nameInput").value.trim().slice(0, LIMITS.name),
         bio: document.getElementById("bioInput").value.trim().slice(0, LIMITS.bio),
-        works: state.works.map((w, i) => ({
-          id: w.id || `work-${i + 1}`,
-          title: String(w.title || "").trim().slice(0, LIMITS.title),
-          cat: w.cat,
-          images: (w.images || []).slice(0, MAX_IMAGES)
-        }))
+        works: state.works.map((w, i) => ({ id: w.id || `w-${i+1}`, title: String(w.title||"").trim().slice(0, LIMITS.title), cat: w.cat, images: (w.images||[]).slice(0, MAX_IMAGES) }))
       };
     }
 
-    document.getElementById("addWorkBtn").addEventListener("click", () => {
-      state.works.push({ id: `work-${Date.now()}`, title: "New Poster", cat: "social", images: ["images/social-01.jpg"] });
+    document.getElementById("addCardBtn").addEventListener("click", () => {
+      state.works.push({ id: `w-${Date.now()}`, title: "New Poster", cat: "social", images: ["images/social-01.jpg"] });
       renderWorks();
     });
 
-    document.getElementById("saveLocalBtn").addEventListener("click", () => {
-      const payload = collectPayload();
+    document.getElementById("saveBtn").addEventListener("click", () => {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(collect()));
+      document.getElementById("statusMsg").textContent = "সেভ হয়েছে! View Site চাপলে এখনই দেখতে পাবেন।";
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      state = structuredClone(DEFAULT_DATA); localStorage.removeItem(STORAGE_KEY);
+      fill(); renderWorks(); document.getElementById("statusMsg").textContent = "ডিফল্টে রিসেট হয়েছে।";
+    });
+
+    document.getElementById("syncGhBtn").addEventListener("click", async () => {
+      const token = document.getElementById("ghToken").value.trim();
+      if (!token) { document.getElementById("statusMsg").textContent = "আগে GitHub Token দিন।"; return; }
+      localStorage.setItem(TOKEN_KEY, token);
+      const payload = collect();
+      const api = "https://api.github.com/repos/salmanfarsipro/designplusai/contents/data/portfolio.json";
+      const headers = { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json", "Content-Type": "application/json" };
+      let sha = "";
+      const cur = await fetch(`${api}?ref=main`, { headers });
+      if (cur.ok) sha = (await cur.json()).sha || "";
+      const bytes = new TextEncoder().encode(JSON.stringify(payload, null, 2));
+      let bin = ""; bytes.forEach(b => bin += String.fromCharCode(b));
+      const put = await fetch(api, { method: "PUT", headers, body: JSON.stringify({ message: "Sync from Admin", content: btoa(bin), branch: "main", ...(sha ? { sha } : {}) }) });
+      if (!put.ok) { document.getElementById("statusMsg").textContent = "GitHub Sync ব্যর্থ হয়েছে।"; return; }
       localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
-      document.getElementById("statusMsg").textContent = "লোকাল প্রিভিউ সেভ হয়েছে। সব ভিজিটরকে দেখাতে portfolio.json ডাউনলোড করে GitHub-এ আপলোড করুন।";
+      document.getElementById("statusMsg").textContent = "GitHub-এ সিঙ্ক হয়েছে! ১–২ মিনিটে সবার জন্য লাইভ হবে।";
     });
 
-    document.getElementById("downloadJsonBtn").addEventListener("click", () => {
-      const payload = collectPayload();
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "portfolio.json";
-      a.click();
-      URL.revokeObjectURL(a.href);
-      document.getElementById("statusMsg").textContent = "portfolio.json ডাউনলোড হয়েছে — GitHub-এ data/portfolio.json নামে আপলোড করুন।";
-    });
-
-    document.getElementById("resetDefaultBtn").addEventListener("click", () => {
-      state = structuredClone(DEFAULT_DATA);
-      localStorage.removeItem(STORAGE_KEY);
-      fillInputs();
-      renderWorks();
-      document.getElementById("statusMsg").textContent = "ডিফল্ট ডাটায় রিসেট করা হয়েছে।";
-    });
-
-    function fillInputs() {
+    function fill() {
       document.getElementById("brandInput").value = state.brand;
       document.getElementById("nameInput").value = state.name;
       document.getElementById("bioInput").value = state.bio;
       updateCounters();
     }
 
-    async function initAdmin() {
-      try {
-        const res = await fetch(`${DATA_JSON_PATH}?t=${Date.now()}`, { cache: "no-store" });
-        if (res.ok) state = await res.json();
-      } catch (_) {}
-      try {
-        const local = localStorage.getItem(STORAGE_KEY);
-        if (local) state = JSON.parse(local);
-      } catch (_) {}
-      fillInputs();
-      ["brandInput", "nameInput", "bioInput"].forEach(id => document.getElementById(id).addEventListener("input", updateCounters));
+    function boot() {
+      fill();
+      document.getElementById("ghToken").value = localStorage.getItem(TOKEN_KEY) || "";
+      ["brandInput","nameInput","bioInput"].forEach(id => document.getElementById(id).addEventListener("input", updateCounters));
       renderWorks();
     }
 
     if (sessionStorage.getItem("dp_admin_auth") === "1") {
       document.getElementById("lockScreen").style.display = "none";
-      document.getElementById("adminApp").style.display = "block";
-      initAdmin();
+      document.getElementById("app").style.display = "block";
+      boot();
     }
   </script>
 </body>
