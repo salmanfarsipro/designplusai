@@ -5,29 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Design+ AI | Salman Farsi</title>
 
-  <!-- Instant Preload for Profile Picture -->
   <link rel="preload" as="image" href="images/profile.png" fetchpriority="high" />
-
-  <!-- Brand Logo / Link Preview Meta Tags (Root path: brand-logo.png) -->
   <meta name="description" content="Design+ AI Portfolio — লোগো, ব্র্যান্ড আইডেন্টিটি, সোশ্যাল মিডিয়া পোস্ট ও ব্যানার ডিজাইনের নির্বাচিত সংগ্রহ।" />
   <link rel="icon" type="image/png" href="brand-logo.png" />
-
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Design+ AI" />
-  <meta property="og:title" content="Design+ AI | Salman Farsi" />
-  <meta property="og:description" content="লোগো, ব্র্যান্ড আইডেন্টিটি, সোশ্যাল মিডিয়া পোস্ট ও ব্যানার ডিজাইনের নির্বাচিত সংগ্রহ।" />
-  <meta property="og:url" content="https://salmanfarsipro.github.io/designplusai/" />
-  <meta property="og:image" content="https://salmanfarsipro.github.io/designplusai/brand-logo.png" />
-  <meta property="og:image:secure_url" content="https://salmanfarsipro.github.io/designplusai/brand-logo.png" />
-  <meta property="og:image:type" content="image/png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Design+ AI Brand Logo" />
-
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Design+ AI | Salman Farsi" />
-  <meta name="twitter:description" content="লোগো, ব্র্যান্ড আইডেন্টিটি, সোশ্যাল মিডিয়া পোস্ট ও ব্যানার ডিজাইনের নির্বাচিত সংগ্রহ।" />
-  <meta name="twitter:image" content="https://salmanfarsipro.github.io/designplusai/brand-logo.png" />
 
   <style>
     :root {
@@ -60,27 +40,14 @@
       margin: 0;
       padding: 0;
       -webkit-user-select: none !important;
-      -moz-user-select: none !important;
-      -ms-user-select: none !important;
       user-select: none !important;
       -webkit-touch-callout: none !important;
       -webkit-tap-highlight-color: transparent !important;
       outline: none !important;
     }
 
-    ::selection { background: transparent; color: inherit; }
-    ::-moz-selection { background: transparent; color: inherit; }
-
-    html {
-      width: 100%;
-      height: auto;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      background: var(--bg);
-    }
-
+    html { background: var(--bg); }
     body {
-      width: 100%;
       min-height: 100dvh;
       display: flex;
       flex-direction: column;
@@ -88,588 +55,168 @@
       background: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Bengali", sans-serif;
-      line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
       overflow-x: clip;
     }
 
-    main.wrap {
-      flex: 1 0 auto;
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .wrap {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; width: 100%; }
+    main.wrap { flex: 1 0 auto; display: flex; flex-direction: column; }
 
     header {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: var(--nav-h);
-      z-index: 60;
-      background: var(--bg);
-      border-bottom: 1px solid var(--border);
+      position: fixed; top: 0; left: 0; right: 0; height: var(--nav-h); z-index: 60;
+      background: var(--bg); border-bottom: 1px solid var(--border);
     }
-
-    .nav {
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      position: relative;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 1rem;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      white-space: nowrap;
-    }
-
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent);
-      display: inline-block;
-      flex-shrink: 0;
-    }
+    .nav { height: 100%; display: flex; align-items: center; justify-content: space-between; position: relative; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
 
     .menu-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      flex-shrink: 0;
+      width: 40px; height: 40px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); display: grid; place-items: center; cursor: pointer;
     }
-
-    .menu-btn svg {
-      width: 20px;
-      height: 20px;
-      stroke: currentColor;
-      stroke-width: 2;
-      stroke-linecap: round;
-    }
+    .menu-btn svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 
     .menu-panel {
-      position: absolute;
-      top: calc(var(--nav-h) - 6px);
-      right: 0;
-      width: 210px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 8px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
-      display: none;
-      flex-direction: column;
-      gap: 4px;
-      z-index: 70;
+      position: absolute; top: calc(var(--nav-h) - 6px); right: 0; width: 210px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 8px; box-shadow: 0 12px 28px rgba(0,0,0,.12); display: none; flex-direction: column; gap: 4px; z-index: 70;
     }
-
     .menu-panel.open { display: flex; }
 
     .menu-item {
-      width: 100%;
-      height: 40px;
-      padding: 0 12px;
-      border: none;
-      border-radius: 8px;
-      background: transparent;
-      color: var(--text);
-      font-size: 0.9rem;
-      font-weight: 500;
-      text-align: left;
-      text-decoration: none;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      cursor: pointer;
-      transition: background 0.15s ease;
+      height: 40px; padding: 0 12px; border: none; border-radius: 8px; background: transparent;
+      color: var(--text); font-size: 0.9rem; font-weight: 500; text-decoration: none;
+      display: flex; align-items: center; justify-content: space-between; cursor: pointer;
     }
-
     .menu-item:hover { background: var(--surface); }
     .menu-item.contact-link { color: var(--accent); }
 
-    .shimmer-box {
-      position: relative;
-      overflow: hidden;
-      background: var(--shimmer-a);
-    }
-
+    .shimmer-box { position: relative; overflow: hidden; background: var(--shimmer-a); }
     .shimmer-box::after {
-      content: "";
-      position: absolute;
-      top: -50%;
-      left: -50%;
-      width: 200%;
-      height: 200%;
-      background: linear-gradient(
-        115deg,
-        transparent 38%,
-        var(--shimmer-b) 50%,
-        transparent 62%
-      );
-      transform: translate3d(-60%, 0, 0);
-      animation: diagonalFlash 1.5s ease-in-out infinite;
-      will-change: transform;
-      pointer-events: none;
-      z-index: 1;
+      content: ""; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+      background: linear-gradient(115deg, transparent 38%, var(--shimmer-b) 50%, transparent 62%);
+      transform: translate3d(-60%,0,0); animation: diagonalFlash 1.5s ease-in-out infinite; pointer-events: none; z-index: 1;
     }
-
     .shimmer-box.loaded::after { display: none; }
-
-    @keyframes diagonalFlash {
-      0% { transform: translate3d(-60%, 0, 0); }
-      100% { transform: translate3d(60%, 0, 0); }
-    }
+    @keyframes diagonalFlash { 0% { transform: translate3d(-60%,0,0); } 100% { transform: translate3d(60%,0,0); } }
 
     .hero {
-      padding: 40px 0 32px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 14px;
+      padding: 40px 0 32px; border-bottom: 1px solid var(--border);
+      display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px;
     }
-
     .avatar-wrap {
-      position: relative;
-      width: 184px;
-      height: 184px;
-      border-radius: 50%;
-      border: 2px solid var(--border);
-      flex-shrink: 0;
-      display: grid;
-      place-items: center;
+      position: relative; width: 184px; height: 184px; border-radius: 50%;
+      border: 2px solid var(--border); display: grid; place-items: center;
     }
-
-    .avatar-fallback {
-      width: 92px;
-      height: 92px;
-      color: var(--muted);
-      opacity: 0.72;
-      z-index: 2;
-      pointer-events: none;
-    }
-
+    .avatar-fallback { width: 92px; height: 92px; color: var(--muted); opacity: .72; z-index: 2; }
     .avatar-wrap img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 50%;
-      display: none;
-      z-index: 3;
-      pointer-events: none;
-      -webkit-user-drag: none;
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+      border-radius: 50%; display: none; z-index: 3; pointer-events: none;
     }
-
     .avatar-wrap.has-photo img { display: block; }
     .avatar-wrap.has-photo .avatar-fallback { display: none; }
-
-    .avatar-shield {
-      position: absolute;
-      inset: 0;
-      border-radius: 50%;
-      z-index: 4;
-      background: transparent;
-    }
-
-    .hero-text h1 {
-      font-size: clamp(1.45rem, 3vw, 1.95rem);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 4px;
-    }
-
+    .hero-text h1 { font-size: clamp(1.45rem, 3vw, 1.95rem); font-weight: 700; margin-bottom: 4px; }
     .hero-text .sub {
-      color: var(--muted);
-      font-size: 0.92rem;
-      max-width: 480px;
-      margin: 0 auto;
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
+      color: var(--muted); font-size: 0.92rem; max-width: 480px; margin: 0 auto;
+      display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
     }
 
-    .filters {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      padding: 24px 0 20px;
-    }
-
+    .filters { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; padding: 24px 0 20px; }
     .tab {
-      height: 34px;
-      padding: 0 14px;
-      border-radius: 8px;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--muted);
-      font-size: 0.86rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.15s ease;
+      height: 34px; padding: 0 14px; border-radius: 8px; border: 1px solid transparent;
+      background: transparent; color: var(--muted); font-size: 0.86rem; font-weight: 500; cursor: pointer;
     }
+    .tab.active { color: var(--text); background: var(--surface); border-color: var(--border); }
 
-    .tab:hover {
-      color: var(--text);
-      background: var(--surface);
-    }
-
-    .tab.active {
-      color: var(--text);
-      background: var(--surface);
-      border-color: var(--border);
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-      padding-bottom: 64px;
-      align-content: start;
-    }
-
-    @media (max-width: 900px) {
-      .grid { grid-template-columns: repeat(2, 1fr); }
-    }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; padding-bottom: 64px; }
+    @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 560px) {
       .grid { grid-template-columns: 1fr; }
       .wrap { padding: 0 16px; }
-      .hero { padding: 32px 0 24px; }
       .avatar-wrap { width: 164px; height: 164px; }
-      .avatar-fallback { width: 82px; height: 82px; }
     }
 
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      cursor: pointer;
-      transition: border-color 0.2s ease, transform 0.2s ease;
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      overflow: hidden; cursor: pointer; transition: border-color .2s, transform .2s;
     }
+    .card:hover { border-color: var(--muted); transform: translateY(-2px); }
 
-    .card:hover {
-      border-color: var(--muted);
-      transform: translateY(-2px);
-    }
-
-    .frame {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      background: var(--surface);
-      touch-action: pan-y;
-    }
-
+    .frame { position: relative; width: 100%; aspect-ratio: 4 / 3; background: var(--surface); touch-action: pan-y; }
     .frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      padding: 0;
-      display: none;
-      opacity: 0;
-      transform: translate3d(0, 0, 0);
-      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
-      will-change: transform, opacity;
+      width: 100%; height: 100%; object-fit: contain; display: none; opacity: 0;
+      transform: translate3d(0,0,0); transition: transform .34s cubic-bezier(.22,1,.36,1), opacity .24s ease;
       pointer-events: none;
-      -webkit-user-drag: none;
     }
-
-    .frame.loaded img {
-      display: block;
-      opacity: 1;
-    }
-
-    .frame img.swipe-out-left {
-      transform: translate3d(-24px, 0, 0);
-      opacity: 0.25;
-    }
-
-    .frame img.swipe-out-right {
-      transform: translate3d(24px, 0, 0);
-      opacity: 0.25;
-    }
+    .frame.loaded img { display: block; opacity: 1; }
+    .frame img.swipe-out-left { transform: translate3d(-24px,0,0); opacity: .25; }
+    .frame img.swipe-out-right { transform: translate3d(24px,0,0); opacity: .25; }
 
     .carousel-badge {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      z-index: 3;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: rgba(15, 17, 21, 0.72);
-      color: #ffffff;
-      font-size: 0.72rem;
-      font-weight: 600;
-      display: none;
-      pointer-events: none;
+      position: absolute; top: 10px; right: 10px; z-index: 3; padding: 2px 8px;
+      border-radius: 999px; background: rgba(15,17,21,.72); color: #fff; font-size: .72rem; font-weight: 600; display: none;
     }
-
     .carousel-badge.show { display: inline-block; }
 
     .carousel-dots {
-      position: absolute;
-      bottom: 10px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 3;
-      display: none;
-      gap: 6px;
-      padding: 4px 8px;
-      border-radius: 999px;
-      background: rgba(15, 17, 21, 0.35);
-      pointer-events: none;
+      position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); z-index: 3;
+      display: none; gap: 6px; padding: 4px 8px; border-radius: 999px; background: rgba(15,17,21,.35);
     }
-
     .carousel-dots.show { display: flex; }
+    .carousel-dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.5); }
+    .carousel-dot.active { background: #fff; transform: scale(1.25); }
 
-    .carousel-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.5);
-      transition: transform 0.22s ease, background 0.22s ease;
-    }
+    .shield { position: absolute; inset: 0; z-index: 2; }
+    .info { padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid var(--border); }
+    .title { font-size: .9rem; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tag { font-size: .75rem; color: var(--muted); text-transform: uppercase; }
 
-    .carousel-dot.active {
-      background: #ffffff;
-      transform: scale(1.25);
-    }
-
-    .shield {
-      position: absolute;
-      inset: 0;
-      z-index: 2;
-      background: transparent;
-    }
-
-    .info {
-      padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      border-top: 1px solid var(--border);
-    }
-
-    .title {
-      font-size: 0.9rem;
-      font-weight: 500;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .tag {
-      font-size: 0.75rem;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      flex-shrink: 0;
-    }
-
-    footer {
-      flex-shrink: 0;
-      width: 100%;
-      border-top: 1px solid var(--border);
-      background: var(--bg);
-      padding: 24px 0;
-      color: var(--muted);
-      font-size: 0.84rem;
-    }
-
-    .foot-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
+    footer { border-top: 1px solid var(--border); background: var(--bg); padding: 24px 0; color: var(--muted); font-size: .84rem; }
+    .foot-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
 
     .modal {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      background: rgba(15, 17, 21, 0.88);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
+      position: fixed; inset: 0; z-index: 100; background: rgba(15,17,21,.88);
+      display: none; align-items: center; justify-content: center; padding: 20px;
     }
-
     .modal.open { display: flex; }
-
-    .modal-card {
-      width: 100%;
-      max-width: 820px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-    }
-
-    .modal-media {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      max-height: 70vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--surface);
-      touch-action: pan-y;
-    }
-
-    .modal-media img {
-      width: 100%;
-      height: 100%;
-      max-width: 100%;
-      max-height: 100%;
-      display: none;
-      object-fit: contain;
-      padding: 0;
-      transform: translate3d(0, 0, 0);
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
-      will-change: transform, opacity;
-      pointer-events: none;
-      -webkit-user-drag: none;
-    }
-
+    .modal-card { width: 100%; max-width: 820px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .modal-media { position: relative; width: 100%; aspect-ratio: 16 / 10; max-height: 70vh; display: flex; align-items: center; justify-content: center; background: var(--surface); touch-action: pan-y; }
+    .modal-media img { width: 100%; height: 100%; display: none; object-fit: contain; transition: transform .3s ease, opacity .2s ease; pointer-events: none; }
     .modal-media.loaded img { display: block; }
-
     .modal-nav {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 4;
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      font-size: 1.1rem;
-      display: none;
-      place-items: center;
-      cursor: pointer;
+      position: absolute; top: 50%; transform: translateY(-50%); z-index: 4; width: 38px; height: 38px;
+      border-radius: 50%; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 1.1rem; display: none; place-items: center; cursor: pointer;
     }
-
     .modal-nav.show { display: grid; }
     .modal-nav.prev { left: 12px; }
     .modal-nav.next { right: 12px; }
-
-    .modal-foot {
-      padding: 12px 16px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .modal-meta {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .modal-title {
-      font-size: 0.92rem;
-      font-weight: 500;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .modal-counter {
-      font-size: 0.78rem;
-      color: var(--muted);
-      flex-shrink: 0;
-      display: none;
-    }
-
+    .modal-foot { padding: 12px 16px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .modal-meta { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .modal-title { font-size: .92rem; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .modal-counter { font-size: .78rem; color: var(--muted); display: none; }
     .modal-counter.show { display: inline; }
-
-    .btn {
-      height: 36px;
-      padding: 0 14px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 0.85rem;
-      font-weight: 500;
-      cursor: pointer;
-    }
+    .btn { height: 36px; padding: 0 14px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-weight: 500; cursor: pointer; }
   </style>
 </head>
 <body oncontextmenu="return false;" onselectstart="return false;" ondragstart="return false;" oncopy="return false;" oncut="return false;">
-
   <header>
     <div class="wrap nav">
-      <div class="brand">
-        <span class="dot"></span>
-        <span id="brandText">Design+ AI</span>
-      </div>
-
+      <div class="brand"><span class="dot"></span><span id="brandText">Design+ AI</span></div>
       <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu">
-        <svg viewBox="0 0 24 24" fill="none">
-          <line x1="4" y1="7" x2="20" y2="7"></line>
-          <line x1="4" y1="12" x2="20" y2="12"></line>
-          <line x1="4" y1="17" x2="20" y2="17"></line>
-        </svg>
+        <svg viewBox="0 0 24 24" fill="none"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
       </button>
-
       <div class="menu-panel" id="menuPanel">
-        <button class="menu-item" id="themeBtn" type="button">
-          <span>Theme</span>
-          <span id="themeLabel">Dark</span>
-        </button>
-        <a class="menu-item contact-link" href="mailto:salmanfarsi172007@gmail.com">
-          <span>Contact</span>
-          <span>Email</span>
-        </a>
-        <a class="menu-item" href="admin.html">
-          <span>Admin</span>
-          <span>Panel</span>
-        </a>
+        <button class="menu-item" id="themeBtn" type="button"><span>Theme</span><span id="themeLabel">Dark</span></button>
+        <a class="menu-item contact-link" href="mailto:salmanfarsi172007@gmail.com"><span>Contact</span><span>Email</span></a>
+        <a class="menu-item" href="admin.html"><span>Admin</span><span>Panel</span></a>
       </div>
     </div>
   </header>
 
   <main class="wrap">
     <section class="hero">
-      <div class="avatar-wrap shimmer-box" id="avatarWrap" aria-label="Profile Picture">
-        <svg class="avatar-fallback" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M12 12c2.761 0 5-2.239 5-5s-2.239-5-5-5-5 2.239-5 5 2.239 5 5 5zm0 2c-4.418 0-8 2.239-8 5v1.5c0 .828.672 1.5 1.5 1.5h13c.828 0 1.5-.672 1.5-1.5V19c0-2.761-3.582-5-8-5z" />
-        </svg>
+      <div class="avatar-wrap shimmer-box" id="avatarWrap">
+        <svg class="avatar-fallback" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.761 0 5-2.239 5-5s-2.239-5-5-5-5 2.239-5 5 2.239 5 5 5zm0 2c-4.418 0-8 2.239-8 5v1.5c0 .828.672 1.5 1.5 1.5h13c.828 0 1.5-.672 1.5-1.5V19c0-2.761-3.582-5-8-5z"/></svg>
         <img id="avatarImg" alt="" />
-        <div class="avatar-shield"></div>
       </div>
       <div class="hero-text">
         <h1 id="heroName">Salman Farsi</h1>
@@ -698,9 +245,9 @@
   <div class="modal" id="modal">
     <div class="modal-card">
       <div class="modal-media shimmer-box" id="modalMedia">
-        <button class="modal-nav prev" id="modalPrev" type="button" aria-label="Previous">&lsaquo;</button>
+        <button class="modal-nav prev" id="modalPrev" type="button">&lsaquo;</button>
         <img id="modalImg" alt="" />
-        <button class="modal-nav next" id="modalNext" type="button" aria-label="Next">&rsaquo;</button>
+        <button class="modal-nav next" id="modalNext" type="button">&rsaquo;</button>
         <div class="shield"></div>
       </div>
       <div class="modal-foot">
@@ -718,48 +265,41 @@
     const AUTO_SWIPE_MS = 2800;
     const MAX_CAROUSEL_IMAGES = 25;
     const STORAGE_KEY = "designplus_portfolio_v1";
-    const DATA_JSON_PATH = "data/portfolio.json";
-
-    const LIMITS = {
-      brand: 40,
-      name: 36,
-      bio: 140,
-      title: 48
-    };
+    const LIMITS = { brand: 40, name: 36, bio: 140, title: 48 };
 
     const DEFAULT_DATA = {
       brand: "Design+ AI",
       name: "Salman Farsi",
       bio: "Design+ AI Portfolio — লোগো, ব্র্যান্ড আইডেন্টিটি, সোশ্যাল মিডিয়া পোস্ট ও ব্যানার ডিজাইনের নির্বাচিত সংগ্রহ।",
       works: [
-        {
-          id: "logo-1",
-          title: "Brand Identity Logo",
-          cat: "logo",
-          images: [
-            "images/logo-01.png",
-            "images/logo-01-alt1.png",
-            "images/logo-01-alt2.png",
-            "images/logo-01-alt3.png",
-            "images/logo-01-alt4.png",
-            "images/logo-01-alt5.png"
-          ]
-        },
+        { id: "logo-1", title: "Brand Identity Logo", cat: "logo", images: ["images/logo-01.png", "images/logo-01-alt1.png", "images/logo-01-alt2.png"] },
         { id: "social-1", title: "Product Campaign Post", cat: "social", images: ["images/social-01.jpg"] },
         { id: "banner-1", title: "Promotional Banner", cat: "banner", images: ["images/banner-01.jpg"] },
         { id: "thumb-1", title: "YouTube Thumbnail", cat: "thumbnail", images: ["images/thumb-01.jpg"] }
       ]
     };
 
+    function normalizeData(raw) {
+      const s = raw && typeof raw === "object" ? raw : DEFAULT_DATA;
+      const works = Array.isArray(s.works) ? s.works : DEFAULT_DATA.works;
+      return {
+        brand: String(s.brand || DEFAULT_DATA.brand).trim().slice(0, LIMITS.brand),
+        name: String(s.name || DEFAULT_DATA.name).trim().slice(0, LIMITS.name),
+        bio: String(s.bio || DEFAULT_DATA.bio).trim().slice(0, LIMITS.bio),
+        works: works.map((w, i) => ({
+          id: String(w.id || `w-${i+1}`),
+          title: String(w.title || "Untitled").trim().slice(0, LIMITS.title),
+          cat: ["logo","social","banner","thumbnail"].includes(w.cat) ? w.cat : "social",
+          images: (Array.isArray(w.images) ? w.images : (w.src ? [w.src] : [])).map(x => String(x || "").trim()).filter(Boolean).slice(0, MAX_CAROUSEL_IMAGES)
+        }))
+      };
+    }
+
     let PORTFOLIO = structuredClone(DEFAULT_DATA);
-    let currentFilter = "all";
+    try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) PORTFOLIO = normalizeData(JSON.parse(raw)); } catch (_) {}
 
     const avatarWrap = document.getElementById("avatarWrap");
     const avatarImg = document.getElementById("avatarImg");
-    const brandText = document.getElementById("brandText");
-    const footerBrand = document.getElementById("footerBrand");
-    const heroName = document.getElementById("heroName");
-    const heroBio = document.getElementById("heroBio");
     const grid = document.getElementById("grid");
     const modal = document.getElementById("modal");
     const modalMedia = document.getElementById("modalMedia");
@@ -775,61 +315,19 @@
     const imageCache = new Map();
     const cardTimers = [];
 
-    let activeModalItem = null;
-    let activeModalSlides = [];
-    let activeModalIndex = 0;
-    let activeModalManual = false;
+    let currentFilter = "all";
+    let activeItem = null, activeSlides = [], activeIdx = 0, activeManual = false;
 
-    function clampText(val, max) {
-      return String(val || "").trim().slice(0, max);
-    }
-
-    function normalizeData(raw) {
-      const src = raw && typeof raw === "object" ? raw : DEFAULT_DATA;
-      const works = Array.isArray(src.works) ? src.works : DEFAULT_DATA.works;
-      return {
-        brand: clampText(src.brand || DEFAULT_DATA.brand, LIMITS.brand),
-        name: clampText(src.name || DEFAULT_DATA.name, LIMITS.name),
-        bio: clampText(src.bio || DEFAULT_DATA.bio, LIMITS.bio),
-        works: works.map((w, i) => ({
-          id: String(w.id || `work-${i + 1}`),
-          title: clampText(w.title || "Untitled", LIMITS.title),
-          cat: ["logo", "social", "banner", "thumbnail"].includes(w.cat) ? w.cat : "social",
-          images: (Array.isArray(w.images) ? w.images : (w.src ? [w.src] : []))
-            .map(p => String(p || "").trim())
-            .filter(Boolean)
-            .slice(0, MAX_CAROUSEL_IMAGES)
-        }))
-      };
-    }
-
-    function applyMetaText() {
-      brandText.textContent = PORTFOLIO.brand;
-      footerBrand.textContent = PORTFOLIO.brand;
-      heroName.textContent = PORTFOLIO.name;
-      heroBio.textContent = PORTFOLIO.bio;
+    function applyMeta() {
+      document.getElementById("brandText").textContent = PORTFOLIO.brand;
+      document.getElementById("footerBrand").textContent = PORTFOLIO.brand;
+      document.getElementById("heroName").textContent = PORTFOLIO.name;
+      document.getElementById("heroBio").textContent = PORTFOLIO.bio;
       document.title = `${PORTFOLIO.brand} | ${PORTFOLIO.name}`;
     }
 
-    function getItemImages(item) {
-      return (Array.isArray(item.images) ? item.images : []).filter(Boolean).slice(0, MAX_CAROUSEL_IMAGES);
-    }
-
-    function getLoadedImages(imgs) {
-      return imgs.filter(src => imageCache.get(src) === "loaded");
-    }
-
-    menuBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      menuPanel.classList.toggle("open");
-    });
-
-    document.addEventListener("click", (e) => {
-      if (!menuPanel.contains(e.target) && e.target !== menuBtn) {
-        menuPanel.classList.remove("open");
-      }
-    });
-
+    menuBtn.addEventListener("click", (e) => { e.stopPropagation(); menuPanel.classList.toggle("open"); });
+    document.addEventListener("click", (e) => { if (!menuPanel.contains(e.target) && e.target !== menuBtn) menuPanel.classList.remove("open"); });
     themeBtn.addEventListener("click", () => {
       const root = document.documentElement;
       const isDark = root.getAttribute("data-theme") === "dark";
@@ -838,294 +336,145 @@
       menuPanel.classList.remove("open");
     });
 
-    function initProfilePhoto() {
-      if (!PROFILE_PHOTO) return;
-      avatarImg.decoding = "sync";
-      avatarImg.loading = "eager";
-      avatarImg.fetchPriority = "high";
-      const showAvatar = () => avatarWrap.classList.add("has-photo", "loaded");
-      avatarImg.onload = showAvatar;
-      avatarImg.onerror = () => {
-        avatarWrap.classList.remove("has-photo", "loaded");
-        avatarImg.removeAttribute("src");
-      };
+    function initProfile() {
+      avatarImg.onload = () => avatarWrap.classList.add("has-photo", "loaded");
+      avatarImg.onerror = () => { avatarWrap.classList.remove("has-photo", "loaded"); avatarImg.removeAttribute("src"); };
       avatarImg.src = PROFILE_PHOTO;
-      if (avatarImg.complete && avatarImg.naturalWidth > 0) showAvatar();
+      if (avatarImg.complete && avatarImg.naturalWidth > 0) avatarWrap.classList.add("has-photo", "loaded");
     }
 
-    function clearCardTimers() {
-      while (cardTimers.length) clearInterval(cardTimers.pop());
-    }
+    function clearTimers() { while (cardTimers.length) clearInterval(cardTimers.pop()); }
+    function loadedSlides(imgs) { return imgs.filter(s => imageCache.get(s) === "loaded"); }
 
-    function syncCarouselUI(slides, index, badge, dotsWrap, showCounter) {
-      const count = slides.length;
-      if (count <= 1) {
-        badge.classList.remove("show");
-        dotsWrap.classList.remove("show");
-        return;
-      }
-      badge.textContent = `${index + 1}/${count}`;
+    function syncUI(slides, idx, badge, dots, showCounter) {
+      if (slides.length <= 1) { badge.classList.remove("show"); dots.classList.remove("show"); return; }
+      badge.textContent = `${idx+1}/${slides.length}`;
       badge.classList.toggle("show", Boolean(showCounter));
-      dotsWrap.innerHTML = "";
-      for (let i = 0; i < count; i++) {
-        const d = document.createElement("span");
-        d.className = i === index ? "carousel-dot active" : "carousel-dot";
-        dotsWrap.appendChild(d);
-      }
-      dotsWrap.classList.add("show");
+      dots.innerHTML = slides.map((_, i) => `<span class="carousel-dot ${i===idx?'active':''}"></span>`).join("");
+      dots.classList.add("show");
     }
 
     function render(filter = currentFilter) {
       currentFilter = filter;
-      clearCardTimers();
+      clearTimers();
       grid.innerHTML = "";
-      const works = PORTFOLIO.works;
-      const list = filter === "all" ? works : works.filter(w => w.cat === filter);
+      const list = filter === "all" ? PORTFOLIO.works : PORTFOLIO.works.filter(w => w.cat === filter);
 
-      list.forEach((item, index) => {
-        const rawImages = getItemImages(item);
-        const card = document.createElement("article");
-        card.className = "card";
+      list.forEach((item, i) => {
+        const raw = (item.images || []).slice(0, MAX_CAROUSEL_IMAGES);
+        const card = document.createElement("article"); card.className = "card";
+        const frame = document.createElement("div"); frame.className = "frame shimmer-box";
+        const img = document.createElement("img"); img.decoding = "async"; img.loading = "eager"; if (i === 0) img.fetchPriority = "high";
+        const shield = document.createElement("div"); shield.className = "shield";
+        const badge = document.createElement("span"); badge.className = "carousel-badge";
+        const dots = document.createElement("div"); dots.className = "carousel-dots";
+        frame.append(img, shield, badge, dots);
 
-        const frame = document.createElement("div");
-        frame.className = "frame shimmer-box";
+        let paused = false, manual = false, idx = 0, timer = null;
+        const stop = () => { if (timer) { clearInterval(timer); timer = null; } };
 
-        const img = document.createElement("img");
-        img.decoding = "async";
-        img.loading = "eager";
-        if (index === 0) img.fetchPriority = "high";
-
-        const shield = document.createElement("div");
-        shield.className = "shield";
-
-        const badge = document.createElement("span");
-        badge.className = "carousel-badge";
-
-        const dotsWrap = document.createElement("div");
-        dotsWrap.className = "carousel-dots";
-
-        frame.append(img, shield, badge, dotsWrap);
-
-        let paused = false;
-        let manualCounter = false;
-        let currentIndex = 0;
-        let activeSlides = getLoadedImages(rawImages);
-        let timerId = null;
-
-        const stopAutoSwipe = () => {
-          if (timerId) { clearInterval(timerId); timerId = null; }
-        };
-
-        const showSlide = (idx, direction = 0, isManual = false) => {
-          activeSlides = getLoadedImages(rawImages);
-          if (!activeSlides.length) {
-            frame.classList.remove("loaded");
-            img.removeAttribute("src");
-            badge.classList.remove("show");
-            dotsWrap.classList.remove("show");
-            stopAutoSwipe();
-            return;
-          }
-          if (isManual) manualCounter = true;
-          currentIndex = ((idx % activeSlides.length) + activeSlides.length) % activeSlides.length;
-          const src = activeSlides[currentIndex];
-          frame.dataset.slideIndex = String(currentIndex);
-
-          const outClass = direction < 0 ? "swipe-out-left" : (direction > 0 ? "swipe-out-right" : "");
-          if (outClass && img.getAttribute("src")) {
-            img.classList.add(outClass);
-            setTimeout(() => {
-              img.src = src;
-              img.classList.remove("swipe-out-left", "swipe-out-right");
-            }, 90);
-          } else {
-            img.src = src;
-          }
-
+        const show = (nextIdx, dir = 0, isMan = false) => {
+          const slides = loadedSlides(raw);
+          if (!slides.length) { frame.classList.remove("loaded"); img.removeAttribute("src"); stop(); return; }
+          if (isMan) manual = true;
+          idx = ((nextIdx % slides.length) + slides.length) % slides.length;
+          const src = slides[idx];
+          const out = dir < 0 ? "swipe-out-left" : (dir > 0 ? "swipe-out-right" : "");
+          if (out && img.getAttribute("src")) {
+            img.classList.add(out);
+            setTimeout(() => { img.src = src; img.classList.remove("swipe-out-left","swipe-out-right"); }, 90);
+          } else img.src = src;
           frame.classList.add("loaded");
-          syncCarouselUI(activeSlides, currentIndex, badge, dotsWrap, manualCounter);
-          if (activeSlides.length <= 1) stopAutoSwipe();
+          syncUI(slides, idx, badge, dots, manual);
+          if (slides.length <= 1) stop();
         };
 
-        const ensureAutoSwipe = () => {
-          activeSlides = getLoadedImages(rawImages);
-          if (activeSlides.length <= 1 || timerId) return;
-          timerId = setInterval(() => {
+        const startAuto = () => {
+          if (loadedSlides(raw).length <= 1 || timer) return;
+          timer = setInterval(() => {
             if (paused || modal.classList.contains("open")) return;
-            const latest = getLoadedImages(rawImages);
-            if (latest.length <= 1) { stopAutoSwipe(); return; }
-            showSlide(currentIndex + 1, -1, false);
+            if (loadedSlides(raw).length <= 1) { stop(); return; }
+            show(idx + 1, -1, false);
           }, AUTO_SWIPE_MS);
-          cardTimers.push(timerId);
+          cardTimers.push(timer);
         };
 
-        rawImages.forEach((src) => {
-          if (imageCache.get(src) === "loaded") {
-            showSlide(currentIndex, 0, false);
-            ensureAutoSwipe();
-            return;
-          }
-          const probe = new Image();
-          probe.decoding = "async";
-          probe.onload = () => {
-            imageCache.set(src, "loaded");
-            if (!img.getAttribute("src")) showSlide(0, 0, false);
-            else {
-              activeSlides = getLoadedImages(rawImages);
-              syncCarouselUI(activeSlides, currentIndex, badge, dotsWrap, manualCounter);
-            }
-            ensureAutoSwipe();
-          };
-          probe.onerror = () => {
-            imageCache.set(src, "error");
-            activeSlides = getLoadedImages(rawImages);
-            if (activeSlides.length <= 1) stopAutoSwipe();
-            syncCarouselUI(activeSlides, currentIndex, badge, dotsWrap, manualCounter);
-          };
+        raw.forEach(src => {
+          if (imageCache.get(src) === "loaded") { show(idx, 0, false); startAuto(); return; }
+          const probe = new Image(); probe.decoding = "async";
+          probe.onload = () => { imageCache.set(src, "loaded"); if (!img.getAttribute("src")) show(0, 0, false); else syncUI(loadedSlides(raw), idx, badge, dots, manual); startAuto(); };
+          probe.onerror = () => { imageCache.set(src, "error"); if (loadedSlides(raw).length <= 1) stop(); syncUI(loadedSlides(raw), idx, badge, dots, manual); };
           probe.src = src;
         });
 
-        let startX = 0;
-        let moved = false;
-
-        frame.addEventListener("pointerdown", (e) => { paused = true; startX = e.clientX; moved = false; });
-        frame.addEventListener("pointermove", (e) => { if (paused && Math.abs(e.clientX - startX) > 12) moved = true; });
-        frame.addEventListener("pointerup", (e) => {
+        let sx = 0, moved = false;
+        frame.addEventListener("pointerdown", e => { paused = true; sx = e.clientX; moved = false; });
+        frame.addEventListener("pointermove", e => { if (paused && Math.abs(e.clientX - sx) > 12) moved = true; });
+        frame.addEventListener("pointerup", e => {
           if (!paused) return;
-          const dx = e.clientX - startX;
-          paused = false;
-          activeSlides = getLoadedImages(rawImages);
-          if (activeSlides.length > 1 && Math.abs(dx) > 36) {
-            showSlide(currentIndex + (dx < 0 ? 1 : -1), dx < 0 ? -1 : 1, true);
-          }
+          const dx = e.clientX - sx; paused = false;
+          if (loadedSlides(raw).length > 1 && Math.abs(dx) > 36) show(idx + (dx < 0 ? 1 : -1), dx < 0 ? -1 : 1, true);
         });
         frame.addEventListener("pointerleave", () => { paused = false; });
 
-        const info = document.createElement("div");
-        info.className = "info";
+        const info = document.createElement("div"); info.className = "info";
         info.innerHTML = `<span class="title">${item.title}</span><span class="tag">${item.cat}</span>`;
-
         card.append(frame, info);
-        card.addEventListener("click", () => {
-          if (moved) { moved = false; return; }
-          openModal(item, rawImages, currentIndex, manualCounter);
-        });
-
+        card.addEventListener("click", () => { if (moved) { moved = false; return; } openModal(item, raw, idx, manual); });
         grid.appendChild(card);
       });
     }
 
-    function updateModalSlide(direction = 0) {
-      if (!activeModalItem) return;
-      const slides = activeModalSlides.length ? activeModalSlides : getLoadedImages(getItemImages(activeModalItem));
-      modalTitle.textContent = activeModalItem.title;
-      if (!slides.length) {
-        modalCounter.textContent = "";
-        modalCounter.classList.remove("show");
-        modalPrev.classList.remove("show");
-        modalNext.classList.remove("show");
-        modalMedia.classList.remove("loaded");
-        modalImg.removeAttribute("src");
-        return;
-      }
-      activeModalIndex = ((activeModalIndex % slides.length) + slides.length) % slides.length;
-      const src = slides[activeModalIndex];
-      modalCounter.textContent = `${activeModalIndex + 1} / ${slides.length}`;
-      modalCounter.classList.toggle("show", slides.length > 1 && activeModalManual);
-      modalPrev.classList.toggle("show", slides.length > 1);
-      modalNext.classList.toggle("show", slides.length > 1);
+    function updateModal(dir = 0) {
+      if (!activeItem) return;
+      modalTitle.textContent = activeItem.title;
+      if (!activeSlides.length) { modalCounter.classList.remove("show"); modalPrev.classList.remove("show"); modalNext.classList.remove("show"); modalMedia.classList.remove("loaded"); return; }
+      activeIdx = ((activeIdx % activeSlides.length) + activeSlides.length) % activeSlides.length;
+      const src = activeSlides[activeIdx];
+      modalCounter.textContent = `${activeIdx+1} / ${activeSlides.length}`;
+      modalCounter.classList.toggle("show", activeSlides.length > 1 && activeManual);
+      modalPrev.classList.toggle("show", activeSlides.length > 1);
+      modalNext.classList.toggle("show", activeSlides.length > 1);
       modalMedia.classList.add("loaded");
-      if (direction !== 0 && modalImg.getAttribute("src")) {
-        modalImg.style.transform = `translate3d(${direction < 0 ? "-24px" : "24px"}, 0, 0)`;
-        modalImg.style.opacity = "0.25";
-        setTimeout(() => {
-          modalImg.src = src;
-          modalImg.style.transform = "translate3d(0, 0, 0)";
-          modalImg.style.opacity = "1";
-        }, 90);
-      } else {
-        modalImg.src = src;
-      }
+      if (dir !== 0 && modalImg.getAttribute("src")) {
+        modalImg.style.transform = `translate3d(${dir < 0 ? "-24px" : "24px"},0,0)`; modalImg.style.opacity = ".25";
+        setTimeout(() => { modalImg.src = src; modalImg.style.transform = "translate3d(0,0,0)"; modalImg.style.opacity = "1"; }, 90);
+      } else modalImg.src = src;
     }
 
-    function openModal(item, rawImages, startIndex = 0, isManual = false) {
-      activeModalItem = item;
-      activeModalSlides = getLoadedImages(rawImages);
-      activeModalIndex = startIndex;
-      activeModalManual = Boolean(isManual);
-      modal.classList.add("open");
-      updateModalSlide(0);
+    function openModal(item, raw, startIdx, isMan) {
+      activeItem = item; activeSlides = loadedSlides(raw); activeIdx = startIdx; activeManual = Boolean(isMan);
+      modal.classList.add("open"); updateModal(0);
     }
 
-    modalPrev.addEventListener("click", (e) => { e.stopPropagation(); activeModalManual = true; activeModalIndex -= 1; updateModalSlide(1); });
-    modalNext.addEventListener("click", (e) => { e.stopPropagation(); activeModalManual = true; activeModalIndex += 1; updateModalSlide(-1); });
-
-    let modalStartX = 0;
-    modalMedia.addEventListener("pointerdown", (e) => { modalStartX = e.clientX; });
-    modalMedia.addEventListener("pointerup", (e) => {
-      if (!activeModalItem || activeModalSlides.length <= 1) return;
-      const dx = e.clientX - modalStartX;
-      if (Math.abs(dx) > 36) {
-        activeModalManual = true;
-        activeModalIndex += dx < 0 ? 1 : -1;
-        updateModalSlide(dx < 0 ? -1 : 1);
-      }
+    modalPrev.addEventListener("click", e => { e.stopPropagation(); activeManual = true; activeIdx -= 1; updateModal(1); });
+    modalNext.addEventListener("click", e => { e.stopPropagation(); activeManual = true; activeIdx += 1; updateModal(-1); });
+    let msx = 0;
+    modalMedia.addEventListener("pointerdown", e => { msx = e.clientX; });
+    modalMedia.addEventListener("pointerup", e => {
+      if (activeSlides.length <= 1) return;
+      const dx = e.clientX - msx;
+      if (Math.abs(dx) > 36) { activeManual = true; activeIdx += dx < 0 ? 1 : -1; updateModal(dx < 0 ? -1 : 1); }
     });
 
-    document.querySelectorAll(".tab").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        render(btn.dataset.cat);
-      });
-    });
+    document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => {
+      document.querySelectorAll(".tab").forEach(x => x.classList.remove("active"));
+      b.classList.add("active"); render(b.dataset.cat);
+    }));
 
     document.getElementById("closeBtn").addEventListener("click", () => modal.classList.remove("open"));
     modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("open"); });
-
-    ["contextmenu", "selectstart", "dragstart", "copy", "cut"].forEach(evt => {
-      document.addEventListener(evt, e => e.preventDefault());
-    });
-
+    ["contextmenu","selectstart","dragstart","copy","cut"].forEach(evt => document.addEventListener(evt, e => e.preventDefault()));
     document.addEventListener("keydown", e => {
-      const key = e.key.toLowerCase();
-      if ((e.ctrlKey || e.metaKey) && ["a", "c", "x", "s", "u", "p"].includes(key)) e.preventDefault();
-      if (e.key === "F12" || (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key))) e.preventDefault();
       if (modal.classList.contains("open")) {
-        if (e.key === "ArrowLeft") { activeModalManual = true; activeModalIndex -= 1; updateModalSlide(1); }
-        if (e.key === "ArrowRight") { activeModalManual = true; activeModalIndex += 1; updateModalSlide(-1); }
+        if (e.key === "ArrowLeft") { activeManual = true; activeIdx -= 1; updateModal(1); }
+        if (e.key === "ArrowRight") { activeManual = true; activeIdx += 1; updateModal(-1); }
         if (e.key === "Escape") modal.classList.remove("open");
       }
     });
 
-    async function loadPortfolioData() {
-      // 1) Local preview if admin saved in this browser
-      try {
-        const localRaw = localStorage.getItem(STORAGE_KEY);
-        if (localRaw) {
-          PORTFOLIO = normalizeData(JSON.parse(localRaw));
-          applyMetaText();
-          render();
-        }
-      } catch (_) {}
-
-      // 2) Live GitHub JSON (cache-busted so updates propagate fast)
-      try {
-        const res = await fetch(`${DATA_JSON_PATH}?t=${Date.now()}`, { cache: "no-store" });
-        if (res.ok) {
-          const remote = normalizeData(await res.json());
-          PORTFOLIO = remote;
-          applyMetaText();
-          render();
-        }
-      } catch (_) {}
-    }
-
     document.getElementById("year").textContent = new Date().getFullYear();
-    applyMetaText();
-    initProfilePhoto();
-    render();
-    loadPortfolioData();
+    applyMeta(); initProfile(); render();
   </script>
 </body>
 </html>
