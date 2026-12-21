@@ -388,7 +388,9 @@
       padding: 0;
       display: none;
       opacity: 0;
-      transition: opacity 0.15s ease;
+      transform: translate3d(0, 0, 0);
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+      will-change: transform, opacity;
       pointer-events: none;
       -webkit-user-drag: none;
     }
@@ -396,6 +398,16 @@
     .frame.loaded img {
       display: block;
       opacity: 1;
+    }
+
+    .frame img.swipe-out-left {
+      transform: translate3d(-24px, 0, 0);
+      opacity: 0.25;
+    }
+
+    .frame img.swipe-out-right {
+      transform: translate3d(24px, 0, 0);
+      opacity: 0.25;
     }
 
     .carousel-badge {
@@ -436,7 +448,7 @@
       height: 6px;
       border-radius: 50%;
       background: rgba(255, 255, 255, 0.5);
-      transition: transform 0.2s ease, background 0.2s ease;
+      transition: transform 0.22s ease, background 0.22s ease;
     }
 
     .carousel-dot.active {
@@ -536,6 +548,9 @@
       display: none;
       object-fit: contain;
       padding: 0;
+      transform: translate3d(0, 0, 0);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+      will-change: transform, opacity;
       pointer-events: none;
       -webkit-user-drag: none;
     }
@@ -591,7 +606,10 @@
       font-size: 0.78rem;
       color: var(--muted);
       flex-shrink: 0;
+      display: none;
     }
+
+    .modal-counter.show { display: inline; }
 
     .btn {
       height: 36px;
@@ -700,7 +718,10 @@
         images: [
           "images/logo-01.png",
           "images/logo-01-alt1.png",
-          "images/logo-01-alt2.png"
+          "images/logo-01-alt2.png",
+          "images/logo-01-alt3.png",
+          "images/logo-01-alt4.png",
+          "images/logo-01-alt5.png"
         ]
       },
       { title: "Product Campaign Post", cat: "social", images: ["images/social-01.jpg"] },
@@ -728,6 +749,7 @@
     let activeModalItem = null;
     let activeModalSlides = [];
     let activeModalIndex = 0;
+    let activeModalManual = false;
 
     function getItemImages(item) {
       const raw = Array.isArray(item.images)
@@ -780,7 +802,7 @@
       while (cardTimers.length) clearInterval(cardTimers.pop());
     }
 
-    function syncCarouselUI(frame, slides, index, badge, dotsWrap) {
+    function syncCarouselUI(slides, index, badge, dotsWrap, showCounter) {
       const count = slides.length;
       if (count <= 1) {
         badge.classList.remove("show");
@@ -789,7 +811,7 @@
       }
 
       badge.textContent = `${index + 1}/${count}`;
-      badge.classList.add("show");
+      badge.classList.toggle("show", Boolean(showCounter));
 
       dotsWrap.innerHTML = "";
       for (let i = 0; i < count; i++) {
@@ -830,6 +852,7 @@
         frame.append(img, shield, badge, dotsWrap);
 
         let paused = false;
+        let manualCounter = false;
         let currentIndex = 0;
         let activeSlides = getLoadedImages(rawImages);
         let timerId = null;
@@ -841,7 +864,7 @@
           }
         };
 
-        const showSlide = (idx) => {
+        const showSlide = (idx, direction = 0, isManual = false) => {
           activeSlides = getLoadedImages(rawImages);
           if (!activeSlides.length) {
             frame.classList.remove("loaded");
@@ -852,12 +875,25 @@
             return;
           }
 
+          if (isManual) manualCounter = true;
+
           currentIndex = ((idx % activeSlides.length) + activeSlides.length) % activeSlides.length;
           const src = activeSlides[currentIndex];
           frame.dataset.slideIndex = String(currentIndex);
-          img.src = src;
+
+          const outClass = direction < 0 ? "swipe-out-left" : (direction > 0 ? "swipe-out-right" : "");
+          if (outClass && img.getAttribute("src")) {
+            img.classList.add(outClass);
+            setTimeout(() => {
+              img.src = src;
+              img.classList.remove("swipe-out-left", "swipe-out-right");
+            }, 90);
+          } else {
+            img.src = src;
+          }
+
           frame.classList.add("loaded");
-          syncCarouselUI(frame, activeSlides, currentIndex, badge, dotsWrap);
+          syncCarouselUI(activeSlides, currentIndex, badge, dotsWrap, manualCounter);
 
           if (activeSlides.length <= 1) {
             stopAutoSwipe();
@@ -874,15 +910,14 @@
               stopAutoSwipe();
               return;
             }
-            showSlide(currentIndex + 1);
+            showSlide(currentIndex + 1, -1, false);
           }, AUTO_SWIPE_MS);
           cardTimers.push(timerId);
         };
 
-        // Probe every configured image (up to 25) so broken/missing ones are excluded
         rawImages.forEach((src) => {
           if (imageCache.get(src) === "loaded") {
-            showSlide(currentIndex);
+            showSlide(currentIndex, 0, false);
             ensureAutoSwipe();
             return;
           }
@@ -891,10 +926,10 @@
           probe.onload = () => {
             imageCache.set(src, "loaded");
             if (!img.getAttribute("src")) {
-              showSlide(0);
+              showSlide(0, 0, false);
             } else {
               activeSlides = getLoadedImages(rawImages);
-              syncCarouselUI(frame, activeSlides, currentIndex, badge, dotsWrap);
+              syncCarouselUI(activeSlides, currentIndex, badge, dotsWrap, manualCounter);
             }
             ensureAutoSwipe();
           };
@@ -902,7 +937,7 @@
             imageCache.set(src, "error");
             activeSlides = getLoadedImages(rawImages);
             if (activeSlides.length <= 1) stopAutoSwipe();
-            syncCarouselUI(frame, activeSlides, currentIndex, badge, dotsWrap);
+            syncCarouselUI(activeSlides, currentIndex, badge, dotsWrap, manualCounter);
           };
           probe.src = src;
         });
@@ -927,7 +962,7 @@
           paused = false;
           activeSlides = getLoadedImages(rawImages);
           if (activeSlides.length > 1 && Math.abs(dx) > 36) {
-            showSlide(currentIndex + (dx < 0 ? 1 : -1));
+            showSlide(currentIndex + (dx < 0 ? 1 : -1), dx < 0 ? -1 : 1, true);
           }
         });
 
@@ -940,20 +975,21 @@
         card.append(frame, info);
         card.addEventListener("click", () => {
           if (moved) { moved = false; return; }
-          openModal(item, rawImages, currentIndex);
+          openModal(item, rawImages, currentIndex, manualCounter);
         });
 
         grid.appendChild(card);
       });
     }
 
-    function updateModalSlide() {
+    function updateModalSlide(direction = 0) {
       if (!activeModalItem) return;
       const slides = activeModalSlides.length ? activeModalSlides : getLoadedImages(getItemImages(activeModalItem));
       modalTitle.textContent = activeModalItem.title;
 
       if (!slides.length) {
         modalCounter.textContent = "";
+        modalCounter.classList.remove("show");
         modalPrev.classList.remove("show");
         modalNext.classList.remove("show");
         modalMedia.classList.remove("loaded");
@@ -964,32 +1000,46 @@
       activeModalIndex = ((activeModalIndex % slides.length) + slides.length) % slides.length;
       const src = slides[activeModalIndex];
 
-      modalCounter.textContent = slides.length > 1 ? `${activeModalIndex + 1} / ${slides.length}` : "";
+      modalCounter.textContent = `${activeModalIndex + 1} / ${slides.length}`;
+      modalCounter.classList.toggle("show", slides.length > 1 && activeModalManual);
       modalPrev.classList.toggle("show", slides.length > 1);
       modalNext.classList.toggle("show", slides.length > 1);
 
       modalMedia.classList.add("loaded");
-      modalImg.src = src;
+      if (direction !== 0 && modalImg.getAttribute("src")) {
+        modalImg.style.transform = `translate3d(${direction < 0 ? "-24px" : "24px"}, 0, 0)`;
+        modalImg.style.opacity = "0.25";
+        setTimeout(() => {
+          modalImg.src = src;
+          modalImg.style.transform = "translate3d(0, 0, 0)";
+          modalImg.style.opacity = "1";
+        }, 90);
+      } else {
+        modalImg.src = src;
+      }
     }
 
-    function openModal(item, rawImages, startIndex = 0) {
+    function openModal(item, rawImages, startIndex = 0, isManual = false) {
       activeModalItem = item;
       activeModalSlides = getLoadedImages(rawImages);
       activeModalIndex = startIndex;
+      activeModalManual = Boolean(isManual);
       modal.classList.add("open");
-      updateModalSlide();
+      updateModalSlide(0);
     }
 
     modalPrev.addEventListener("click", (e) => {
       e.stopPropagation();
+      activeModalManual = true;
       activeModalIndex -= 1;
-      updateModalSlide();
+      updateModalSlide(1);
     });
 
     modalNext.addEventListener("click", (e) => {
       e.stopPropagation();
+      activeModalManual = true;
       activeModalIndex += 1;
-      updateModalSlide();
+      updateModalSlide(-1);
     });
 
     let modalStartX = 0;
@@ -998,8 +1048,9 @@
       if (!activeModalItem || activeModalSlides.length <= 1) return;
       const dx = e.clientX - modalStartX;
       if (Math.abs(dx) > 36) {
+        activeModalManual = true;
         activeModalIndex += dx < 0 ? 1 : -1;
-        updateModalSlide();
+        updateModalSlide(dx < 0 ? -1 : 1);
       }
     });
 
@@ -1027,8 +1078,8 @@
         e.preventDefault();
       }
       if (modal.classList.contains("open")) {
-        if (e.key === "ArrowLeft") { activeModalIndex -= 1; updateModalSlide(); }
-        if (e.key === "ArrowRight") { activeModalIndex += 1; updateModalSlide(); }
+        if (e.key === "ArrowLeft") { activeModalManual = true; activeModalIndex -= 1; updateModalSlide(1); }
+        if (e.key === "ArrowRight") { activeModalManual = true; activeModalIndex += 1; updateModalSlide(-1); }
         if (e.key === "Escape") modal.classList.remove("open");
       }
     });
