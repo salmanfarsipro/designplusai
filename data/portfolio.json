@@ -1,0 +1,37 @@
+{
+  "brand": "Design+ AI",
+  "name": "Salman Farsi",
+  "bio": "Design+ AI Portfolio — লোগো, ব্র্যান্ড আইডেন্টিটি, সোশ্যাল মিডিয়া পোস্ট ও ব্যানার ডিজাইনের নির্বাচিত সংগ্রহ।",
+  "welcome": "স্বাগতম! 👋 আমার ডিজাইনের দুনিয়ায় আপনাকে পেয়ে ভালো লাগছে।",
+  "email": "salmanfarsi172007@gmail.com",
+  "whatsapp": "8801832382521",
+  "waMessage": "হ্যালো, আপনার পোর্টফোলিও দেখলাম। আমি একটি ডিজাইন করাতে চাই।",
+  "facebook": "https://www.facebook.com/designpluswithai.coom",
+  "facebookProfile": "https://www.facebook.com/salmanfarsi.coom",
+  "youtube": "https://www.youtube.com/@iam-designplusai",
+  "profile": "",
+  "works": [
+    {
+      "id": "logo-01",
+      "title": "Brand Identity Logo",
+      "cat": "logo",
+      "images": [
+        "images/logo-01.png",
+        "images/logo-01-alt1.png",
+        "images/logo-01-alt2.png",
+        "images/logo-01-alt3.png",
+        "images/logo-01-alt4.png",
+        "images/logo-01-alt5.png"
+      ]
+    },
+    {
+      "id": "social-01",
+      "title": "Product Campaign Post",
+      "cat": "social",
+      "images": [
+        "images/social-01.jpg"
+      ]
+    }
+  ],
+  "hidden": []
+}
