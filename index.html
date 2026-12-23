@@ -1,480 +1,678 @@
 <!DOCTYPE html>
 <html lang="bn" data-theme="light">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Design+ AI | Salman Farsi</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Design+ AI | Salman Farsi</title>
+<meta name="description" content="Design+ AI Portfolio — লোগো, ব্র্যান্ড আইডেন্টিটি, সোশ্যাল মিডিয়া পোস্ট ও ব্যানার ডিজাইনের নির্বাচিত সংগ্রহ।">
+<meta property="og:title" content="Design+ AI | Salman Farsi">
+<meta property="og:description" content="লোগো, সোশ্যাল মিডিয়া পোস্ট, ব্যানার ও থাম্বনেইল ডিজাইন।">
+<meta name="theme-color" content="#0070e0">
+<link rel="icon" type="image/png" href="brand-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;700;800&family=Hind+Siliguri:wght@400;500;600&display=swap">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('dp_theme')||'light'}catch(e){}</script>
+<style>
+:root{--blue:#0083ff;--hero:#0070e0;--sun:#ffcb45;--ink:#10213d;--mute:#5d6b85;--paper:#f3f8ff;--card:#fff;--line:#e0e9f6;--nav:60px;
+  --display:"Baloo Da 2","Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;--body:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif}
+[data-theme=dark]{--paper:#0a1222;--card:#111c33;--ink:#eef3ff;--mute:#9ba9c6;--line:#22314f;--hero:#0a5cb8;--blue:#4aa8ff}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.65 var(--body);padding-top:var(--nav);overflow-x:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body.lock{overflow:hidden}
+h1,h2,h3{font-family:var(--display);line-height:1.3}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+img{-webkit-user-drag:none}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{width:100%;max-width:1100px;margin:0 auto;padding:0 18px}
 
-  <link rel="preload" as="image" href="images/profile.png" fetchpriority="high" />
-  <meta name="description" content="Design+ AI Portfolio — লোগো, ব্র্যান্ড আইডেন্টিটি, সোশ্যাল মিডিয়া পোস্ট ও ব্যানার ডিজাইনের নির্বাচিত সংগ্রহ।" />
-  <link rel="icon" type="image/png" href="brand-logo.png" />
+/* উপরের বার */
+.top{position:fixed;inset:0 0 auto;height:var(--nav);z-index:60;background:var(--card);border-bottom:1px solid var(--line)}
+.top .wrap{height:100%;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font:800 1.15rem var(--display);min-width:0}
+.brand span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mark{width:32px;height:32px;border-radius:11px 11px 11px 3px;background:var(--hero);color:#fff;display:grid;place-items:center;flex:none}
+.mark svg{stroke-width:3.2;width:18px;height:18px}
+.burger{width:44px;height:44px;border-radius:14px;background:var(--paper);display:grid;place-content:center;gap:5px}
+.burger i{display:block;width:20px;height:2.5px;border-radius:2px;background:var(--ink);transition:transform .25s,width .25s,opacity .2s}
+.burger i:nth-child(2){width:13px}
+.burger[aria-expanded=true] i:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+.burger[aria-expanded=true] i:nth-child(2){opacity:0}
+.burger[aria-expanded=true] i:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
 
-  <style>
-    :root {
-      --bg: #ffffff;
-      --surface: #f7f8fa;
-      --card: #ffffff;
-      --text: #111827;
-      --muted: #6b7280;
-      --border: #e5e7eb;
-      --accent: #0083FF;
-      --shimmer-a: #eef1f5;
-      --shimmer-b: #dce2ea;
-      --nav-h: 64px;
-    }
+/* উপর থেকে নামা মেনু */
+.scrim{position:fixed;inset:var(--nav) 0 0;z-index:50;background:rgba(8,18,36,.45);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.scrim.open{opacity:1;visibility:visible}
+.menu{position:fixed;top:var(--nav);right:0;z-index:55;width:100%;max-height:calc(100% - var(--nav));overflow-y:auto;background:var(--card);border-radius:0 0 26px 26px;padding:10px 14px 18px;transform:translateY(-105%);visibility:hidden;transition:transform .38s cubic-bezier(.22,1,.36,1),visibility 0s .38s}
+.menu.open{transform:none;visibility:visible;transition:transform .38s cubic-bezier(.22,1,.36,1)}
+@media(min-width:600px){.menu{width:340px;right:12px;top:calc(var(--nav) + 8px);border-radius:22px;border:1px solid var(--line);transform:translateY(calc(-100% - 80px))}}
+.menu a,.menu .row{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:50px;padding:0 14px;border-radius:14px;font-weight:500}
+.menu a:hover,.menu .row:hover{background:var(--paper)}
+.menu a svg{color:var(--mute);width:17px}
+.menu .row{border-top:1px solid var(--line);border-radius:0 0 14px 14px;margin-top:6px;padding-top:4px}
+.menu .row span:last-child{color:var(--blue);font-weight:600}
 
-    [data-theme="dark"] {
-      --bg: #0f1115;
-      --surface: #161920;
-      --card: #161920;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
-      --border: #262b36;
-      --accent: #3b9eff;
-      --shimmer-a: #1a1f29;
-      --shimmer-b: #283142;
-    }
+/* হিরো */
+.hero{background-color:var(--hero);background-image:radial-gradient(rgba(255,255,255,.16) 1.2px,transparent 1.3px);background-size:22px 22px;color:#fff;border-radius:0 0 34px 34px}
+.hero .wrap{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:34px;padding-bottom:32px}
+.face{position:relative;width:164px;height:164px;margin-bottom:18px;flex:none}
+.photo{width:100%;height:100%;border-radius:50%;border:5px solid #fff;overflow:hidden;background:#d8eaff;color:#7aaee6;display:grid;place-items:center}
+.photo svg{width:80px;height:80px}
+.photo img{grid-area:1/1;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}
+.photo>svg{grid-area:1/1}
+.photo img.ok{opacity:1}
+.bubble{position:absolute;right:-16px;top:-6px;width:62px;height:62px;border-radius:50%;background:#fff;color:var(--hero);display:grid;place-items:center;font:800 1.55rem/1 var(--display);box-shadow:0 8px 20px rgba(0,30,80,.28);animation:bob 3.6s ease-in-out infinite}
+.bubble b{padding-top:4px}
+.bubble small{position:absolute;left:-13px;top:-7px;background:#fff;border-radius:12px;padding:1px 9px 0;font:700 .72rem/1.7 var(--display);transform:rotate(-20deg)}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.hero h1{font-size:clamp(2.1rem,8vw,3.5rem);font-weight:800;overflow-wrap:anywhere}
+.hero p{max-width:34em;margin:4px 0 20px;color:#fff;overflow-wrap:anywhere}
+.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:4px 22px;border-radius:40px;font-weight:600;transition:transform .15s}
+.btn:active{transform:scale(.96)}
+.btn.white{background:#fff;color:#0058b3}
+.btn.wa{background:#25d366;color:#04351a}
+.btn.blue{background:var(--hero);color:#fff}
+.btn.outline{border:1.5px solid rgba(255,255,255,.7);color:#fff}
+.social{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.social a{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:2px 14px;border-radius:30px;background:rgba(0,30,80,.26);font-size:.88rem;font-weight:500}
+.social a:hover{background:rgba(0,30,80,.45)}
+@media(min-width:820px){
+  .hero .wrap{flex-direction:row-reverse;justify-content:space-between;text-align:left;gap:48px;padding-top:56px;padding-bottom:56px}
+  .face{width:280px;height:280px;margin:0 30px 0 0}
+  .bubble{width:92px;height:92px;font-size:2.3rem;right:-18px;top:0}.bubble small{font-size:.95rem;left:-18px}
+  .hero .acts,.hero .social{justify-content:flex-start}
+}
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-user-select: none !important;
-      user-select: none !important;
-      -webkit-touch-callout: none !important;
-      -webkit-tap-highlight-color: transparent !important;
-      outline: none !important;
-    }
+/* ফিল্টার */
+.filters{position:sticky;top:var(--nav);z-index:20;background:var(--paper)}
+.filters .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:14px;padding-bottom:12px;scrollbar-width:none}
+.filters .wrap::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:38px;padding:2px 17px;border-radius:30px;background:var(--card);border:1px solid var(--line);color:var(--mute);font-weight:500;font-size:.92rem;transition:background .2s,color .2s}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.chip:first-child{margin-left:auto}.chip:last-child{margin-right:auto}
 
-    html { background: var(--bg); }
-    body {
-      min-height: 100dvh;
-      display: flex;
-      flex-direction: column;
-      padding-top: var(--nav-h);
-      background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Bengali", sans-serif;
-      overflow-x: clip;
-    }
+/* কার্ড */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:20px;padding-top:8px;padding-bottom:36px;min-height:200px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:8px;min-width:0;transition:transform .25s,box-shadow .25s}
+@media(hover:hover){.card:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(0,80,170,.16)}}
+.media{position:relative;aspect-ratio:1;border-radius:18px;overflow:hidden;background:var(--paper);cursor:zoom-in}
+.track{display:flex;width:100%;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+.slide{position:relative;flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always}
+.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .3s}
+.slide img.ok{opacity:1}
+.slide:not(.ready)::after,.skeleton::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(0,131,255,.13) 50%,transparent 65%);animation:shine 1.3s linear infinite}
+@keyframes shine{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.skeleton{position:relative;overflow:hidden;aspect-ratio:1;border-radius:24px;background:var(--card);border:1px solid var(--line)}
+.count{position:absolute;top:10px;right:10px;background:rgba(10,18,34,.74);color:#fff;border-radius:20px;padding:1px 10px;font-size:.78rem;font-weight:600;pointer-events:none}
+.dots{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:flex;align-items:center;gap:5px;padding:6px 9px;border-radius:20px;background:rgba(10,18,34,.5);pointer-events:none}
+.dots i{width:6px;height:6px;border-radius:6px;background:rgba(255,255,255,.55);transition:width .25s,background .25s}
+.dots i.sm{width:4px;height:4px}
+.dots i.on{width:16px;background:#fff}
+.info{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 8px 4px}
+.info h3{font-size:1.02rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag{flex:none;font-size:.76rem;font-weight:600;padding:1px 11px;border-radius:20px;background:var(--paper);color:var(--blue)}
+@media(min-width:700px){.grid{grid-template-columns:repeat(auto-fit,minmax(300px,340px));justify-content:center}}
+@media(max-width:480px){.filters .wrap{gap:6px;padding-left:12px;padding-right:12px}.chip{padding:2px 12px;font-size:.88rem}}
+.empty{grid-column:1/-1;text-align:center;padding:42px 10px;color:var(--mute)}
+.empty .btn{margin-top:14px}
 
-    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; width: 100%; }
-    main.wrap { flex: 1 0 auto; display: flex; flex-direction: column; }
+/* নিচের অংশ */
+.order{background:var(--card);border:1px solid var(--line);border-radius:26px;text-align:center;padding:28px 18px;margin-bottom:34px}
+.order h2{font-size:1.45rem}
+.order p{color:var(--mute);margin:4px 0 16px}
+footer{border-top:1px solid var(--line);background:var(--card);text-align:center;padding:28px 0 calc(90px + env(safe-area-inset-bottom));color:var(--mute);font-size:.9rem}
+footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin-bottom:14px;color:var(--ink);font-weight:500}
+footer .mail{display:inline-block;-webkit-user-select:text;user-select:text;color:var(--blue);font-weight:600;overflow-wrap:anywhere;margin-bottom:6px}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:30;width:56px;height:56px;border-radius:50% 50% 8px 50%;background:#25d366;color:#04351a;display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,60,30,.3)}
+.fab svg{width:27px;height:27px}
 
-    header {
-      position: fixed; top: 0; left: 0; right: 0; height: var(--nav-h); z-index: 60;
-      background: var(--bg); border-bottom: 1px solid var(--border);
-    }
-    .nav { height: 100%; display: flex; align-items: center; justify-content: space-between; position: relative; }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+/* আলাদা পাতা */
+.page{position:fixed;inset:0;z-index:70;background:var(--paper);overflow-y:auto;overscroll-behavior:contain;transform:translateX(100%);visibility:hidden;transition:transform .34s cubic-bezier(.22,1,.36,1),visibility 0s .34s}
+.page.open{transform:none;visibility:visible;transition:transform .34s cubic-bezier(.22,1,.36,1)}
+.page header{position:sticky;top:0;height:var(--nav);background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px;padding:0 10px;z-index:1}
+.page header button{display:flex;align-items:center;gap:4px;min-height:42px;padding:2px 14px 2px 8px;border-radius:30px;background:var(--paper);font-weight:600}
+.page article{max-width:640px;margin:0 auto;padding:24px 18px 60px;-webkit-user-select:text;user-select:text}
+.page h2{font-size:1.8rem;margin-bottom:10px}
+.page h3{font-size:1.1rem;margin:22px 0 4px}
+.page p,.page li{overflow-wrap:anywhere;margin-bottom:8px}
+.page ul{padding-left:22px}
+.page .mute{color:var(--mute);font-size:.88rem}
+.links{display:grid;gap:10px;margin-top:14px}
+.links a{display:flex;align-items:center;gap:14px;padding:13px 16px;border-radius:18px;background:var(--card);border:1px solid var(--line);font-weight:600}
+.links a svg{color:var(--blue);width:24px;height:24px}
+.links small{display:block;font-weight:400;color:var(--mute);overflow-wrap:anywhere}
 
-    .menu-btn {
-      width: 40px; height: 40px; border-radius: 8px; border: 1px solid var(--border);
-      background: var(--surface); color: var(--text); display: grid; place-items: center; cursor: pointer;
-    }
-    .menu-btn svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+/* বড় করে দেখা */
+.viewer{position:fixed;inset:0;z-index:80;background:#060c18;color:#fff;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .22s,visibility .22s}
+.viewer.open{opacity:1;visibility:visible}
+.viewer .bar{display:flex;align-items:center;gap:12px;padding:10px 12px}
+.viewer h2{flex:1;min-width:0;font-size:1.05rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.round{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.13);display:grid;place-items:center;flex:none}
+.stage{position:relative;flex:1;min-height:0}
+.stage .round{position:absolute;top:50%;margin-top:-22px;background:rgba(6,12,24,.7)}
+.stage .prev{left:10px}.stage .next{right:10px}
+@media(hover:none){.stage .round{display:none}}
+.viewer footer{background:none;border:0;padding:12px 12px calc(16px + env(safe-area-inset-bottom));color:#fff}
 
-    .menu-panel {
-      position: absolute; top: calc(var(--nav-h) - 6px); right: 0; width: 210px;
-      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-      padding: 8px; box-shadow: 0 12px 28px rgba(0,0,0,.12); display: none; flex-direction: column; gap: 4px; z-index: 70;
-    }
-    .menu-panel.open { display: flex; }
+/* বাম পাশের নোটিফিকেশন */
+.toast{position:fixed;left:0;top:44%;z-index:90;width:max-content;max-width:min(290px,84vw);background:var(--card);border:1px solid var(--line);border-left:5px solid var(--sun);border-radius:0 20px 20px 0;padding:12px 40px 12px 14px;box-shadow:0 14px 34px rgba(0,30,70,.24);font-size:.92rem;line-height:1.55;transform:translateX(-110%);visibility:hidden;transition:transform .45s cubic-bezier(.22,1,.36,1),visibility 0s .45s}
+.toast.on{transform:none;visibility:visible;transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.toast .x{position:absolute;top:5px;right:5px;width:32px;height:32px;display:grid;place-items:center;color:var(--mute)}
+.toast .x svg{width:15px;height:15px}
+.toast .row{display:flex;gap:8px;margin-top:9px}
+.toast .row button{min-height:36px;padding:2px 16px;border-radius:30px;border:1px solid var(--line);font-weight:600}
+.toast .row button:first-child{background:var(--hero);border-color:var(--hero);color:#fff}
+.toast small{display:block;color:var(--mute);margin-top:6px}
 
-    .menu-item {
-      height: 40px; padding: 0 12px; border: none; border-radius: 8px; background: transparent;
-      color: var(--text); font-size: 0.9rem; font-weight: 500; text-decoration: none;
-      display: flex; align-items: center; justify-content: space-between; cursor: pointer;
-    }
-    .menu-item:hover { background: var(--surface); }
-    .menu-item.contact-link { color: var(--accent); }
-
-    .shimmer-box { position: relative; overflow: hidden; background: var(--shimmer-a); }
-    .shimmer-box::after {
-      content: ""; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
-      background: linear-gradient(115deg, transparent 38%, var(--shimmer-b) 50%, transparent 62%);
-      transform: translate3d(-60%,0,0); animation: diagonalFlash 1.5s ease-in-out infinite; pointer-events: none; z-index: 1;
-    }
-    .shimmer-box.loaded::after { display: none; }
-    @keyframes diagonalFlash { 0% { transform: translate3d(-60%,0,0); } 100% { transform: translate3d(60%,0,0); } }
-
-    .hero {
-      padding: 40px 0 32px; border-bottom: 1px solid var(--border);
-      display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px;
-    }
-    .avatar-wrap {
-      position: relative; width: 184px; height: 184px; border-radius: 50%;
-      border: 2px solid var(--border); display: grid; place-items: center;
-    }
-    .avatar-fallback { width: 92px; height: 92px; color: var(--muted); opacity: .72; z-index: 2; }
-    .avatar-wrap img {
-      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-      border-radius: 50%; display: none; z-index: 3; pointer-events: none;
-    }
-    .avatar-wrap.has-photo img { display: block; }
-    .avatar-wrap.has-photo .avatar-fallback { display: none; }
-    .hero-text h1 { font-size: clamp(1.45rem, 3vw, 1.95rem); font-weight: 700; margin-bottom: 4px; }
-    .hero-text .sub {
-      color: var(--muted); font-size: 0.92rem; max-width: 480px; margin: 0 auto;
-      display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
-    }
-
-    .filters { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; padding: 24px 0 20px; }
-    .tab {
-      height: 34px; padding: 0 14px; border-radius: 8px; border: 1px solid transparent;
-      background: transparent; color: var(--muted); font-size: 0.86rem; font-weight: 500; cursor: pointer;
-    }
-    .tab.active { color: var(--text); background: var(--surface); border-color: var(--border); }
-
-    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; padding-bottom: 64px; }
-    @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 560px) {
-      .grid { grid-template-columns: 1fr; }
-      .wrap { padding: 0 16px; }
-      .avatar-wrap { width: 164px; height: 164px; }
-    }
-
-    .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-      overflow: hidden; cursor: pointer; transition: border-color .2s, transform .2s;
-    }
-    .card:hover { border-color: var(--muted); transform: translateY(-2px); }
-
-    .frame { position: relative; width: 100%; aspect-ratio: 4 / 3; background: var(--surface); touch-action: pan-y; }
-    .frame img {
-      width: 100%; height: 100%; object-fit: contain; display: none; opacity: 0;
-      transform: translate3d(0,0,0); transition: transform .34s cubic-bezier(.22,1,.36,1), opacity .24s ease;
-      pointer-events: none;
-    }
-    .frame.loaded img { display: block; opacity: 1; }
-    .frame img.swipe-out-left { transform: translate3d(-24px,0,0); opacity: .25; }
-    .frame img.swipe-out-right { transform: translate3d(24px,0,0); opacity: .25; }
-
-    .carousel-badge {
-      position: absolute; top: 10px; right: 10px; z-index: 3; padding: 2px 8px;
-      border-radius: 999px; background: rgba(15,17,21,.72); color: #fff; font-size: .72rem; font-weight: 600; display: none;
-    }
-    .carousel-badge.show { display: inline-block; }
-
-    .carousel-dots {
-      position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); z-index: 3;
-      display: none; gap: 6px; padding: 4px 8px; border-radius: 999px; background: rgba(15,17,21,.35);
-    }
-    .carousel-dots.show { display: flex; }
-    .carousel-dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.5); }
-    .carousel-dot.active { background: #fff; transform: scale(1.25); }
-
-    .shield { position: absolute; inset: 0; z-index: 2; }
-    .info { padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid var(--border); }
-    .title { font-size: .9rem; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .tag { font-size: .75rem; color: var(--muted); text-transform: uppercase; }
-
-    footer { border-top: 1px solid var(--border); background: var(--bg); padding: 24px 0; color: var(--muted); font-size: .84rem; }
-    .foot-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
-
-    .modal {
-      position: fixed; inset: 0; z-index: 100; background: rgba(15,17,21,.88);
-      display: none; align-items: center; justify-content: center; padding: 20px;
-    }
-    .modal.open { display: flex; }
-    .modal-card { width: 100%; max-width: 820px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
-    .modal-media { position: relative; width: 100%; aspect-ratio: 16 / 10; max-height: 70vh; display: flex; align-items: center; justify-content: center; background: var(--surface); touch-action: pan-y; }
-    .modal-media img { width: 100%; height: 100%; display: none; object-fit: contain; transition: transform .3s ease, opacity .2s ease; pointer-events: none; }
-    .modal-media.loaded img { display: block; }
-    .modal-nav {
-      position: absolute; top: 50%; transform: translateY(-50%); z-index: 4; width: 38px; height: 38px;
-      border-radius: 50%; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 1.1rem; display: none; place-items: center; cursor: pointer;
-    }
-    .modal-nav.show { display: grid; }
-    .modal-nav.prev { left: 12px; }
-    .modal-nav.next { right: 12px; }
-    .modal-foot { padding: 12px 16px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    .modal-meta { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .modal-title { font-size: .92rem; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .modal-counter { font-size: .78rem; color: var(--muted); display: none; }
-    .modal-counter.show { display: inline; }
-    .btn { height: 36px; padding: 0 14px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-weight: 500; cursor: pointer; }
-  </style>
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
-<body oncontextmenu="return false;" onselectstart="return false;" ondragstart="return false;" oncopy="return false;" oncut="return false;">
-  <header>
-    <div class="wrap nav">
-      <div class="brand"><span class="dot"></span><span id="brandText">Design+ AI</span></div>
-      <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu">
-        <svg viewBox="0 0 24 24" fill="none"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
-      </button>
-      <div class="menu-panel" id="menuPanel">
-        <button class="menu-item" id="themeBtn" type="button"><span>Theme</span><span id="themeLabel">Dark</span></button>
-        <a class="menu-item contact-link" href="mailto:salmanfarsi172007@gmail.com"><span>Contact</span><span>Email</span></a>
-        <a class="menu-item" href="admin.html"><span>Admin</span><span>Panel</span></a>
-      </div>
-    </div>
-  </header>
-
-  <main class="wrap">
-    <section class="hero">
-      <div class="avatar-wrap shimmer-box" id="avatarWrap">
-        <svg class="avatar-fallback" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.761 0 5-2.239 5-5s-2.239-5-5-5-5 2.239-5 5 2.239 5 5 5zm0 2c-4.418 0-8 2.239-8 5v1.5c0 .828.672 1.5 1.5 1.5h13c.828 0 1.5-.672 1.5-1.5V19c0-2.761-3.582-5-8-5z"/></svg>
-        <img id="avatarImg" alt="" />
-      </div>
-      <div class="hero-text">
-        <h1 id="heroName">Salman Farsi</h1>
-        <p class="sub" id="heroBio">Design+ AI Portfolio — লোগো, ব্র্যান্ড আইডেন্টিটি, সোশ্যাল মিডিয়া পোস্ট ও ব্যানার ডিজাইনের নির্বাচিত সংগ্রহ।</p>
-      </div>
-    </section>
-
-    <nav class="filters" id="filters">
-      <button class="tab active" data-cat="all">All</button>
-      <button class="tab" data-cat="logo">Logo</button>
-      <button class="tab" data-cat="social">Social</button>
-      <button class="tab" data-cat="banner">Banner</button>
-      <button class="tab" data-cat="thumbnail">Thumbnail</button>
-    </nav>
-
-    <section class="grid" id="grid"></section>
-  </main>
-
-  <footer>
-    <div class="wrap foot-inner">
-      <span>© <span id="year"></span> <span id="footerBrand">Design+ AI</span> — All Rights Reserved</span>
-      <span>salmanfarsi172007@gmail.com</span>
-    </div>
-  </footer>
-
-  <div class="modal" id="modal">
-    <div class="modal-card">
-      <div class="modal-media shimmer-box" id="modalMedia">
-        <button class="modal-nav prev" id="modalPrev" type="button">&lsaquo;</button>
-        <img id="modalImg" alt="" />
-        <button class="modal-nav next" id="modalNext" type="button">&rsaquo;</button>
-        <div class="shield"></div>
-      </div>
-      <div class="modal-foot">
-        <div class="modal-meta">
-          <span class="modal-title" id="modalTitle"></span>
-          <span class="modal-counter" id="modalCounter"></span>
-        </div>
-        <button class="btn" id="closeBtn" type="button">Close</button>
-      </div>
-    </div>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><span class="mark"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></span><span data-t="brand">Design+ AI</span></div>
+    <button class="burger" id="burger" type="button" aria-label="মেনু" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
   </div>
+</header>
+<div class="scrim" id="scrim"></div>
+<nav class="menu" id="menu" aria-label="মেনু"></nav>
 
-  <script>
-    const PROFILE_PHOTO = "images/profile.png";
-    const AUTO_SWIPE_MS = 2800;
-    const MAX_CAROUSEL_IMAGES = 25;
-    const STORAGE_KEY = "designplus_portfolio_v1";
-    const LIMITS = { brand: 40, name: 36, bio: 140, title: 48 };
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="face">
+        <div class="photo">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>
+          <img id="avatar" alt="" draggable="false">
+        </div>
+        <span class="bubble" aria-hidden="true"><small>with</small><b>AI</b></span>
+      </div>
+      <div>
+        <h1 data-t="name">Salman Farsi</h1>
+        <p data-t="bio">Design+ AI Portfolio — লোগো, ব্র্যান্ড আইডেন্টিটি, সোশ্যাল মিডিয়া পোস্ট ও ব্যানার ডিজাইনের নির্বাচিত সংগ্রহ।</p>
+        <div class="acts" id="heroActs"></div>
+        <div class="social" id="social"></div>
+      </div>
+    </div>
+  </section>
 
-    const DEFAULT_DATA = {
-      brand: "Design+ AI",
-      name: "Salman Farsi",
-      bio: "Design+ AI Portfolio — লোগো, ব্র্যান্ড আইডেন্টিটি, সোশ্যাল মিডিয়া পোস্ট ও ব্যানার ডিজাইনের নির্বাচিত সংগ্রহ।",
-      works: [
-        { id: "logo-1", title: "Brand Identity Logo", cat: "logo", images: ["images/logo-01.png", "images/logo-01-alt1.png", "images/logo-01-alt2.png"] },
-        { id: "social-1", title: "Product Campaign Post", cat: "social", images: ["images/social-01.jpg"] },
-        { id: "banner-1", title: "Promotional Banner", cat: "banner", images: ["images/banner-01.jpg"] },
-        { id: "thumb-1", title: "YouTube Thumbnail", cat: "thumbnail", images: ["images/thumb-01.jpg"] }
-      ]
+  <nav class="filters" aria-label="কাজের বিভাগ"><div class="wrap" id="chips"></div></nav>
+  <section class="wrap grid" id="grid"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></section>
+
+  <div class="wrap">
+    <section class="order">
+      <h2>আপনার ডিজাইন দরকার?</h2>
+      <p>কী বানাতে চান লিখে পাঠান, কথা বলে ঠিক করে নেব।</p>
+      <div class="acts" id="orderActs"></div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav id="footNav" aria-label="তথ্য"></nav>
+    <a class="mail" id="footMail" href="mailto:salmanfarsi172007@gmail.com">salmanfarsi172007@gmail.com</a>
+    <p>© <span id="year"></span> <span data-t="brand">Design+ AI</span> — All Rights Reserved</p>
+  </div>
+</footer>
+
+<a class="fab" id="fab" target="_blank" rel="noopener" aria-label="WhatsApp-এ বার্তা পাঠান" hidden></a>
+
+<section class="page" id="page" aria-labelledby="pageTitle">
+  <header><button type="button" data-close></button></header>
+  <article id="pageBody"></article>
+</section>
+
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="vTitle">
+  <div class="bar"><h2 id="vTitle"></h2><span id="vCount"></span><button class="round" id="vClose" type="button" data-close aria-label="বন্ধ করুন"></button></div>
+  <div class="stage">
+    <div class="track" id="vTrack"></div>
+    <button class="round prev" id="vPrev" type="button" aria-label="আগের ছবি"></button>
+    <button class="round next" id="vNext" type="button" aria-label="পরের ছবি"></button>
+  </div>
+  <footer><a class="btn wa" id="vOrder" target="_blank" rel="noopener"></a></footer>
+</div>
+
+<aside class="toast" id="toast" role="status"></aside>
+
+<script>
+/* এই ফাইলে হাত দেওয়ার দরকার নেই। নাম, বায়ো, লিঙ্ক, ছবি সব admin.html থেকে বদলানো যায়। */
+const REPO = "salmanfarsipro/designplusai", BRANCH = "main", MAX = 25, AUTO_MS = 3200;
+
+const DEFAULTS = {
+  brand: "Design+ AI", name: "Salman Farsi",
+  bio: "Design+ AI Portfolio — লোগো, ব্র্যান্ড আইডেন্টিটি, সোশ্যাল মিডিয়া পোস্ট ও ব্যানার ডিজাইনের নির্বাচিত সংগ্রহ।",
+  welcome: "স্বাগতম! 👋 আমার ডিজাইনের দুনিয়ায় আপনাকে পেয়ে ভালো লাগছে।",
+  email: "salmanfarsi172007@gmail.com",
+  whatsapp: "",
+  waMessage: "হ্যালো, আপনার পোর্টফোলিও দেখলাম। আমি একটি ডিজাইন করাতে চাই।",
+  facebook: "https://www.facebook.com/designpluswithai.coom",
+  facebookProfile: "https://www.facebook.com/salmanfarsi.coom",
+  youtube: "https://www.youtube.com/@iam-designplusai",
+  profile: "", works: [], hidden: []
+};
+const KNOWN = { "logo-01": "Brand Identity Logo", "social-01": "Product Campaign Post", "banner-01": "Promotional Banner", "thumb-01": "YouTube Thumbnail" };
+const FALLBACK = ["", "-alt1", "-alt2", "-alt3", "-alt4", "-alt5"].map(s => `images/logo-01${s}.png`).concat("images/social-01.jpg", "images/profile.png");
+const CATS = { all: "All", logo: "Logo", social: "Social", banner: "Banner", thumbnail: "Thumbnail" };
+const LABEL = { logo: "Logo Design", social: "Social Media Design", banner: "Banner Design", thumbnail: "Thumbnail Design", other: "Design" };
+
+/* ---------- সাহায্যকারী ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const ICON = {
+  chat: "M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.6-4.8A8.5 8.5 0 1 1 21 11.5zM8.5 11.5h.01M12.5 11.5h.01M16.5 11.5h.01",
+  like: "M7 11v9H3.5v-9zM7 11l4-7c1.6 0 2.6 1.200 2.3 3L12.8 10H19a2 2 0 0 1 2 2.400l-1.200 6a2 2 0 0 1-2 1.600H7",
+  play: "M3.5 8a3 3 0 0 1 3-3h11a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-11a3 3 0 0 1-3-3zM10 9v6l5-3z",
+  mail: "M3.5 6h17v12h-17zM4 7l8 6 8-6",
+  back: "M15 5l-7 7 7 7", next: "M9 5l7 7-7 7", x: "M6 6l12 12M18 6L6 18"
+};
+const ic = n => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[n]}"/></svg>`;
+const store = {
+  get(k, s = localStorage) { try { return s.getItem(k); } catch (e) { return null; } },
+  set(k, v, s = localStorage) { try { s.setItem(k, v); } catch (e) {} }
+};
+const url = p => /^(https?:|blob:|data:)/.test(p) ? p : p.split("/").map(encodeURIComponent).join("/");
+const rawUrl = p => `https://raw.githubusercontent.com/${REPO}/${BRANCH}/${url(p)}`;
+const safeLink = u => /^https?:\/\//i.test(u || "") ? u : "";
+function waNumber(v) {
+  let n = String(v || "").replace(/[০-৯]/g, d => "০১২৩৪৫৬৭৮৯".indexOf(d)).replace(/\D/g, "").replace(/^00/, "");
+  if (/^01\d{9}$/.test(n)) n = "88" + n;
+  return n.length >= 10 ? n : "";
+}
+
+/* ---------- ছবি থেকে কার্ড বানানো ---------- */
+const collator = new Intl.Collator("en", { numeric: true, sensitivity: "base" });
+const isArt = p => /^images\/.+\.(png|jpe?g|webp|gif|avif)$/i.test(p) && !/\/(\.|brand-logo|profile(\W|_|$))/i.test(p);
+function baseKey(p) {
+  const rel = p.replace(/^images\//, "");
+  if (rel.includes("/")) return rel.split("/")[0].toLowerCase();           // ফোল্ডার = এক কার্ড
+  const stem = rel.replace(/\.[^.]+$/, "");
+  return (stem.replace(/\s*\(\d+\)$/, "").replace(/[-_ ]alt[-_ ]?\d*$/i, "").replace(/_\d{1,2}$/, "").trim() || stem).toLowerCase();
+}
+function groupImages(files) {
+  const keys = new Set(files.map(baseKey)), groups = new Map();
+  [...files].sort((a, b) => collator.compare(a.replace(/\.[^.]+$/, ""), b.replace(/\.[^.]+$/, ""))).forEach(p => {
+    let k = baseKey(p);
+    const m = k.match(/^(.*\D)[- ]\d{1,2}$/);
+    if (m && keys.has(m[1])) k = m[1];
+    if (!groups.has(k)) groups.set(k, []);
+    groups.get(k).push(p);
+  });
+  return groups;
+}
+function autoCard(k, images) {
+  const cat = /logo/.test(k) ? "logo" : /banner|cover/.test(k) ? "banner" : /thumb|youtube/.test(k) ? "thumbnail" : /social|post/.test(k) ? "social" : "other";
+  const camera = /^(img|image|screenshot|photo|pxl|dsc|fb_img|whatsapp|inshot|picsart|untitled|\d)/.test(k) || /\d{6}/.test(k);
+  const words = k.replace(/[-_]+/g, " ").replace(/\s*\d+$/, "").trim().replace(/(^|\s)[a-z]/g, c => c.toUpperCase());
+  return { id: k, title: KNOWN[k] || (camera || !words ? LABEL[cat] : words), cat, images };
+}
+function buildCards(data, files) {
+  const hidden = new Set(data.hidden);
+  const cards = data.works.map((w, i) => ({
+    id: String(w.id || "w" + i), title: String(w.title || "Design").slice(0, 48), cat: LABEL[w.cat] ? w.cat : "other",
+    images: (w.images || []).filter(p => typeof p === "string" && p && !hidden.has(p))
+  }));
+  const used = new Set(cards.flatMap(c => c.images));
+  const fresh = [];
+  groupImages(files.filter(p => isArt(p) && !used.has(p) && !hidden.has(p))).forEach((paths, k) => {
+    const home = cards.find(c => c.id.toLowerCase() === k || c.images.some(p => baseKey(p) === k));
+    if (home) home.images.push(...paths);
+    else for (let i = 0; i < paths.length; i += MAX) fresh.push(autoCard(k, paths.slice(i, i + MAX)));
+  });
+  return fresh.concat(cards).map(c => ({ ...c, images: c.images.slice(0, MAX) })).filter(c => c.images.length);
+}
+
+/* ---------- ডেটা ---------- */
+function clean(raw) {
+  const d = { ...DEFAULTS, ...(raw && typeof raw === "object" ? raw : {}) };
+  Object.keys(DEFAULTS).forEach(k => { if (typeof DEFAULTS[k] === "string") d[k] = String(d[k] ?? "").trim(); });
+  d.brand = (d.brand || DEFAULTS.brand).slice(0, 40);
+  d.name = (d.name || DEFAULTS.name).slice(0, 36);
+  d.bio = (d.bio || DEFAULTS.bio).slice(0, 140);
+  d.works = Array.isArray(d.works) ? d.works : [];
+  d.hidden = Array.isArray(d.hidden) ? d.hidden : [];
+  return d;
+}
+async function getJSON(u) {
+  try { const r = await fetch(u, { cache: "no-cache" }); return r.ok ? await r.json() : null; } catch (e) { return null; }
+}
+async function listImages() {
+  const g = await getJSON("gallery.json");                    // GitHub Pages নিজে এই তালিকা বানায়
+  if (g && Array.isArray(g.images)) return g.images.map(p => p.replace(/^\//, ""));
+  const t = await getJSON(`https://api.github.com/repos/${REPO}/git/trees/${BRANCH}?recursive=1`);
+  if (t && t.tree) return t.tree.filter(x => x.type === "blob" && x.path.startsWith("images/")).map(x => x.path);
+  return null;
+}
+
+let D = clean(), cards = [], filter = "all", signature = "";
+let current = null;                                            // খোলা মেনু / পাতা / ছবি
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- স্লাইডার ---------- */
+function makeSlides(track, images, onGone) {
+  track.innerHTML = "";
+  images.forEach(p => {
+    const s = document.createElement("div"); s.className = "slide";
+    const img = document.createElement("img"); img.alt = ""; img.decoding = "async"; img.draggable = false;
+    img.onload = () => { img.classList.add("ok"); s.classList.add("ready"); };
+    img.onerror = () => {
+      if (!img.getAttribute("src")) return;
+      if (!img.dataset.raw && !/^https?:/.test(p)) { img.dataset.raw = "1"; img.src = rawUrl(p); return; }
+      s.remove(); onGone();
     };
+    s.dataset.p = p; s.append(img); track.append(s);
+  });
+}
+/* শুধু সামনের আর পাশের ছবি লোড হয়, তাই ২৫টা ছবিতেও ফোন আটকায় না */
+function hydrate(track, i) {
+  [...track.children].forEach((s, j) => {
+    const img = s.firstChild, p = s.dataset.p;
+    if (Math.abs(j - i) <= 1) { if (!img.getAttribute("src")) img.src = img.dataset.raw ? rawUrl(p) : url(p); }
+    else if (Math.abs(j - i) > 2 && img.getAttribute("src")) { img.removeAttribute("src"); img.classList.remove("ok"); s.classList.remove("ready"); }
+  });
+}
+const indexOf = t => t.clientWidth ? Math.round(t.scrollLeft / t.clientWidth) : 0;
+function goTo(t, i, smooth = true) {
+  const n = t.children.length;
+  if (!n) return;
+  const next = (i + n) % n, jump = Math.abs(next - indexOf(t)) > 1;
+  if (jump) hydrate(t, next);
+  t.scrollTo({ left: next * t.clientWidth, behavior: smooth && !jump && !calm ? "smooth" : "instant" });
+}
 
-    function normalizeData(raw) {
-      const s = raw && typeof raw === "object" ? raw : DEFAULT_DATA;
-      const works = Array.isArray(s.works) ? s.works : DEFAULT_DATA.works;
-      return {
-        brand: String(s.brand || DEFAULT_DATA.brand).trim().slice(0, LIMITS.brand),
-        name: String(s.name || DEFAULT_DATA.name).trim().slice(0, LIMITS.name),
-        bio: String(s.bio || DEFAULT_DATA.bio).trim().slice(0, LIMITS.bio),
-        works: works.map((w, i) => ({
-          id: String(w.id || `w-${i+1}`),
-          title: String(w.title || "Untitled").trim().slice(0, LIMITS.title),
-          cat: ["logo","social","banner","thumbnail"].includes(w.cat) ? w.cat : "social",
-          images: (Array.isArray(w.images) ? w.images : (w.src ? [w.src] : [])).map(x => String(x || "").trim()).filter(Boolean).slice(0, MAX_CAROUSEL_IMAGES)
-        }))
-      };
-    }
+/* ---------- কার্ড ---------- */
+let live = [];
+const watcher = new IntersectionObserver(list => list.forEach(e => {
+  const c = e.target._card;
+  c.seen = e.intersectionRatio > .5;
+  if (e.isIntersecting) hydrate(c.track, indexOf(c.track));
+}), { rootMargin: "120px 0px", threshold: [0, .55] });
 
-    let PORTFOLIO = structuredClone(DEFAULT_DATA);
-    try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) PORTFOLIO = normalizeData(JSON.parse(raw)); } catch (_) {}
+function paintDots(c) {
+  const n = c.track.children.length, i = Math.min(indexOf(c.track), n - 1);
+  c.count.hidden = c.dots.hidden = n < 2;
+  if (n < 2) return;
+  c.count.textContent = `${i + 1}/${n}`;
+  const size = Math.min(n, 5), start = Math.max(0, Math.min(i - 2, n - size));
+  c.dots.innerHTML = Array.from({ length: size }, (_, k) => {
+    const j = start + k, edge = (k === 0 && start > 0) || (k === size - 1 && start + size < n);
+    return `<i class="${j === i ? "on" : edge ? "sm" : ""}"></i>`;
+  }).join("");
+}
 
-    const avatarWrap = document.getElementById("avatarWrap");
-    const avatarImg = document.getElementById("avatarImg");
-    const grid = document.getElementById("grid");
-    const modal = document.getElementById("modal");
-    const modalMedia = document.getElementById("modalMedia");
-    const modalImg = document.getElementById("modalImg");
-    const modalTitle = document.getElementById("modalTitle");
-    const modalCounter = document.getElementById("modalCounter");
-    const modalPrev = document.getElementById("modalPrev");
-    const modalNext = document.getElementById("modalNext");
-    const menuBtn = document.getElementById("menuBtn");
-    const menuPanel = document.getElementById("menuPanel");
-    const themeBtn = document.getElementById("themeBtn");
-    const themeLabel = document.getElementById("themeLabel");
-    const imageCache = new Map();
-    const cardTimers = [];
+function render() {
+  watcher.disconnect(); live = [];
+  const grid = $("#grid");
+  grid.innerHTML = "";
+  const list = cards.filter(c => filter === "all" || c.cat === filter);
+  if (!list.length) {
+    grid.innerHTML = `<div class="empty"><p>এই বিভাগে নতুন কাজ শিগগিরই আসছে।</p>${contactButton("btn blue", "আগেই অর্ডার করুন")}</div>`;
+    return;
+  }
+  list.forEach(card => {
+    const el = document.createElement("article"); el.className = "card";
+    el.innerHTML = `<div class="media" tabindex="0" role="button" aria-label="${esc(card.title)} বড় করে দেখুন"><div class="track"></div><span class="count"></span><div class="dots"></div></div><div class="info"><h3>${esc(card.title)}</h3><span class="tag">${esc(CATS[card.cat] || "Design")}</span></div>`;
+    const media = el.querySelector(".media");
+    const c = { card, el, track: media.firstChild, count: media.querySelector(".count"), dots: media.querySelector(".dots"), seen: false, hold: 0 };
+    makeSlides(c.track, card.images, () => { if (!c.track.children.length) el.remove(); else paintDots(c); });
+    const hold = () => c.hold = Date.now() + 7000;
+    c.track.addEventListener("pointerdown", hold, { passive: true });
+    c.track.addEventListener("touchstart", hold, { passive: true });
+    c.track.addEventListener("scroll", () => {
+      cancelAnimationFrame(c.raf);
+      c.raf = requestAnimationFrame(() => { hydrate(c.track, indexOf(c.track)); paintDots(c); });
+    }, { passive: true });
+    const open = () => openViewer(card, c.track);
+    media.addEventListener("click", open);
+    media.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+    media._card = c;
+    grid.append(el);
+    paintDots(c); live.push(c); watcher.observe(media);
+  });
+}
 
-    let currentFilter = "all";
-    let activeItem = null, activeSlides = [], activeIdx = 0, activeManual = false;
+if (!calm) setInterval(() => {
+  if (document.hidden || current) return;
+  live.forEach(c => { if (c.seen && c.track.children.length > 1 && Date.now() > c.hold) goTo(c.track, indexOf(c.track) + 1); });
+}, AUTO_MS);
 
-    function applyMeta() {
-      document.getElementById("brandText").textContent = PORTFOLIO.brand;
-      document.getElementById("footerBrand").textContent = PORTFOLIO.brand;
-      document.getElementById("heroName").textContent = PORTFOLIO.name;
-      document.getElementById("heroBio").textContent = PORTFOLIO.bio;
-      document.title = `${PORTFOLIO.brand} | ${PORTFOLIO.name}`;
-    }
+/* ---------- বড় করে দেখা ---------- */
+const vTrack = $("#vTrack");
+function vPaint() {
+  const n = vTrack.children.length, i = Math.min(indexOf(vTrack), n - 1);
+  $("#vCount").textContent = n > 1 ? `${i + 1} / ${n}` : "";
+  $("#vPrev").hidden = $("#vNext").hidden = n < 2;
+}
+function openViewer(card, from) {
+  const shown = [...from.children].map(s => s.dataset.p), at = indexOf(from);
+  $("#vTitle").textContent = card.title;
+  const n = waNumber(D.whatsapp), msg = `${D.waMessage}\n(পছন্দের কাজ: ${card.title})`;
+  const o = $("#vOrder");
+  o.href = n ? `https://wa.me/${n}?text=${encodeURIComponent(msg)}` : `mailto:${D.email}?subject=${encodeURIComponent(card.title)}&body=${encodeURIComponent(msg)}`;
+  o.innerHTML = ic(n ? "chat" : "mail") + "এরকম ডিজাইন চাই";
+  makeSlides(vTrack, shown, vPaint);
+  openLayer("viewer");
+  requestAnimationFrame(() => { hydrate(vTrack, at); vTrack.scrollTo({ left: at * vTrack.clientWidth, behavior: "instant" }); vPaint(); $("#vClose").focus({ preventScroll: true }); });
+}
+vTrack.addEventListener("scroll", () => { hydrate(vTrack, indexOf(vTrack)); vPaint(); }, { passive: true });
+$("#vPrev").innerHTML = ic("back"); $("#vNext").innerHTML = ic("next"); $("#vClose").innerHTML = ic("x");
+$("#vPrev").onclick = () => goTo(vTrack, indexOf(vTrack) - 1);
+$("#vNext").onclick = () => goTo(vTrack, indexOf(vTrack) + 1);
+addEventListener("resize", () => live.forEach(c => c.track.scrollTo({ left: indexOf(c.track) * c.track.clientWidth, behavior: "instant" })));
 
-    menuBtn.addEventListener("click", (e) => { e.stopPropagation(); menuPanel.classList.toggle("open"); });
-    document.addEventListener("click", (e) => { if (!menuPanel.contains(e.target) && e.target !== menuBtn) menuPanel.classList.remove("open"); });
-    themeBtn.addEventListener("click", () => {
-      const root = document.documentElement;
-      const isDark = root.getAttribute("data-theme") === "dark";
-      root.setAttribute("data-theme", isDark ? "light" : "dark");
-      themeLabel.textContent = isDark ? "Dark" : "Light";
-      menuPanel.classList.remove("open");
-    });
+/* ---------- আলাদা পাতাগুলো ---------- */
+const contactLinks = () => {
+  const n = waNumber(D.whatsapp);
+  return [
+    n && ["chat", "WhatsApp", "বার্তা পাঠান", `https://wa.me/${n}?text=${encodeURIComponent(D.waMessage)}`],
+    ["mail", "ইমেইল", D.email, `mailto:${D.email}`],
+    safeLink(D.facebook) && ["like", "Facebook পেজ", D.brand, D.facebook],
+    safeLink(D.facebookProfile) && ["like", "Facebook প্রোফাইল", D.name, D.facebookProfile],
+    safeLink(D.youtube) && ["play", "YouTube", "চ্যানেল দেখুন", D.youtube]
+  ].filter(Boolean);
+};
+const mailText = () => `<a href="mailto:${esc(D.email)}"><b>${esc(D.email)}</b></a>`;
+const PAGES = {
+  about: ["আমাদের সম্পর্কে", () => `
+    <p>আমি <b>${esc(D.name)}</b>, বাংলাদেশের একজন গ্রাফিক ডিজাইনার। <b>${esc(D.brand)}</b> আমার ডিজাইনের ঠিকানা।</p>
+    <h3>যে কাজ করি</h3><ul><li>লোগো ও ব্র্যান্ড আইডেন্টিটি</li><li>সোশ্যাল মিডিয়া পোস্ট</li><li>ব্যানার</li><li>YouTube থাম্বনেইল</li></ul>
+    <h3>কীভাবে করি</h3><p>Android স্মার্টফোনে ডিজাইন করি, প্রয়োজনে AI টুলের সাহায্য নিই।</p>`],
+  contact: ["যোগাযোগ", () => `<p>যেটা সুবিধা, সেখানে লিখুন।</p><div class="links">${contactLinks().map(([i, t, s, h]) =>
+    `<a href="${esc(h)}" target="_blank" rel="noopener">${ic(i)}<span>${esc(t)}<small>${esc(s)}</small></span></a>`).join("")}</div>`],
+  privacy: ["প্রাইভেসি পলিসি", () => `
+    <p class="mute">সর্বশেষ হালনাগাদ: ডিসেম্বর ২০২৬</p>
+    <h3>আমরা কী তথ্য নিই</h3><p>এই সাইটে কোনো অ্যাকাউন্ট খুলতে বা ফর্ম পূরণ করতে হয় না। আমরা নিজেরা আপনার নাম, ফোন নম্বর বা অন্য ব্যক্তিগত তথ্য সংগ্রহ করি না।</p>
+    <h3>আপনার ডিভাইসে যা থাকে</h3><p>থিমের পছন্দ, স্বাগত বার্তা দেখানো হয়েছে কি না, আর ছবির তালিকার একটি কপি আপনার ব্রাউজারেই রাখা হয়। ব্রাউজারের ডেটা মুছলে এগুলোও মুছে যায়। আমরা বিজ্ঞাপন বা ট্র্যাকিং কুকি ব্যবহার করি না।</p>
+    <h3>অন্য সেবা</h3><p>সাইটটি GitHub-এর মাধ্যমে চলে এবং অক্ষরের ফন্ট আসে Google Fonts থেকে। এসব সেবা আপনার IP ঠিকানার মতো প্রযুক্তিগত তথ্য পেতে পারে। WhatsApp, Facebook, YouTube বা ইমেইলে গেলে তাদের নিজস্ব নীতি প্রযোজ্য।</p>
+    <h3>আপনি যোগাযোগ করলে</h3><p>আপনার পাঠানো বার্তা ও ফাইল শুধু উত্তর দিতে ও আপনার কাজ করতে ব্যবহার করা হয়। এগুলো বিক্রি করা হয় না। চাইলে মুছে দিতে বলতে পারেন।</p>
+    <h3>প্রশ্ন থাকলে</h3><p>${mailText()}</p>`],
+  terms: ["শর্তাবলী", () => `
+    <h3>ডিজাইনের মালিকানা</h3><p>এখানে দেখানো ডিজাইন ও লেখা ${esc(D.brand)} অথবা সংশ্লিষ্ট ক্লায়েন্টের। অনুমতি ছাড়া কপি, ছাপানো, বিক্রি বা নিজের কাজ বলে প্রচার করা যাবে না।</p>
+    <h3>কাজের অর্ডার</h3><p>দাম, সময়, কতবার সংশোধন হবে এবং কোন ফাইল দেওয়া হবে, তা কাজ শুরুর আগে দুই পক্ষ মিলে ঠিক করবে।</p>
+    <h3>আপনার দেওয়া জিনিস</h3><p>আপনি যে ছবি, লোগো বা লেখা দেবেন, তা ব্যবহারের অধিকার আপনার থাকতে হবে।</p>
+    <h3>পরিবর্তন</h3><p>প্রয়োজনে শর্ত বদলাতে পারে। নতুন শর্ত এই পাতাতেই দেওয়া হবে।</p>`],
+  disclaimer: ["ডিসক্লেইমার", () => `
+    <p>কিছু কাজ অনুশীলন বা ধারণামূলক (concept) ডিজাইন হতে পারে। কোনো ব্র্যান্ডের নাম বা লোগো থাকলে তার মালিক সেই প্রতিষ্ঠান।</p>
+    <p>স্ক্রিনভেদে রং কিছুটা আলাদা দেখাতে পারে। ছাপানোর আগে নমুনা দেখে নিন।</p>
+    <p>বাইরের লিঙ্কে যা আছে, তার দায় সেই সাইটের।</p>`]
+};
 
-    function initProfile() {
-      avatarImg.onload = () => avatarWrap.classList.add("has-photo", "loaded");
-      avatarImg.onerror = () => { avatarWrap.classList.remove("has-photo", "loaded"); avatarImg.removeAttribute("src"); };
-      avatarImg.src = PROFILE_PHOTO;
-      if (avatarImg.complete && avatarImg.naturalWidth > 0) avatarWrap.classList.add("has-photo", "loaded");
-    }
+/* ---------- খোলা, বন্ধ আর ফোনের Back বাটন ---------- */
+function paintLayer() {
+  const o = current || "";
+  $("#menu").classList.toggle("open", o === "menu");
+  $("#scrim").classList.toggle("open", o === "menu");
+  $("#burger").setAttribute("aria-expanded", o === "menu");
+  $("#viewer").classList.toggle("open", o === "viewer");
+  const id = o.startsWith("page:") ? o.slice(5) : "";
+  $("#page").classList.toggle("open", !!id);
+  if (id && PAGES[id]) {
+    $("#pageBody").innerHTML = `<h2 id="pageTitle">${PAGES[id][0]}</h2>` + PAGES[id][1]();
+    $("#page").scrollTop = 0;
+  }
+  document.body.classList.toggle("lock", !!o);
+}
+const home = () => location.pathname + location.search;
+/* হোম স্ক্রিনে একটা বাড়তি ধাপ রাখা হয়, যাতে প্রথম Back-এ সাইট বন্ধ না হয় */
+function arm() {
+  if (history.state && history.state.dp === 0) history.pushState({ dp: 1 }, "", home());
+}
+function openLayer(o) {
+  if (current === o) return;
+  const state = { dp: 2, o }, path = o.startsWith("page:") ? "#/" + o.slice(5) : home();
+  if (current) history.replaceState(state, "", path);
+  else { arm(); history.pushState(state, "", path); }
+  current = o; hideToast(); paintLayer();
+}
+addEventListener("popstate", e => {
+  const s = e.state, was = current;
+  if (!s) {                                                     // ঠিকানায় হাতে #/... লিখলে
+    const m = location.hash.match(/^#\/(\w+)/);
+    current = m && PAGES[m[1]] ? "page:" + m[1] : null;
+    history.replaceState({ dp: current ? 2 : 0, o: current }, "");
+  } else current = s.o || null;
+  paintLayer();
+  if (s && s.dp === 0 && !was) askBeforeLeaving();
+});
 
-    function clearTimers() { while (cardTimers.length) clearInterval(cardTimers.pop()); }
-    function loadedSlides(imgs) { return imgs.filter(s => imageCache.get(s) === "loaded"); }
+let leaving = false;
+["pointerup", "click", "keydown"].forEach(ev => addEventListener(ev, e => {
+  if (!leaving && !current && !(e.target.closest && e.target.closest("#toast"))) arm();
+}, true));
 
-    function syncUI(slides, idx, badge, dots, showCounter) {
-      if (slides.length <= 1) { badge.classList.remove("show"); dots.classList.remove("show"); return; }
-      badge.textContent = `${idx+1}/${slides.length}`;
-      badge.classList.toggle("show", Boolean(showCounter));
-      dots.innerHTML = slides.map((_, i) => `<span class="carousel-dot ${i===idx?'active':''}"></span>`).join("");
-      dots.classList.add("show");
-    }
+/* ---------- নোটিফিকেশন ---------- */
+let toastTimer;
+function hideToast() { $("#toast").classList.remove("on"); clearTimeout(toastTimer); }
+function showToast(html, ms) {
+  const t = $("#toast");
+  clearTimeout(toastTimer);
+  t.innerHTML = html + `<button class="x" type="button" data-hide aria-label="বন্ধ করুন">${ic("x")}</button>`;
+  t.classList.add("on");
+  if (ms) toastTimer = setTimeout(hideToast, ms);
+}
+function askBeforeLeaving() {
+  if (store.get("dp_asked", sessionStorage)) { showToast("বের হতে আরেকবার Back চাপুন।", 3500); return; }
+  store.set("dp_asked", "1", sessionStorage);
+  showToast(`<b>চলে যাচ্ছেন?</b><br>ওয়েবসাইটটা কি ভালো লাগল?<div class="row"><button type="button" data-leave>হ্যাঁ</button><button type="button" data-leave>না</button></div><small>আরেকবার Back চাপলেও বের হয়ে যাবেন।</small>`, 9000);
+}
+function leave() {
+  leaving = true;
+  showToast("ধন্যবাদ! আবার আসবেন 💙");
+  setTimeout(() => {
+    history.back();
+    setTimeout(() => {                                          // আগে কোনো পাতা না থাকলে ব্রাউজার নিজে বন্ধ হতে দেয় না
+      window.close();
+      showToast("ধন্যবাদ! 💙 বন্ধ করতে আরেকবার Back চাপুন।", 4000);
+      leaving = false;
+    }, 700);
+  }, 500);
+}
 
-    function render(filter = currentFilter) {
-      currentFilter = filter;
-      clearTimers();
-      grid.innerHTML = "";
-      const list = filter === "all" ? PORTFOLIO.works : PORTFOLIO.works.filter(w => w.cat === filter);
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-open],[data-close],[data-hide],[data-leave],[data-cat],[data-works],[data-theme-btn]");
+  if (!t || t === document.documentElement) return;
+  if (t.dataset.open) { e.preventDefault(); openLayer(t.dataset.open); }
+  else if ("close" in t.dataset) { if (current) history.back(); }
+  else if ("hide" in t.dataset) hideToast();
+  else if ("leave" in t.dataset) leave();
+  else if (t.dataset.cat) { filter = t.dataset.cat; paintChips(); render(); }
+  else if ("works" in t.dataset) $("#chips").scrollIntoView({ behavior: calm ? "auto" : "smooth" });
+  else if ("themeBtn" in t.dataset) {
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next; store.set("dp_theme", next); paintMenu();
+  }
+});
+$("#burger").onclick = () => current === "menu" ? history.back() : openLayer("menu");
+$("#scrim").onclick = () => { if (current === "menu") history.back(); };
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && current) history.back();
+  if (current === "viewer" && e.key === "ArrowLeft") goTo(vTrack, indexOf(vTrack) - 1);
+  if (current === "viewer" && e.key === "ArrowRight") goTo(vTrack, indexOf(vTrack) + 1);
+});
+["contextmenu", "dragstart"].forEach(ev => document.addEventListener(ev, e => { if (e.target.closest && e.target.closest("img,.media,.stage")) e.preventDefault(); }));
 
-      list.forEach((item, i) => {
-        const raw = (item.images || []).slice(0, MAX_CAROUSEL_IMAGES);
-        const card = document.createElement("article"); card.className = "card";
-        const frame = document.createElement("div"); frame.className = "frame shimmer-box";
-        const img = document.createElement("img"); img.decoding = "async"; img.loading = "eager"; if (i === 0) img.fetchPriority = "high";
-        const shield = document.createElement("div"); shield.className = "shield";
-        const badge = document.createElement("span"); badge.className = "carousel-badge";
-        const dots = document.createElement("div"); dots.className = "carousel-dots";
-        frame.append(img, shield, badge, dots);
+/* ---------- পাতা সাজানো ---------- */
+function contactButton(cls, text) {
+  const n = waNumber(D.whatsapp);
+  return n ? `<a class="${cls}" target="_blank" rel="noopener" href="https://wa.me/${n}?text=${encodeURIComponent(D.waMessage)}">${ic("chat")}${text}</a>`
+           : `<a class="${cls}" href="mailto:${esc(D.email)}?body=${encodeURIComponent(D.waMessage)}">${ic("mail")}${text}</a>`;
+}
+function paintChips() {
+  $("#chips").innerHTML = Object.entries(CATS).map(([k, v]) => `<button class="chip" type="button" data-cat="${k}" aria-pressed="${k === filter}">${v}</button>`).join("");
+}
+function paintMenu() {
+  const dark = document.documentElement.dataset.theme === "dark";
+  $("#menu").innerHTML = Object.entries(PAGES).map(([k, p]) => `<a href="#/${k}" data-open="page:${k}">${p[0]}${ic("next")}</a>`).join("")
+    + `<button class="row" type="button" data-theme-btn><span>থিম বদলান</span><span>${dark ? "দিন" : "রাত"}</span></button>`;
+}
+function paintPage() {
+  document.querySelectorAll("[data-t]").forEach(el => el.textContent = D[el.dataset.t]);
+  document.title = `${D.brand} | ${D.name}`;
+  const n = waNumber(D.whatsapp);
+  $("#heroActs").innerHTML = contactButton(n ? "btn wa" : "btn white", n ? "WhatsApp-এ কথা বলুন" : "ইমেইল করুন") + `<button class="btn outline" type="button" data-works>কাজ দেখুন</button>`;
+  $("#orderActs").innerHTML = contactButton(n ? "btn wa" : "btn blue", n ? "WhatsApp-এ বার্তা দিন" : "ইমেইল করুন");
+  $("#social").innerHTML = [["like", "Facebook", D.facebook], ["play", "YouTube", D.youtube]]
+    .filter(x => safeLink(x[2])).map(([i, t, h]) => `<a href="${esc(h)}" target="_blank" rel="noopener">${ic(i)}${t}</a>`).join("")
+    + (n ? `<a href="mailto:${esc(D.email)}">${ic("mail")}ইমেইল</a>` : "");
+  const fab = $("#fab");
+  fab.hidden = !n;
+  if (n) { fab.href = `https://wa.me/${n}?text=${encodeURIComponent(D.waMessage)}`; fab.innerHTML = ic("chat"); }
+  $("#footMail").textContent = D.email; $("#footMail").href = "mailto:" + D.email;
+  if (current && current.startsWith("page:")) paintLayer();
+}
+let avatarSrc = "";
+function paintAvatar(files) {
+  const found = D.profile || files.find(p => /^images\/profile\.(jpe?g|png|webp)$/i.test(p)) || "images/profile.png";
+  if (found === avatarSrc) return;
+  avatarSrc = found;
+  const img = $("#avatar");
+  img.classList.remove("ok");
+  img.onload = () => img.classList.add("ok");
+  img.onerror = () => { if (!/^https?:/.test(img.getAttribute("src"))) img.src = rawUrl(found); else img.removeAttribute("src"); };
+  img.src = url(found);
+}
+function apply(data, files) {
+  const sig = JSON.stringify([data, files]);
+  if (sig === signature) return;
+  signature = sig;
+  D = clean(data);
+  cards = buildCards(D, files);
+  paintPage(); paintAvatar(files); render();
+}
 
-        let paused = false, manual = false, idx = 0, timer = null;
-        const stop = () => { if (timer) { clearInterval(timer); timer = null; } };
+async function start() {
+  try { localStorage.removeItem("designplus_portfolio_v1"); } catch (e) {}   // পুরনো জমে থাকা কপি, যার কারণে নতুন ছবি দেখাত না
+  const deep = location.hash.match(/^#\/(\w+)/);
+  history.replaceState({ dp: 0 }, "", home());
+  $("#year").textContent = new Date().getFullYear();
+  $("#footNav").innerHTML = Object.entries(PAGES).map(([k, p]) => `<a href="#/${k}" data-open="page:${k}">${p[0]}</a>`).join("");
+  $("[data-close]").innerHTML = ic("back") + "ফিরে যান";
+  paintMenu(); paintChips(); paintPage();
+  if (deep && PAGES[deep[1]]) openLayer("page:" + deep[1]);
 
-        const show = (nextIdx, dir = 0, isMan = false) => {
-          const slides = loadedSlides(raw);
-          if (!slides.length) { frame.classList.remove("loaded"); img.removeAttribute("src"); stop(); return; }
-          if (isMan) manual = true;
-          idx = ((nextIdx % slides.length) + slides.length) % slides.length;
-          const src = slides[idx];
-          const out = dir < 0 ? "swipe-out-left" : (dir > 0 ? "swipe-out-right" : "");
-          if (out && img.getAttribute("src")) {
-            img.classList.add(out);
-            setTimeout(() => { img.src = src; img.classList.remove("swipe-out-left","swipe-out-right"); }, 90);
-          } else img.src = src;
-          frame.classList.add("loaded");
-          syncUI(slides, idx, badge, dots, manual);
-          if (slides.length <= 1) stop();
-        };
+  let saved = null;
+  try { saved = JSON.parse(store.get("dp_cache_v2")); } catch (e) {}
+  if (saved && Array.isArray(saved.files)) apply(saved.data, saved.files);
 
-        const startAuto = () => {
-          if (loadedSlides(raw).length <= 1 || timer) return;
-          timer = setInterval(() => {
-            if (paused || modal.classList.contains("open")) return;
-            if (loadedSlides(raw).length <= 1) { stop(); return; }
-            show(idx + 1, -1, false);
-          }, AUTO_SWIPE_MS);
-          cardTimers.push(timer);
-        };
+  const [data, list] = await Promise.all([getJSON("data/portfolio.json"), listImages()]);
+  const files = list || (saved && saved.files) || FALLBACK;
+  const fresh = data || (list ? null : saved && saved.data);
+  apply(fresh, files);
+  if (list) store.set("dp_cache_v2", JSON.stringify({ data: fresh, files }));
 
-        raw.forEach(src => {
-          if (imageCache.get(src) === "loaded") { show(idx, 0, false); startAuto(); return; }
-          const probe = new Image(); probe.decoding = "async";
-          probe.onload = () => { imageCache.set(src, "loaded"); if (!img.getAttribute("src")) show(0, 0, false); else syncUI(loadedSlides(raw), idx, badge, dots, manual); startAuto(); };
-          probe.onerror = () => { imageCache.set(src, "error"); if (loadedSlides(raw).length <= 1) stop(); syncUI(loadedSlides(raw), idx, badge, dots, manual); };
-          probe.src = src;
-        });
-
-        let sx = 0, moved = false;
-        frame.addEventListener("pointerdown", e => { paused = true; sx = e.clientX; moved = false; });
-        frame.addEventListener("pointermove", e => { if (paused && Math.abs(e.clientX - sx) > 12) moved = true; });
-        frame.addEventListener("pointerup", e => {
-          if (!paused) return;
-          const dx = e.clientX - sx; paused = false;
-          if (loadedSlides(raw).length > 1 && Math.abs(dx) > 36) show(idx + (dx < 0 ? 1 : -1), dx < 0 ? -1 : 1, true);
-        });
-        frame.addEventListener("pointerleave", () => { paused = false; });
-
-        const info = document.createElement("div"); info.className = "info";
-        info.innerHTML = `<span class="title">${item.title}</span><span class="tag">${item.cat}</span>`;
-        card.append(frame, info);
-        card.addEventListener("click", () => { if (moved) { moved = false; return; } openModal(item, raw, idx, manual); });
-        grid.appendChild(card);
-      });
-    }
-
-    function updateModal(dir = 0) {
-      if (!activeItem) return;
-      modalTitle.textContent = activeItem.title;
-      if (!activeSlides.length) { modalCounter.classList.remove("show"); modalPrev.classList.remove("show"); modalNext.classList.remove("show"); modalMedia.classList.remove("loaded"); return; }
-      activeIdx = ((activeIdx % activeSlides.length) + activeSlides.length) % activeSlides.length;
-      const src = activeSlides[activeIdx];
-      modalCounter.textContent = `${activeIdx+1} / ${activeSlides.length}`;
-      modalCounter.classList.toggle("show", activeSlides.length > 1 && activeManual);
-      modalPrev.classList.toggle("show", activeSlides.length > 1);
-      modalNext.classList.toggle("show", activeSlides.length > 1);
-      modalMedia.classList.add("loaded");
-      if (dir !== 0 && modalImg.getAttribute("src")) {
-        modalImg.style.transform = `translate3d(${dir < 0 ? "-24px" : "24px"},0,0)`; modalImg.style.opacity = ".25";
-        setTimeout(() => { modalImg.src = src; modalImg.style.transform = "translate3d(0,0,0)"; modalImg.style.opacity = "1"; }, 90);
-      } else modalImg.src = src;
-    }
-
-    function openModal(item, raw, startIdx, isMan) {
-      activeItem = item; activeSlides = loadedSlides(raw); activeIdx = startIdx; activeManual = Boolean(isMan);
-      modal.classList.add("open"); updateModal(0);
-    }
-
-    modalPrev.addEventListener("click", e => { e.stopPropagation(); activeManual = true; activeIdx -= 1; updateModal(1); });
-    modalNext.addEventListener("click", e => { e.stopPropagation(); activeManual = true; activeIdx += 1; updateModal(-1); });
-    let msx = 0;
-    modalMedia.addEventListener("pointerdown", e => { msx = e.clientX; });
-    modalMedia.addEventListener("pointerup", e => {
-      if (activeSlides.length <= 1) return;
-      const dx = e.clientX - msx;
-      if (Math.abs(dx) > 36) { activeManual = true; activeIdx += dx < 0 ? 1 : -1; updateModal(dx < 0 ? -1 : 1); }
-    });
-
-    document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => {
-      document.querySelectorAll(".tab").forEach(x => x.classList.remove("active"));
-      b.classList.add("active"); render(b.dataset.cat);
-    }));
-
-    document.getElementById("closeBtn").addEventListener("click", () => modal.classList.remove("open"));
-    modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("open"); });
-    ["contextmenu","selectstart","dragstart","copy","cut"].forEach(evt => document.addEventListener(evt, e => e.preventDefault()));
-    document.addEventListener("keydown", e => {
-      if (modal.classList.contains("open")) {
-        if (e.key === "ArrowLeft") { activeManual = true; activeIdx -= 1; updateModal(1); }
-        if (e.key === "ArrowRight") { activeManual = true; activeIdx += 1; updateModal(-1); }
-        if (e.key === "Escape") modal.classList.remove("open");
-      }
-    });
-
-    document.getElementById("year").textContent = new Date().getFullYear();
-    applyMeta(); initProfile(); render();
-  </script>
+  if (!store.get("dp_welcomed", sessionStorage) && !current && D.welcome) setTimeout(() => {
+    if (current || $("#toast").classList.contains("on")) return;
+    store.set("dp_welcomed", "1", sessionStorage);
+    showToast(esc(D.welcome), 5000);
+  }, 900);
+}
+start();
+</script>
 </body>
 </html>
