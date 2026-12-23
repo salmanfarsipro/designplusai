@@ -1,249 +1,527 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Admin Panel | Design+ AI</title>
-  <style>
-    :root { --bg:#f7f8fa; --card:#fff; --text:#111827; --muted:#6b7280; --border:#e5e7eb; --accent:#0083FF; --ok:#16a34a; }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Bengali", sans-serif; padding: 24px 16px 64px; }
-    .wrap { max-width: 900px; margin: 0 auto; }
-    .top, .row-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
-    .top { margin-bottom: 18px; }
-    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 16px; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    @media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
-    label { display: block; font-size: .82rem; color: var(--muted); margin-bottom: 4px; }
-    input, textarea, select { width: 100%; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font-size: .92rem; background: var(--bg); color: var(--text); font-family: inherit; }
-    textarea { min-height: 74px; resize: vertical; }
-    .counter { font-size: .75rem; color: var(--muted); text-align: right; margin-top: 4px; }
-    .work-card { border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-top: 12px; background: var(--bg); }
-    .badge { font-size: .75rem; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: #e0f2fe; color: #0369a1; }
-    .thumbs { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
-    .thumb { width: 74px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); padding: 4px; text-align: center; }
-    .thumb img { width: 100%; height: 52px; object-fit: contain; display: block; }
-    .thumb span { display: block; font-size: .65rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
-    .btn, .link { height: 38px; padding: 0 14px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; cursor: pointer; }
-    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .btn.ok { background: var(--ok); border-color: var(--ok); color: #fff; }
-    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
-    .note { font-size: .82rem; color: var(--muted); margin-top: 8px; line-height: 1.5; }
-    .status { font-size: .86rem; color: var(--ok); margin-top: 10px; min-height: 20px; }
-    .lock { max-width: 400px; margin: 60px auto; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>অ্যাডমিন | Design+ AI</title>
+<link rel="icon" type="image/png" href="brand-logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@700;800&family=Hind+Siliguri:wght@400;500;600&display=swap">
+<style>
+:root{--blue:#0070e0;--ink:#10213d;--mute:#5d6b85;--paper:#f3f8ff;--card:#fff;--line:#dce7f6;--bad:#b3243c;--warn:#fff4d6}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.6 "Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;padding:60px 0 100px}
+body.lock{overflow:hidden}
+h1,h2,.top b{font-family:"Baloo Da 2","Hind Siliguri",sans-serif;line-height:1.3}
+.wrap{max-width:720px;margin:0 auto;padding:14px}
+.top{position:fixed;inset:0 0 auto;height:60px;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 14px;z-index:5}
+.top b{font-size:1.2rem}.top div{display:flex;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:4px 16px;border-radius:30px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 .95rem "Hind Siliguri",sans-serif;cursor:pointer;text-decoration:none;text-align:center}
+.btn.blue{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.small{min-height:36px;padding:2px 12px;font-size:.85rem}
+.btn.danger{color:var(--bad)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,label:focus-within{outline:3px solid #ffcb45;outline-offset:2px}
+.file{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:14px}
+.stack{display:grid;gap:12px}
+label.f{display:block;font-weight:600;font-size:.92rem}
+label.f small{font-weight:400;color:var(--mute);float:right}
+input,textarea,select{width:100%;margin-top:4px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);font:inherit;padding:9px 12px}
+textarea{min-height:82px;resize:vertical}
+.hint{color:var(--mute);font-size:.86rem}
+.warn{background:var(--warn);border-radius:14px;padding:10px 12px;font-size:.9rem}
+details{font-size:.92rem}summary{cursor:pointer;font-weight:600;color:var(--blue);padding:6px 0}
+ol{padding-left:22px}ol li{margin-bottom:5px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:30px;padding:5px;margin-bottom:14px}
+.tabs .btn{border:0}.tabs .btn[aria-pressed=true]{background:var(--ink);color:#fff}
+.big{width:100%;min-height:54px;font-size:1rem;margin-bottom:14px}
+.head{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.head b{margin-right:auto}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(94px,1fr));gap:8px}
+.thumb{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--paper)}
+.thumb img{display:block;width:100%;aspect-ratio:1;object-fit:contain}
+.thumb .rm{position:absolute;top:4px;right:4px;width:32px;height:32px;border:0;border-radius:50%;background:rgba(10,18,34,.75);color:#fff;font-size:1.2rem;line-height:1;cursor:pointer}
+.thumb .cover{display:block;width:100%;min-height:30px;border:0;border-top:1px solid var(--line);background:var(--card);color:var(--blue);font:600 .76rem "Hind Siliguri",sans-serif;cursor:pointer}
+.thumb .cover:disabled{color:var(--mute)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.publish{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));z-index:5}
+.publish span{flex:1;font-size:.88rem;line-height:1.4}
+.publish span.err{color:var(--bad);font-weight:600}
+.picker{position:fixed;inset:0;z-index:10;background:var(--paper);display:flex;flex-direction:column}
+.picker header,.picker footer{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;background:var(--card);border-bottom:1px solid var(--line)}
+.picker footer{border:0;border-top:1px solid var(--line)}
+.picker .thumbs{flex:1;min-height:0;overflow-y:auto;align-content:start;grid-auto-rows:max-content;padding:12px}
+.picker .thumb{cursor:pointer;padding:0;font:inherit;color:inherit}
+.picker .thumb[aria-pressed=true]{outline:4px solid var(--blue);outline-offset:-4px}
+.picker .thumb span{display:block;font-size:.72rem;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:2px 6px}
+.avatar{width:84px;height:84px;border-radius:50%;object-fit:cover;background:var(--paper);border:3px solid var(--line)}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+[hidden]{display:none!important}
+</style>
 </head>
 <body>
-  <div class="wrap">
-    <div id="lockScreen" class="panel lock">
-      <h2 style="margin-bottom:8px;">Admin Lock</h2>
-      <p class="note">ছবি নড়চড়া বা মোছা যাবে না; শুধু টাইটেল, বায়ো ও ক্যারোসেল তালিকা দেখা ও সেভ করা যাবে।</p>
-      <div style="margin-top:12px;">
-        <label for="pinInput">PIN (Default: 123456)</label>
-        <input id="pinInput" type="password" placeholder="123456" />
-      </div>
-      <div class="actions">
-        <button class="btn primary" id="unlockBtn" type="button">Unlock</button>
-        <a class="link" href="index.html">Back</a>
-      </div>
-      <div class="status" id="lockMsg" style="color:#dc2626;"></div>
+<header class="top">
+  <b>অ্যাডমিন</b>
+  <div><a class="btn small" href="index.html" target="_blank" rel="noopener">সাইট দেখুন</a><button class="btn small" id="logout" type="button" hidden>টোকেন মুছুন</button></div>
+</header>
+
+<main class="wrap">
+  <section class="box stack" id="gate">
+    <h1>আপনার সাইট সাজান</h1>
+    <p>ছবি আর লেখা বদলাতে GitHub টোকেন দিন। একবার দিলে এই ফোনে মনে থাকবে।</p>
+    <label class="f">GitHub টোকেন<input id="token" type="password" placeholder="github_pat_..." autocomplete="off"></label>
+    <button class="btn blue" id="connect" type="button">যুক্ত করুন</button>
+    <button class="btn" id="peek" type="button">টোকেন ছাড়া ঘুরে দেখুন</button>
+    <p class="hint" id="gateMsg" role="status"></p>
+    <details>
+      <summary>টোকেন কীভাবে বানাব?</summary>
+      <ol>
+        <li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">এই পাতাটি খুলুন</a> (GitHub-এ লগইন থাকতে হবে)।</li>
+        <li>Token name-এ যেকোনো নাম দিন, Expiration বেছে নিন।</li>
+        <li>Repository access-এ <b>Only select repositories</b> বেছে <b>designplusai</b> দিন।</li>
+        <li>Permissions থেকে <b>Contents</b> যোগ করে <b>Read and write</b> করুন।</li>
+        <li><b>Generate token</b> চেপে লেখাটি কপি করে ওপরে বসান।</li>
+      </ol>
+      <p class="hint">টোকেন পাসওয়ার্ডের মতো। কাউকে দেবেন না, অন্যের ফোনে বসাবেন না।</p>
+    </details>
+  </section>
+
+  <section id="app" hidden>
+    <div class="tabs"><button class="btn" type="button" data-tab="works" aria-pressed="true">আমার কাজ</button><button class="btn" type="button" data-tab="info" aria-pressed="false">লেখা ও লিঙ্ক</button></div>
+
+    <div id="works">
+      <label class="btn blue big">+ নতুন কার্ড (ফোন থেকে ছবি বাছুন)<input class="file" type="file" id="newFiles" accept="image/*" multiple></label>
+      <div id="list"></div>
     </div>
 
-    <div id="app" style="display:none;">
-      <div class="top">
-        <h1>Admin Panel</h1>
-        <div style="display:flex;gap:8px;">
-          <a class="link" href="index.html">View Site</a>
-          <button class="btn" id="lockBtn" type="button">Lock</button>
-        </div>
+    <div id="info" hidden>
+      <div class="box stack">
+        <h2>প্রোফাইল</h2>
+        <div class="row"><img class="avatar" id="avatar" alt="প্রোফাইল ছবি"><label class="btn">ছবি বদলান<input class="file" type="file" id="avatarFile" accept="image/*"></label></div>
+        <div class="warn" id="heavy" hidden><p id="heavyText"></p><button class="btn small" type="button" id="shrinkAvatar">ছবিটা ছোট করুন</button></div>
+        <label class="f">ওয়েবসাইটের নাম<small></small><input data-k="brand" maxlength="40"></label>
+        <label class="f">আপনার নাম<small></small><input data-k="name" maxlength="36"></label>
+        <label class="f">বায়ো<small></small><textarea data-k="bio" maxlength="140"></textarea></label>
+        <label class="f">স্বাগত বার্তা (খালি রাখলে আসবে না)<small></small><textarea data-k="welcome" maxlength="140"></textarea></label>
       </div>
-
-      <div class="panel">
-        <h2 style="margin-bottom:10px;">Bio & Name Limits</h2>
-        <div class="grid-2">
-          <div>
-            <label>Brand (Max 40)</label>
-            <input id="brandInput" maxlength="40" />
-            <div class="counter" id="brandCount">0 / 40</div>
-          </div>
-          <div>
-            <label>Name (Max 36)</label>
-            <input id="nameInput" maxlength="36" />
-            <div class="counter" id="nameCount">0 / 36</div>
-          </div>
-        </div>
-        <div style="margin-top:10px;">
-          <label>Bio (Max 140)</label>
-          <textarea id="bioInput" maxlength="140"></textarea>
-          <div class="counter" id="bioCount">0 / 140</div>
-        </div>
-      </div>
-
-      <div class="panel">
-        <div class="row-head">
-          <h2>Works & Carousels (Read-Only Images)</h2>
-          <button class="btn primary" id="addCardBtn" type="button">+ New Card</button>
-        </div>
-        <div id="worksList"></div>
-      </div>
-
-      <div class="panel">
-        <h2 style="margin-bottom:8px;">Save</h2>
-        <div class="actions">
-          <button class="btn ok" id="saveBtn" type="button">Save (Instant Preview)</button>
-          <button class="btn" id="resetBtn" type="button">Reset Default</button>
-        </div>
-        <div style="margin-top:12px;">
-          <label>Optional: GitHub Fine-Grained Token (সবাইকে লাইভ দেখাতে চাইলে)</label>
-          <input id="ghToken" type="password" placeholder="github_pat_..." />
-          <div class="actions">
-            <button class="btn primary" id="syncGhBtn" type="button">Save & Sync to GitHub</button>
-          </div>
-        </div>
-        <p class="note">টোকেন ছাড়া <strong>Save</strong> চাপলে শুধু আপনার ফোনের ব্রাউজারে সেভ হবে। টোকেন দিলে <strong>data/portfolio.json</strong> ফাইল ছাড়াই সরাসরি GitHub-এ আপডেট হবে।</p>
-        <div class="status" id="statusMsg"></div>
+      <div class="box stack">
+        <h2>যোগাযোগ</h2>
+        <label class="f">WhatsApp নম্বর<input data-k="whatsapp" inputmode="tel" placeholder="01XXXXXXXXX"></label>
+        <p class="hint" id="waHint"></p>
+        <label class="f">WhatsApp-এ আগে থেকে লেখা বার্তা<small></small><textarea data-k="waMessage" maxlength="300"></textarea></label>
+        <label class="f">ইমেইল<input data-k="email" type="email"></label>
+        <label class="f">Facebook পেজ<input data-k="facebook" type="url"></label>
+        <label class="f">Facebook প্রোফাইল<input data-k="facebookProfile" type="url"></label>
+        <label class="f">YouTube<input data-k="youtube" type="url"></label>
       </div>
     </div>
-  </div>
+  </section>
+</main>
 
-  <script>
-    const STORAGE_KEY = "designplus_portfolio_v1";
-    const TOKEN_KEY = "dp_gh_token_v1";
-    const MAX_IMAGES = 25;
-    const PIN_SHA256 = "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92"; // 123456
-    const LIMITS = { brand: 40, name: 36, bio: 140, title: 48 };
+<div class="publish" id="bar" hidden>
+  <span id="status" role="status">কোনো বদল নেই</span>
+  <button class="btn blue" id="publish" type="button">পাবলিশ করুন</button>
+</div>
 
-    const DEFAULT_DATA = {
-      brand: "Design+ AI",
-      name: "Salman Farsi",
-      bio: "Design+ AI Portfolio — লোগো, ব্র্যান্ড আইডেন্টিটি, সোশ্যাল মিডিয়া পোস্ট ও ব্যানার ডিজাইনের নির্বাচিত সংগ্রহ।",
-      works: [
-        { id: "logo-1", title: "Brand Identity Logo", cat: "logo", images: ["images/logo-01.png", "images/logo-01-alt1.png", "images/logo-01-alt2.png"] },
-        { id: "social-1", title: "Product Campaign Post", cat: "social", images: ["images/social-01.jpg"] },
-        { id: "banner-1", title: "Promotional Banner", cat: "banner", images: ["images/banner-01.jpg"] },
-        { id: "thumb-1", title: "YouTube Thumbnail", cat: "thumbnail", images: ["images/thumb-01.jpg"] }
-      ]
-    };
+<div class="picker" id="picker" role="dialog" aria-modal="true" aria-label="ফোল্ডারের ছবি" hidden>
+  <header><b>ফোল্ডারের ছবি</b><button class="btn small" type="button" id="pickClose">ফিরে যান</button></header>
+  <div class="thumbs" id="pickList"></div>
+  <footer><span class="hint">ছবিতে চেপে বাছুন</span><button class="btn blue" type="button" id="pickAdd">যোগ করুন</button></footer>
+</div>
 
-    let state = structuredClone(DEFAULT_DATA);
-    try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) state = JSON.parse(raw); } catch (_) {}
+<script>
+/* এই ফাইলে হাত দেওয়ার দরকার নেই। */
+const REPO = "salmanfarsipro/designplusai", BRANCH = "main", MAX = 25, TOKEN_KEY = "dp_gh_token_v1";
 
-    async function sha256(t) {
-      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t));
-      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,"0")).join("");
+const DEFAULTS = {
+  brand: "Design+ AI", name: "Salman Farsi",
+  bio: "Design+ AI Portfolio — লোগো, ব্র্যান্ড আইডেন্টিটি, সোশ্যাল মিডিয়া পোস্ট ও ব্যানার ডিজাইনের নির্বাচিত সংগ্রহ।",
+  welcome: "স্বাগতম! 👋 আমার ডিজাইনের দুনিয়ায় আপনাকে পেয়ে ভালো লাগছে।",
+  email: "salmanfarsi172007@gmail.com",
+  whatsapp: "",
+  waMessage: "হ্যালো, আপনার পোর্টফোলিও দেখলাম। আমি একটি ডিজাইন করাতে চাই।",
+  facebook: "https://www.facebook.com/designpluswithai.coom",
+  facebookProfile: "https://www.facebook.com/salmanfarsi.coom",
+  youtube: "https://www.youtube.com/@iam-designplusai",
+  profile: "", works: [], hidden: []
+};
+const KNOWN = { "logo-01": "Brand Identity Logo", "social-01": "Product Campaign Post", "banner-01": "Promotional Banner", "thumb-01": "YouTube Thumbnail" };
+const LABEL = { logo: "Logo Design", social: "Social Media Design", banner: "Banner Design", thumbnail: "Thumbnail Design", other: "Design" };
+const CAT_NAME = { logo: "Logo", social: "Social", banner: "Banner", thumbnail: "Thumbnail", other: "অন্যান্য" };
+
+/* ---------- সাহায্যকারী (index.html-এর মতো একই নিয়ম) ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const bn = n => String(n).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
+const url = p => /^(https?:|blob:|data:)/.test(p) ? p : p.split("/").map(encodeURIComponent).join("/");
+const rawUrl = p => `https://raw.githubusercontent.com/${REPO}/${BRANCH}/${url(p)}`;
+function waNumber(v) {
+  let n = String(v || "").replace(/[০-৯]/g, d => "০১২৩৪৫৬৭৮৯".indexOf(d)).replace(/\D/g, "").replace(/^00/, "");
+  if (/^01\d{9}$/.test(n)) n = "88" + n;
+  return n.length >= 10 ? n : "";
+}
+const collator = new Intl.Collator("en", { numeric: true, sensitivity: "base" });
+const isArt = p => /^images\/.+\.(png|jpe?g|webp|gif|avif)$/i.test(p) && !/\/(\.|brand-logo|profile(\W|_|$))/i.test(p);
+function baseKey(p) {
+  const rel = p.replace(/^images\//, "");
+  if (rel.includes("/")) return rel.split("/")[0].toLowerCase();
+  const stem = rel.replace(/\.[^.]+$/, "");
+  return (stem.replace(/\s*\(\d+\)$/, "").replace(/[-_ ]alt[-_ ]?\d*$/i, "").replace(/_\d{1,2}$/, "").trim() || stem).toLowerCase();
+}
+function groupImages(files) {
+  const keys = new Set(files.map(baseKey)), groups = new Map();
+  [...files].sort((a, b) => collator.compare(a.replace(/\.[^.]+$/, ""), b.replace(/\.[^.]+$/, ""))).forEach(p => {
+    let k = baseKey(p);
+    const m = k.match(/^(.*\D)[- ]\d{1,2}$/);
+    if (m && keys.has(m[1])) k = m[1];
+    if (!groups.has(k)) groups.set(k, []);
+    groups.get(k).push(p);
+  });
+  return groups;
+}
+function autoCard(k, images) {
+  const cat = /logo/.test(k) ? "logo" : /banner|cover/.test(k) ? "banner" : /thumb|youtube/.test(k) ? "thumbnail" : /social|post/.test(k) ? "social" : "other";
+  const camera = /^(img|image|screenshot|photo|pxl|dsc|fb_img|whatsapp|inshot|picsart|untitled|\d)/.test(k) || /\d{6}/.test(k);
+  const words = k.replace(/[-_]+/g, " ").replace(/\s*\d+$/, "").trim().replace(/(^|\s)[a-z]/g, c => c.toUpperCase());
+  return { id: k, title: KNOWN[k] || (camera || !words ? LABEL[cat] : words), cat, images };
+}
+function buildCards(data, files) {
+  const hidden = new Set(data.hidden);
+  const list = data.works.map((w, i) => ({
+    id: String(w.id || "w" + i), title: String(w.title || "Design").slice(0, 48), cat: LABEL[w.cat] ? w.cat : "other",
+    images: (w.images || []).filter(p => typeof p === "string" && p && !hidden.has(p))
+  }));
+  const used = new Set(list.flatMap(c => c.images));
+  const fresh = [];
+  groupImages(files.filter(p => isArt(p) && !used.has(p) && !hidden.has(p))).forEach((paths, k) => {
+    const home = list.find(c => c.id.toLowerCase() === k || c.images.some(p => baseKey(p) === k));
+    if (home) home.images.push(...paths);
+    else for (let i = 0; i < paths.length; i += MAX) fresh.push(autoCard(k, paths.slice(i, i + MAX)));
+  });
+  return fresh.concat(list).map(c => ({ ...c, images: c.images.slice(0, MAX) })).filter(c => c.images.length);
+}
+function clean(raw) {
+  const d = { ...DEFAULTS, ...(raw && typeof raw === "object" ? raw : {}) };
+  Object.keys(DEFAULTS).forEach(k => { if (typeof DEFAULTS[k] === "string") d[k] = String(d[k] ?? "").trim(); });
+  d.works = Array.isArray(d.works) ? d.works : [];
+  d.hidden = Array.isArray(d.hidden) ? d.hidden : [];
+  return d;
+}
+
+/* ---------- অবস্থা ---------- */
+let token = "";
+try { token = localStorage.getItem(TOKEN_KEY) || ""; } catch (e) {}
+let D = clean(), cards = [], files = [], hidden = new Set(), sizes = new Map(), dirty = false, busy = false;
+const pending = new Map();       // এখনো আপলোড হয়নি এমন ছবি
+const preview = new Map();       // ফোন থেকে বাছা ছবির ঝলক
+
+function status(text, bad) { $("#status").textContent = text; $("#status").className = bad ? "err" : ""; }
+function touch() { dirty = true; status("বদল হয়েছে, পাবলিশ করা বাকি"); }
+addEventListener("beforeunload", e => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
+
+/* ---------- GitHub ---------- */
+async function gh(path, { method = "GET", body } = {}) {
+  const headers = { Accept: "application/vnd.github+json" };
+  if (token) headers.Authorization = "Bearer " + token;
+  if (body) headers["Content-Type"] = "application/json";
+  const r = await fetch(`https://api.github.com/repos/${REPO}${path ? "/" + path : ""}`, { method, headers, cache: "no-store", body: body && JSON.stringify(body) });
+  if (!r.ok) { const e = new Error("GitHub " + r.status); e.status = r.status; throw e; }
+  return r.json();
+}
+function explain(e) {
+  if (e.status === 401) return "টোকেন ভুল বা মেয়াদ শেষ। নতুন টোকেন দিন।";
+  if (e.status === 403) return "অনুমতি নেই। টোকেনে Contents: Read and write দিন।";
+  if (e.status === 404) return "রিপো পাওয়া যায়নি। টোকেনে designplusai বাছা আছে কি না দেখুন।";
+  if (e.status === 409 || e.status === 422) return "GitHub-এ এইমাত্র অন্য বদল হয়েছে। আবার পাবলিশ চাপুন।";
+  if (e.status) return "GitHub থেকে সমস্যা (" + e.status + ")। একটু পরে আবার চেষ্টা করুন।";
+  return e.message === "Failed to fetch" ? "ইন্টারনেট সংযোগ দেখুন।" : e.message;
+}
+const fromB64 = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g, "")), c => c.charCodeAt(0)));
+const toB64 = blob => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result.split(",")[1]); r.onerror = no; r.readAsDataURL(blob); });
+
+async function load() {
+  let data = null;
+  if (token) {
+    await gh("");
+    const tree = (await gh(`git/trees/${BRANCH}?recursive=1`)).tree;
+    const blobs = tree.filter(x => x.type === "blob");
+    files = blobs.filter(x => x.path.startsWith("images/")).map(x => x.path);
+    sizes = new Map(blobs.map(x => [x.path, x.size]));
+    if (blobs.some(x => x.path === "data/portfolio.json")) data = JSON.parse(fromB64((await gh(`contents/data/portfolio.json?ref=${BRANCH}`)).content));
+  } else {
+    const get = async u => { try { const r = await fetch(u, { cache: "no-cache" }); return r.ok ? await r.json() : null; } catch (e) { return null; } };
+    const g = await get("gallery.json");
+    if (g && g.images) files = g.images.map(p => p.replace(/^\//, ""));
+    else {
+      const t = await get(`https://api.github.com/repos/${REPO}/git/trees/${BRANCH}?recursive=1`);
+      files = t ? t.tree.filter(x => x.type === "blob" && x.path.startsWith("images/")).map(x => x.path) : [];
     }
+    data = await get("data/portfolio.json");
+  }
+  D = clean(data);
+  hidden = new Set(D.hidden);
+  cards = buildCards(D, files);
+}
+async function enter() {
+  $("#gateMsg").textContent = "আনছি…";
+  try {
+    await load();
+    $("#gate").hidden = true; $("#app").hidden = false; $("#bar").hidden = false;
+    $("#logout").hidden = !token;
+    fillInfo(); drawCards();
+    if (!token) status("ঘুরে দেখছেন। পাবলিশ করতে টোকেন লাগবে।");
+    return true;
+  } catch (e) { $("#gateMsg").textContent = explain(e); return false; }
+}
+$("#connect").onclick = async () => {
+  token = $("#token").value.trim();
+  if (!token) { $("#gateMsg").textContent = "আগে টোকেন বসান।"; return; }
+  if (await enter()) try { localStorage.setItem(TOKEN_KEY, token); } catch (e) {}
+};
+$("#peek").onclick = () => { token = ""; enter(); };
+$("#logout").onclick = () => {
+  if (!confirm("এই ফোন থেকে টোকেন মুছে ফেলবেন?")) return;
+  try { localStorage.removeItem(TOKEN_KEY); } catch (e) {}
+  location.reload();
+};
 
-    document.getElementById("unlockBtn").addEventListener("click", async () => {
-      const h = await sha256(document.getElementById("pinInput").value.trim());
-      if (h === PIN_SHA256) {
-        sessionStorage.setItem("dp_admin_auth", "1");
-        document.getElementById("lockScreen").style.display = "none";
-        document.getElementById("app").style.display = "block";
-        boot();
-      } else document.getElementById("lockMsg").textContent = "ভুল PIN (123456)";
+/* ---------- ছবি ---------- */
+const imgTag = (p, cls = "") => `<img class="${cls}" src="${esc(preview.get(p) || url(p))}" data-p="${esc(p)}" alt="" loading="lazy" decoding="async">`;
+document.addEventListener("error", e => {
+  const t = e.target;
+  if (t.tagName === "IMG" && t.dataset.p && !t.dataset.raw) { t.dataset.raw = "1"; t.src = rawUrl(t.dataset.p); }
+}, true);
+
+async function decode(file) {
+  try { return await createImageBitmap(file); }
+  catch (e) {
+    return new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error("এই ছবি খোলা যাচ্ছে না। JPG বা PNG দিন।")); i.src = URL.createObjectURL(file); });
+  }
+}
+/* বড় ছবি নিজে থেকে ছোট হয়, তাতে সাইট দ্রুত খোলে */
+async function shrink(file, max = 2000, photo = false) {
+  if (file.type === "image/gif" && !photo) return { blob: file, ext: "gif" };
+  const bmp = await decode(file), k = Math.min(1, max / Math.max(bmp.width, bmp.height));
+  const ext = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
+  if (k === 1 && ext[file.type] && file.size <= (photo ? 3e5 : 1.2e6)) return { blob: file, ext: ext[file.type] };
+  const c = document.createElement("canvas");
+  c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+  const x = c.getContext("2d");
+  if (photo) { x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); }
+  x.imageSmoothingQuality = "high";
+  x.drawImage(bmp, 0, 0, c.width, c.height);
+  const type = photo || file.type === "image/jpeg" ? "image/jpeg" : "image/webp";
+  const blob = await new Promise(ok => c.toBlob(ok, type, .9));
+  return { blob, ext: ext[blob.type] };
+}
+const pad = n => String(n).padStart(2, "0");
+function stamp() {
+  const d = new Date();
+  return `${pad(d.getFullYear() % 100)}${pad(d.getMonth() + 1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}${pad(d.getSeconds())}`;
+}
+function stage(path, blob) {
+  pending.set(path, blob);
+  preview.set(path, URL.createObjectURL(blob));
+}
+async function addFiles(list, card) {
+  const room = MAX - card.images.length, picked = [...list].slice(0, room);
+  if (list.length > room) alert(`এক কার্ডে সর্বোচ্চ ২৫টা ছবি। ${bn(list.length - picked.length)}টা বাদ পড়ল।`);
+  const base = `${card.cat === "other" ? "design" : card.cat}-${stamp()}`;
+  busy = true; $("#publish").disabled = true;
+  let failed = 0;
+  for (let i = 0; i < picked.length; i++) {
+    status(`ছবি তৈরি হচ্ছে ${bn(i + 1)}/${bn(picked.length)}`);
+    try {
+      const { blob, ext } = await shrink(picked[i]);
+      const path = `images/${base}_${i + 1}.${ext}`;
+      stage(path, blob); card.images.push(path);
+    } catch (e) { failed++; }
+  }
+  busy = false; $("#publish").disabled = false;
+  touch(); drawCards();
+  if (failed) alert(`${bn(failed)}টা ছবি খোলা যায়নি। JPG বা PNG দিন।`);
+  return base;
+}
+$("#newFiles").onchange = async e => {
+  const list = [...e.target.files]; e.target.value = "";
+  if (!list.length || busy) return;
+  const card = { id: "", title: "", cat: "social", images: [] };
+  cards.unshift(card);
+  card.id = await addFiles(list, card);
+  if (!card.images.length) cards.splice(cards.indexOf(card), 1);
+  drawCards();
+};
+function drop(path) {
+  if (cards.some(c => c.images.includes(path))) return;
+  if (pending.has(path)) pending.delete(path); else hidden.add(path);
+}
+
+/* ---------- কার্ডের তালিকা ---------- */
+function drawCards() {
+  $("#list").innerHTML = cards.map((c, i) => `
+  <article class="box stack" data-c="${i}">
+    <div class="head"><b>কার্ড ${bn(i + 1)}: ${bn(c.images.length)}/২৫ ছবি</b>
+      <button class="btn small" type="button" data-a="up" aria-label="উপরে নিন" ${i ? "" : "disabled"}>↑</button>
+      <button class="btn small" type="button" data-a="down" aria-label="নিচে নিন" ${i < cards.length - 1 ? "" : "disabled"}>↓</button>
+      <button class="btn small danger" type="button" data-a="del">কার্ড সরান</button></div>
+    <label class="f">টাইটেল<input data-f="title" maxlength="48" value="${esc(c.title)}" placeholder="যেমন: কফি শপের লোগো"></label>
+    <label class="f">বিভাগ<select data-f="cat">${Object.entries(CAT_NAME).map(([k, v]) => `<option value="${k}" ${k === c.cat ? "selected" : ""}>${v}</option>`).join("")}</select></label>
+    <div class="thumbs">${c.images.map((p, j) => `<div class="thumb">${imgTag(p)}<button class="rm" type="button" data-a="rm" data-j="${j}" aria-label="কার্ড থেকে সরান">×</button><button class="cover" type="button" data-a="cover" data-j="${j}" ${j ? "" : "disabled"}>${j ? "প্রথমে আনুন" : "প্রথম ছবি"}</button></div>`).join("")}</div>
+    <div class="two"><label class="btn">ফোন থেকে যোগ<input class="file" type="file" data-add accept="image/*" multiple></label><button class="btn" type="button" data-a="pick">ফোল্ডার থেকে</button></div>
+  </article>`).join("") || `<p class="box">এখনো কোনো কার্ড নেই। ওপরের বোতাম চেপে ছবি বাছুন।</p>`;
+}
+const cardOf = el => cards[el.closest("[data-c]").dataset.c];
+$("#list").addEventListener("input", e => { const f = e.target.dataset.f; if (f) { cardOf(e.target)[f] = e.target.value; touch(); } });
+$("#list").addEventListener("change", async e => {
+  if (!("add" in e.target.dataset) || busy) return;
+  const card = cardOf(e.target), list = [...e.target.files]; e.target.value = "";
+  if (list.length) await addFiles(list, card);
+});
+$("#list").addEventListener("click", e => {
+  const b = e.target.closest("[data-a]");
+  if (!b || busy) return;
+  const card = cardOf(b), i = cards.indexOf(card), j = +b.dataset.j, a = b.dataset.a;
+  if (a === "pick") return openPicker(card);
+  if (a === "up") [cards[i - 1], cards[i]] = [card, cards[i - 1]];
+  if (a === "down") [cards[i + 1], cards[i]] = [card, cards[i + 1]];
+  if (a === "cover") card.images.unshift(...card.images.splice(j, 1));
+  if (a === "rm") drop(card.images.splice(j, 1)[0]);
+  if (a === "del") {
+    if (!confirm("এই কার্ড সাইট থেকে সরাবেন? ছবির ফাইল ফোল্ডারে থেকে যাবে।")) return;
+    cards.splice(i, 1); card.images.forEach(drop);
+  }
+  touch(); drawCards();
+});
+
+/* ---------- ফোল্ডার থেকে বাছা ---------- */
+let target = null;
+const chosen = new Set();
+function openPicker(card) {
+  target = card; chosen.clear();
+  const all = [...new Set([...files.filter(isArt), ...pending.keys()])].filter(p => !card.images.includes(p) && !/\/profile/i.test(p));
+  $("#pickList").innerHTML = all.sort(collator.compare).map(p => {
+    const owner = cards.findIndex(c => c.images.includes(p));
+    return `<button class="thumb" type="button" data-p2="${esc(p)}" aria-pressed="false">${imgTag(p)}<span>${owner < 0 ? "ব্যবহার হয়নি" : "কার্ড " + bn(owner + 1)}</span><span>${esc(p.split("/").pop())}</span></button>`;
+  }).join("") || "<p>আর কোনো ছবি নেই।</p>";
+  $("#pickAdd").textContent = "যোগ করুন";
+  $("#picker").hidden = false; document.body.classList.add("lock");
+  history.pushState({ picker: 1 }, "");
+}
+function closePicker() { $("#picker").hidden = true; document.body.classList.remove("lock"); }
+addEventListener("popstate", closePicker);
+$("#pickClose").onclick = () => history.back();
+$("#pickList").onclick = e => {
+  const b = e.target.closest("[data-p2]");
+  if (!b) return;
+  const p = b.dataset.p2;
+  if (chosen.has(p)) chosen.delete(p);
+  else if (target.images.length + chosen.size < MAX) chosen.add(p);
+  else return alert("এক কার্ডে সর্বোচ্চ ২৫টা ছবি।");
+  b.setAttribute("aria-pressed", chosen.has(p));
+  $("#pickAdd").textContent = chosen.size ? `যোগ করুন (${bn(chosen.size)})` : "যোগ করুন";
+};
+$("#pickAdd").onclick = () => {
+  if (chosen.size) {
+    chosen.forEach(p => {
+      cards.forEach(c => c.images = c.images.filter(x => x !== p));   // এক ছবি এক কার্ডেই থাকে
+      hidden.delete(p); target.images.push(p);
     });
-    document.getElementById("lockBtn").addEventListener("click", () => { sessionStorage.removeItem("dp_admin_auth"); location.reload(); });
+    cards = cards.filter(c => c.images.length || c === target);
+    touch(); drawCards();
+  }
+  history.back();
+};
 
-    function updateCounters() {
-      const b = document.getElementById("brandInput"), n = document.getElementById("nameInput"), bio = document.getElementById("bioInput");
-      document.getElementById("brandCount").textContent = `${b.value.length} / ${LIMITS.brand}`;
-      document.getElementById("nameCount").textContent = `${n.value.length} / ${LIMITS.name}`;
-      document.getElementById("bioCount").textContent = `${bio.value.length} / ${LIMITS.bio}`;
+/* ---------- লেখা ও লিঙ্ক ---------- */
+const profilePath = () => D.profile || files.find(p => /^images\/profile\.(jpe?g|png|webp)$/i.test(p)) || "images/profile.png";
+function paintAvatar() {
+  const p = profilePath(), a = $("#avatar");
+  delete a.dataset.raw; a.dataset.p = p; a.src = preview.get(p) || url(p);
+  const size = sizes.get(p) || 0;
+  $("#heavy").hidden = !(size > 6e5);
+  $("#heavyText").textContent = `এখনকার ছবিটা ${bn((size / 1048576).toFixed(1))} MB, তাই সাইট ধীরে খোলে।`;
+}
+function hints() {
+  document.querySelectorAll("[data-k]").forEach(el => { const s = el.parentNode.querySelector("small"); if (s) s.textContent = `${bn(el.value.length)}/${bn(el.maxLength)}`; });
+  const v = D.whatsapp, n = waNumber(v);
+  $("#waHint").innerHTML = n ? `যাবে +${n} নম্বরে। <a href="https://wa.me/${n}?text=${encodeURIComponent(D.waMessage)}" target="_blank" rel="noopener">পরীক্ষা করুন</a>`
+    : v ? "নম্বরটা পুরো হয়নি।" : "নম্বর না দিলে সাইটে WhatsApp বোতাম দেখাবে না।";
+}
+function fillInfo() {
+  document.querySelectorAll("[data-k]").forEach(el => el.value = D[el.dataset.k]);
+  hints(); paintAvatar();
+}
+$("#info").addEventListener("input", e => { const k = e.target.dataset.k; if (k) { D[k] = e.target.value; hints(); touch(); } });
+async function setAvatar(file) {
+  try {
+    const { blob, ext } = await shrink(file, 800, true);
+    const path = `images/profile-${stamp()}.${ext}`;
+    if (pending.has(D.profile)) pending.delete(D.profile);
+    stage(path, blob); D.profile = path; sizes.set(path, blob.size);
+    touch(); paintAvatar();
+  } catch (e) { alert(e.message); }
+}
+$("#avatarFile").onchange = e => { const f = e.target.files[0]; e.target.value = ""; if (f) setAvatar(f); };
+$("#shrinkAvatar").onclick = async () => {
+  status("ছবি ছোট করছি…");
+  try {
+    const p = profilePath();
+    let r = await fetch(url(p)).catch(() => null);
+    if (!r || !r.ok) r = await fetch(rawUrl(p));
+    if (!r.ok) throw new Error("ছবিটা আনা গেল না।");
+    await setAvatar(await r.blob());
+  } catch (e) { status(explain(e), true); }
+};
+document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => {
+  document.querySelectorAll("[data-tab]").forEach(x => x.setAttribute("aria-pressed", x === b));
+  $("#works").hidden = b.dataset.tab !== "works"; $("#info").hidden = b.dataset.tab !== "info";
+});
+
+/* ---------- পাবলিশ: সব বদল একবারে GitHub-এ যায় ---------- */
+$("#publish").onclick = async () => {
+  if (busy) return;
+  if (!token) { status("পাবলিশ করতে টোকেন দিয়ে যুক্ত হোন।", true); $("#gate").hidden = false; $("#peek").hidden = true; $("#connect").onclick = connectAndKeep; scrollTo(0, 0); return; }
+  if (D.whatsapp && !waNumber(D.whatsapp)) return status("WhatsApp নম্বরটা ঠিক করুন।", true);
+  const works = cards.filter(c => c.images.length).map(c => ({ id: c.id, title: c.title.trim() || LABEL[c.cat], cat: c.cat, images: c.images.slice(0, MAX) }));
+  const used = new Set(works.flatMap(w => w.images).concat(D.profile || []));
+  const out = { ...D, brand: D.brand.trim(), name: D.name.trim(), bio: D.bio.trim(), whatsapp: waNumber(D.whatsapp), works, hidden: [...hidden].filter(p => !used.has(p)) };
+  const uploads = [...pending].filter(([p]) => used.has(p));
+  busy = true; $("#publish").disabled = true;
+  try {
+    status("GitHub-এ পাঠাচ্ছি…");
+    const tree = [];
+    for (let i = 0; i < uploads.length; i++) {
+      status(`ছবি আপলোড হচ্ছে ${bn(i + 1)}/${bn(uploads.length)}`);
+      const [path, blob] = uploads[i];
+      const b = await gh("git/blobs", { method: "POST", body: { content: await toB64(blob), encoding: "base64" } });
+      tree.push({ path, mode: "100644", type: "blob", sha: b.sha });
     }
+    tree.push({ path: "data/portfolio.json", mode: "100644", type: "blob", content: JSON.stringify(out, null, 2) });
+    const ref = await gh(`git/ref/heads/${BRANCH}`);
+    const head = await gh(`git/commits/${ref.object.sha}`);
+    const made = await gh("git/trees", { method: "POST", body: { base_tree: head.tree.sha, tree } });
+    const commit = await gh("git/commits", { method: "POST", body: { message: "Update from admin", tree: made.sha, parents: [ref.object.sha] } });
+    await gh(`git/refs/heads/${BRANCH}`, { method: "PATCH", body: { sha: commit.sha } });
+    uploads.forEach(([p, blob]) => { files.push(p); sizes.set(p, blob.size); });
+    pending.clear();
+    D = clean(out); dirty = false;
+    paintAvatar();
+    status("পাবলিশ হয়েছে! ১–৫ মিনিট পরে সাইট রিফ্রেশ করুন।");
+  } catch (e) { status(explain(e), true); }
+  busy = false; $("#publish").disabled = false;
+};
+/* ঘুরে দেখতে গিয়ে বদল করে থাকলে, টোকেন দেওয়ার পরও বদলগুলো থাকে */
+async function connectAndKeep() {
+  token = $("#token").value.trim();
+  try {
+    await gh("");
+    try { localStorage.setItem(TOKEN_KEY, token); } catch (e) {}
+    $("#gate").hidden = true; $("#logout").hidden = false; status("যুক্ত হয়েছে। এবার পাবলিশ চাপুন।");
+  } catch (e) { token = ""; $("#gateMsg").textContent = explain(e); }
+}
 
-    function esc(s) { return String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m])); }
-
-    function renderWorks() {
-      const wrap = document.getElementById("worksList");
-      wrap.innerHTML = "";
-      state.works.forEach((w, idx) => {
-        const imgs = (w.images || []).slice(0, MAX_IMAGES);
-        const card = document.createElement("div"); card.className = "work-card";
-        card.innerHTML = `
-          <div class="row-head"><strong>Card #${idx+1}</strong><span class="badge">${imgs.length} / ${MAX_IMAGES}</span></div>
-          <div class="grid-2" style="margin-top:8px;">
-            <div><label>Title (Max 48)</label><input data-i="${idx}" data-f="title" maxlength="48" value="${esc(w.title)}" /></div>
-            <div><label>Category</label><select data-i="${idx}" data-f="cat">
-              <option value="logo" ${w.cat==="logo"?"selected":""}>Logo</option>
-              <option value="social" ${w.cat==="social"?"selected":""}>Social</option>
-              <option value="banner" ${w.cat==="banner"?"selected":""}>Banner</option>
-              <option value="thumbnail" ${w.cat==="thumbnail"?"selected":""}>Thumbnail</option>
-            </select></div>
-          </div>
-          <div style="margin-top:8px;"><label>Images (comma separated, max 25)</label><input data-i="${idx}" data-f="images" value="${esc(imgs.join(", "))}" /></div>
-          <div class="thumbs">${imgs.map(p => `<div class="thumb"><img src="${esc(p)}" onerror="this.style.opacity='.2'" /><span>${esc(p.split("/").pop())}</span></div>`).join("")}</div>
-        `;
-        wrap.appendChild(card);
-      });
-      wrap.querySelectorAll("input, select").forEach(el => el.addEventListener("input", () => {
-        const i = Number(el.dataset.i), f = el.dataset.f;
-        if (f === "title") state.works[i].title = el.value.slice(0, LIMITS.title);
-        if (f === "cat") state.works[i].cat = el.value;
-        if (f === "images") state.works[i].images = el.value.split(",").map(s => s.trim()).filter(Boolean).slice(0, MAX_IMAGES);
-      }));
-    }
-
-    function collect() {
-      return {
-        brand: document.getElementById("brandInput").value.trim().slice(0, LIMITS.brand),
-        name: document.getElementById("nameInput").value.trim().slice(0, LIMITS.name),
-        bio: document.getElementById("bioInput").value.trim().slice(0, LIMITS.bio),
-        works: state.works.map((w, i) => ({ id: w.id || `w-${i+1}`, title: String(w.title||"").trim().slice(0, LIMITS.title), cat: w.cat, images: (w.images||[]).slice(0, MAX_IMAGES) }))
-      };
-    }
-
-    document.getElementById("addCardBtn").addEventListener("click", () => {
-      state.works.push({ id: `w-${Date.now()}`, title: "New Poster", cat: "social", images: ["images/social-01.jpg"] });
-      renderWorks();
-    });
-
-    document.getElementById("saveBtn").addEventListener("click", () => {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(collect()));
-      document.getElementById("statusMsg").textContent = "সেভ হয়েছে! View Site চাপলে এখনই দেখতে পাবেন।";
-    });
-
-    document.getElementById("resetBtn").addEventListener("click", () => {
-      state = structuredClone(DEFAULT_DATA); localStorage.removeItem(STORAGE_KEY);
-      fill(); renderWorks(); document.getElementById("statusMsg").textContent = "ডিফল্টে রিসেট হয়েছে।";
-    });
-
-    document.getElementById("syncGhBtn").addEventListener("click", async () => {
-      const token = document.getElementById("ghToken").value.trim();
-      if (!token) { document.getElementById("statusMsg").textContent = "আগে GitHub Token দিন।"; return; }
-      localStorage.setItem(TOKEN_KEY, token);
-      const payload = collect();
-      const api = "https://api.github.com/repos/salmanfarsipro/designplusai/contents/data/portfolio.json";
-      const headers = { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json", "Content-Type": "application/json" };
-      let sha = "";
-      const cur = await fetch(`${api}?ref=main`, { headers });
-      if (cur.ok) sha = (await cur.json()).sha || "";
-      const bytes = new TextEncoder().encode(JSON.stringify(payload, null, 2));
-      let bin = ""; bytes.forEach(b => bin += String.fromCharCode(b));
-      const put = await fetch(api, { method: "PUT", headers, body: JSON.stringify({ message: "Sync from Admin", content: btoa(bin), branch: "main", ...(sha ? { sha } : {}) }) });
-      if (!put.ok) { document.getElementById("statusMsg").textContent = "GitHub Sync ব্যর্থ হয়েছে।"; return; }
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
-      document.getElementById("statusMsg").textContent = "GitHub-এ সিঙ্ক হয়েছে! ১–২ মিনিটে সবার জন্য লাইভ হবে।";
-    });
-
-    function fill() {
-      document.getElementById("brandInput").value = state.brand;
-      document.getElementById("nameInput").value = state.name;
-      document.getElementById("bioInput").value = state.bio;
-      updateCounters();
-    }
-
-    function boot() {
-      fill();
-      document.getElementById("ghToken").value = localStorage.getItem(TOKEN_KEY) || "";
-      ["brandInput","nameInput","bioInput"].forEach(id => document.getElementById(id).addEventListener("input", updateCounters));
-      renderWorks();
-    }
-
-    if (sessionStorage.getItem("dp_admin_auth") === "1") {
-      document.getElementById("lockScreen").style.display = "none";
-      document.getElementById("app").style.display = "block";
-      boot();
-    }
-  </script>
+if (token) enter();
+</script>
 </body>
 </html>
