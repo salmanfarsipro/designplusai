@@ -29,10 +29,11 @@
       "title": "Product Campaign Post",
       "cat": "social",
       "images": [
-        "images/social-261223-122304_1.jpg",
         "images/social-01.jpg"
       ]
     }
   ],
-  "hidden": []
+  "hidden": [
+    "images/social-261223-122304_1.jpg"
+  ]
 }
