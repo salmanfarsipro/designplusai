@@ -12,6 +12,14 @@
   "profile": "images/profile-261228-110818.jpg",
   "works": [
     {
+      "id": "social-261228-112856",
+      "title": "ফেসবুক কভার ডিজাইন!",
+      "cat": "banner",
+      "images": [
+        "images/social-261228-112856_1.jpg"
+      ]
+    },
+    {
       "id": "social-261228-112630",
       "title": "ক্লায়েন্ট এর জন্য করা ফেসবুক কভার!",
       "cat": "banner",
