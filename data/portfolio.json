@@ -12,6 +12,15 @@
   "profile": "",
   "works": [
     {
+      "id": "social-261228-110203",
+      "title": "আমার ইউটিউব চ্যানেলের জন্য থাম্বনেল!",
+      "cat": "thumbnail",
+      "images": [
+        "images/social-261228-110203_1.jpg",
+        "images/social-261228-110203_2.jpg"
+      ]
+    },
+    {
       "id": "logo-01",
       "title": "Brand Identity Logo",
       "cat": "logo",
